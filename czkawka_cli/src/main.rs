@@ -599,7 +599,7 @@ fn bad_names(
 
     tool.search(stop_flag, Some(progress_sender));
 
-    if fix_names {
+    if fix_names && !delete_method.dry_run {
         let fix_params = NameFixerParams::default();
         tool.fix_items(stop_flag, Some(progress_sender), fix_params);
     }

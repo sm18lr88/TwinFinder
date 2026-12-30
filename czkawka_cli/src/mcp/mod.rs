@@ -41,7 +41,8 @@ const INSTRUCTIONS: &str = "Czkawka finds duplicate, similar, empty, broken, big
 Each tool runs one scan, the same as `czkawka_cli <tool> --json`, and returns {found_any_items, results, messages}. \
 Pass absolute Windows paths in `directories`. Scans only report: files are deleted, moved to the trash, renamed, \
 hard linked or rewritten only when a delete or fix argument is set (`delete-method`, `delete-files`, `fix-names`, \
-`fix-extensions`, `fix-exif`, `fix-videos`), so run with `dry-run` first and ask the user before removing anything. \
+`fix-extensions`, `fix-exif`, `fix-videos`), so preview first and ask the user before changing anything: set `dry-run` where the tool has it, otherwise make \
+the same call without the fix argument. \
 Results of big scans are big: set `compact-file-to-save` and `do-not-print-results` to get only the summary. \
 One scan runs at a time; cancelling the request stops it.";
 

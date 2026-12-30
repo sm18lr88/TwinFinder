@@ -125,10 +125,10 @@ Used by tools that produce groups (dup, image, video, music):
 | `AEO` | Oldest file | All others |
 | `AEB` | Biggest file | All others |
 | `AES` | Smallest file | All others |
-| `ON` | Newest only | Everything else |
-| `OO` | Oldest only | Everything else |
-| `OB` | Biggest only | Everything else |
-| `OS` | Smallest only | Everything else |
+| `ON` | All others | Newest file only |
+| `OO` | All others | Oldest file only |
+| `OB` | All others | Biggest file only |
+| `OS` | All others | Smallest file only |
 | `HARD` | (all, linked) | Replaces duplicates with hard links |
 | `NONE` | (all) | Nothing - results only, default |
 
@@ -182,6 +182,7 @@ stdout then holds only this document (progress bars go to stderr and disappear w
 - `results` is the same JSON that `-C` saves; its shape depends on the tool (groups of files for `dup`, `image`, `video`, `music`, a list for the others).
 - `-N` sets `results` to `null` and `-M` sets `messages` to `null`. For big scans combine `-C results.json -N --json`: the file keeps everything, stdout only the summary.
 - Exit codes do not change: add `-W` so finding files does not return 11.
+- For `video-optimizer` put `--json` and the other common flags before `transcode` or `crop`.
 
 ### `czkawka_cli mcp`: Model Context Protocol server
 
@@ -202,7 +203,7 @@ Claude Desktop, Cursor and VS Code use a JSON file (`%APPDATA%\Claude\claude_des
 {"mcpServers": {"czkawka": {"command": "C:\\Tools\\czkawka_cli.exe", "args": ["mcp"]}}}
 ```
 
-Nothing is deleted, moved, renamed or rewritten unless a delete or fix argument is set (`delete-method`, `delete-files`, `fix-names`, `fix-extensions`, `fix-exif`, `fix-videos`). Agents are told to run with `dry-run` first and ask before removing anything, and every tool is marked destructive, so clients ask before running it.
+Nothing is deleted, moved, renamed or rewritten unless a delete or fix argument is set (`delete-method`, `delete-files`, `fix-names`, `fix-extensions`, `fix-exif`, `fix-videos`). Agents are told to preview first (`dry-run`, or the same call without the fix argument) and ask before changing anything, and every tool is marked destructive, so clients ask before running it.
 
 ### Agent skill
 

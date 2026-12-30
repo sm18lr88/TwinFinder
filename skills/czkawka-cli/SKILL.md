@@ -18,7 +18,7 @@ description: Find and clean up duplicate files, similar images, videos and music
 1. Pass absolute Windows paths: `-d "C:\Users\me\Pictures" -d "D:\Backup"`. Quote paths with spaces.
 2. Add `--json -W`: stdout is then exactly one JSON document, and the exit code is 0 when files are found (without `-W` it is 11).
 3. Scan first, show the user what was found (count, total size, a few examples), and ask before removing anything.
-4. Before a real removal run the same command with `-Q` (dry run): `messages.messages` then lists every `Would delete: "<path>"`. Show that list, and after the user agrees repeat the command without `-Q`; the real run does not list the removed files again. Prefer `-y` (move to the Recycle Bin) over permanent deletion.
+4. Before a real removal run the same command with `-Q` (dry run): `messages.messages` then lists every `Would delete: "<path>"`. Show that list, and after the user agrees repeat the command without `-Q`; the real run does not list the removed files again. Prefer `-y` (move to the Recycle Bin) over permanent deletion. `bad-names` takes `-Q` too: its `results` list each `new_name`. `ext`, `exif-remover` and `video-optimizer` have no dry run; preview them by running without the `--fix-...` flag.
 5. Keep the user's protected folders safe: pass them as reference folders with `-r` (only `dup`, `image`, `video`, `music`); files in them are never removed.
 
 ## Output
@@ -38,8 +38,8 @@ description: Find and clean up duplicate files, similar images, videos and music
 
 | Tool | Finds | Remove with |
 |------|-------|-------------|
-| `dup` | duplicate files (`-s HASH` default, `NAME`, `SIZE`, `SIZE_NAME`), min size `-m` (default 8192 bytes) | `-D AEN` (keep newest) / `AEO` / `AEB` / `AES` / `ON` / `OO` / `OB` / `OS` / `HARD` (hard links) |
-| `image` | similar images, `-s` maximal hash difference | `-D` as above |
+| `dup` | duplicate files (`-s HASH` default, `NAME`, `SIZE`, `SIZE_NAME`), min size `-m` (default 8192 bytes) | `-D` keeps one file of each group: `AEN` newest, `AEO` oldest, `AEB` biggest, `AES` smallest; or deletes one: `ON` newest, `OO` oldest, `OB` biggest, `OS` smallest; `HARD` makes hard links (same drive only) |
+| `image` | similar images, `-s` maximal hash difference: the default 5 is strict, use 20 to also find resized and recompressed copies | `-D` as above |
 | `video` | similar videos | `-D` as above |
 | `music` | same music by tags (`-z`) or content | `-D` as above |
 | `empty-folders` | empty folders | `-D` (flag) |
@@ -52,7 +52,7 @@ description: Find and clean up duplicate files, similar images, videos and music
 | `bad-names` | problematic names | `--fix-names` renames them |
 | `exif-remover` | images with EXIF tags | `--fix-exif` rewrites them |
 | `disk-usage` | what takes the space, per folder | read only |
-| `video-optimizer transcode` / `crop` | videos to re-encode or crop | `--fix-videos` |
+| `video-optimizer transcode` / `crop` | videos to re-encode or crop; put common options before the mode: `video-optimizer -d <dir> --json -W crop` | `--fix-videos` |
 
 Common options: `-e` excluded folders, `-E` excluded wildcards (`*\node_modules\*`, the `$TRASH` macro), `-x` allowed extensions (macros `IMAGE`, `VIDEO`, `MUSIC`, `TEXT`), `-P` excluded extensions, `-R` not recursive, `-H` no cache.
 
