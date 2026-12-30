@@ -58,15 +58,15 @@ impl Search for SimilarImages {
 }
 
 impl DebugPrint for SimilarImages {
-    #[expect(clippy::print_stdout)]
+    #[expect(clippy::print_stderr)]
     fn debug_print(&self) {
         if !cfg!(debug_assertions) || cfg!(test) {
             return;
         }
 
-        println!("---------------DEBUG PRINT---------------");
+        eprintln!("---------------DEBUG PRINT---------------");
         self.debug_print_common();
-        println!("-----------------------------------------");
+        eprintln!("-----------------------------------------");
     }
 }
 
@@ -138,11 +138,11 @@ impl PrintResults for SimilarImages {
         Ok(())
     }
 
-    fn save_results_to_file_as_json(&self, file_name: &str, pretty_print: bool) -> std::io::Result<()> {
+    fn write_results_as_json<T: Write>(&self, writer: &mut T, pretty_print: bool) -> std::io::Result<()> {
         if self.get_use_reference() {
-            self.save_results_to_file_as_json_internal(file_name, &self.similar_referenced_vectors, pretty_print)
+            self.write_json(writer, &self.similar_referenced_vectors, pretty_print)
         } else {
-            self.save_results_to_file_as_json_internal(file_name, &self.similar_vectors, pretty_print)
+            self.write_json(writer, &self.similar_vectors, pretty_print)
         }
     }
 }

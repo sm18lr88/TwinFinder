@@ -33,17 +33,17 @@ impl DeletingItems for DiskUsage {
 }
 
 impl DebugPrint for DiskUsage {
-    #[expect(clippy::print_stdout)]
+    #[expect(clippy::print_stderr)]
     fn debug_print(&self) {
         if !cfg!(debug_assertions) || cfg!(test) {
             return;
         }
 
-        println!("### INDIVIDUAL DEBUG PRINT ###");
-        println!("Info: {:?}", self.information);
-        println!("Params: {:?}", self.params);
+        eprintln!("### INDIVIDUAL DEBUG PRINT ###");
+        eprintln!("Info: {:?}", self.information);
+        eprintln!("Params: {:?}", self.params);
         self.debug_print_common();
-        println!("-----------------------------------------");
+        eprintln!("-----------------------------------------");
     }
 }
 
@@ -70,13 +70,13 @@ impl PrintResults for DiskUsage {
         }
     }
 
-    fn save_results_to_file_as_json(&self, file_name: &str, pretty_print: bool) -> std::io::Result<()> {
+    fn write_results_as_json<T: Write>(&self, writer: &mut T, pretty_print: bool) -> std::io::Result<()> {
         let report = build_report(
             &self.tree,
             self.params.report_depth,
             self.params.report_entries_per_directory,
         );
-        self.save_results_to_file_as_json_internal(file_name, &report, pretty_print)
+        self.write_json(writer, &report, pretty_print)
     }
 }
 

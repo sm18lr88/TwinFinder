@@ -40,20 +40,20 @@ impl DeletingItems for BigFile {
 }
 
 impl DebugPrint for BigFile {
-    #[expect(clippy::print_stdout)]
+    #[expect(clippy::print_stderr)]
     fn debug_print(&self) {
         if !cfg!(debug_assertions) || cfg!(test) {
             return;
         }
 
-        println!("### INDIVIDUAL DEBUG PRINT ###");
-        println!("Info: {:?}", self.information);
-        println!(
+        eprintln!("### INDIVIDUAL DEBUG PRINT ###");
+        eprintln!("Info: {:?}", self.information);
+        eprintln!(
             "Number of files to check - {}",
             self.get_params().number_of_files_to_check
         );
         self.debug_print_common();
-        println!("-----------------------------------------");
+        eprintln!("-----------------------------------------");
     }
 }
 
@@ -91,8 +91,8 @@ impl PrintResults for BigFile {
         Ok(())
     }
 
-    fn save_results_to_file_as_json(&self, file_name: &str, pretty_print: bool) -> std::io::Result<()> {
-        self.save_results_to_file_as_json_internal(file_name, &self.big_files, pretty_print)
+    fn write_results_as_json<T: Write>(&self, writer: &mut T, pretty_print: bool) -> std::io::Result<()> {
+        self.write_json(writer, &self.big_files, pretty_print)
     }
 }
 

@@ -46,19 +46,19 @@ impl FixingItems for VideoOptimizer {
 }
 
 impl DebugPrint for VideoOptimizer {
-    #[expect(clippy::print_stdout)]
+    #[expect(clippy::print_stderr)]
     fn debug_print(&self) {
         if !cfg!(debug_assertions) || cfg!(test) {
             return;
         }
 
-        println!("### INDIVIDUAL DEBUG PRINT ###");
-        println!("Info: {:?}", self.information);
-        println!("Mode: {:?}", self.params);
-        println!("Video transcode entries: {}", self.video_transcode_result_entries.len());
-        println!("Video crop entries: {}", self.video_crop_result_entries.len());
+        eprintln!("### INDIVIDUAL DEBUG PRINT ###");
+        eprintln!("Info: {:?}", self.information);
+        eprintln!("Mode: {:?}", self.params);
+        eprintln!("Video transcode entries: {}", self.video_transcode_result_entries.len());
+        eprintln!("Video crop entries: {}", self.video_crop_result_entries.len());
         self.debug_print_common();
-        println!("-----------------------------------------");
+        eprintln!("-----------------------------------------");
     }
 }
 
@@ -143,15 +143,13 @@ impl PrintResults for VideoOptimizer {
         Ok(())
     }
 
-    fn save_results_to_file_as_json(&self, file_name: &str, pretty_print: bool) -> std::io::Result<()> {
+    fn write_results_as_json<T: Write>(&self, writer: &mut T, pretty_print: bool) -> std::io::Result<()> {
         match &self.params {
-            VideoOptimizerParameters::VideoTranscode(_) => self.save_results_to_file_as_json_internal(
-                file_name,
-                &self.video_transcode_result_entries,
-                pretty_print,
-            ),
+            VideoOptimizerParameters::VideoTranscode(_) => {
+                self.write_json(writer, &self.video_transcode_result_entries, pretty_print)
+            }
             VideoOptimizerParameters::VideoCrop(_) => {
-                self.save_results_to_file_as_json_internal(file_name, &self.video_crop_result_entries, pretty_print)
+                self.write_json(writer, &self.video_crop_result_entries, pretty_print)
             }
         }
     }

@@ -90,42 +90,27 @@ pub trait PrintResults: CommonData {
         self.write_results(writer)
     }
 
-    fn save_results_to_file_as_json(&self, file_name: &str, pretty_print: bool) -> std::io::Result<()>;
+    /// Writes the results as one JSON document, the same one `save_results_to_file_as_json` stores in a file.
+    fn write_results_as_json<T: Write>(&self, writer: &mut T, pretty_print: bool) -> std::io::Result<()>;
 
-    fn save_results_to_file_as_json_internal<T: Serialize + std::fmt::Debug>(
+    fn save_results_to_file_as_json(&self, file_name: &str, pretty_print: bool) -> std::io::Result<()> {
+        let _timer = ScopeTimer::debug("save_results_to_file_as_json");
+        let mut writer = BufWriter::new(File::create(file_name)?);
+        self.write_results_as_json(&mut writer, pretty_print)?;
+        writer.flush()
+    }
+
+    fn write_json<T: Write, S: Serialize>(
         &self,
-        file_name: &str,
-        item_to_serialize: &T,
+        writer: &mut T,
+        item_to_serialize: &S,
         pretty_print: bool,
     ) -> std::io::Result<()> {
         if pretty_print {
-            self.save_results_to_file_as_json_pretty(file_name, item_to_serialize)
+            serde_json::to_writer_pretty(writer, item_to_serialize)?;
         } else {
-            self.save_results_to_file_as_json_compact(file_name, item_to_serialize)
+            serde_json::to_writer(writer, item_to_serialize)?;
         }
-    }
-
-    fn save_results_to_file_as_json_pretty<T: Serialize + std::fmt::Debug>(
-        &self,
-        file_name: &str,
-        item_to_serialize: &T,
-    ) -> std::io::Result<()> {
-        let _timer = ScopeTimer::debug("save_results_to_file_as_json_pretty");
-        let file_handler = File::create(file_name)?;
-        let mut writer = BufWriter::new(file_handler);
-        serde_json::to_writer_pretty(&mut writer, item_to_serialize)?;
-        Ok(())
-    }
-
-    fn save_results_to_file_as_json_compact<T: Serialize + std::fmt::Debug>(
-        &self,
-        file_name: &str,
-        item_to_serialize: &T,
-    ) -> std::io::Result<()> {
-        let _timer = ScopeTimer::debug("save_results_to_file_as_json_compact");
-        let file_handler = File::create(file_name)?;
-        let mut writer = BufWriter::new(file_handler);
-        serde_json::to_writer(&mut writer, item_to_serialize)?;
         Ok(())
     }
 

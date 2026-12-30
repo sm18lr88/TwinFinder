@@ -83,16 +83,16 @@ impl Search for SameMusic {
 }
 
 impl DebugPrint for SameMusic {
-    #[expect(clippy::print_stdout)]
+    #[expect(clippy::print_stderr)]
     fn debug_print(&self) {
         if !cfg!(debug_assertions) || cfg!(test) {
             return;
         }
-        println!("---------------DEBUG PRINT---------------");
-        println!("Found files music - {}", self.music_entries.len());
-        println!("Found duplicated files music - {}", self.duplicated_music_entries.len());
+        eprintln!("---------------DEBUG PRINT---------------");
+        eprintln!("Found files music - {}", self.music_entries.len());
+        eprintln!("Found duplicated files music - {}", self.duplicated_music_entries.len());
         self.debug_print_common();
-        println!("-----------------------------------------");
+        eprintln!("-----------------------------------------");
     }
 }
 
@@ -143,15 +143,11 @@ impl PrintResults for SameMusic {
         Ok(())
     }
 
-    fn save_results_to_file_as_json(&self, file_name: &str, pretty_print: bool) -> std::io::Result<()> {
+    fn write_results_as_json<T: Write>(&self, writer: &mut T, pretty_print: bool) -> std::io::Result<()> {
         if self.get_use_reference() {
-            self.save_results_to_file_as_json_internal(
-                file_name,
-                &self.duplicated_music_entries_referenced,
-                pretty_print,
-            )
+            self.write_json(writer, &self.duplicated_music_entries_referenced, pretty_print)
         } else {
-            self.save_results_to_file_as_json_internal(file_name, &self.duplicated_music_entries, pretty_print)
+            self.write_json(writer, &self.duplicated_music_entries, pretty_print)
         }
     }
 }

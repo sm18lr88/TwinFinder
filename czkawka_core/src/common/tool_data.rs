@@ -308,65 +308,65 @@ pub trait CommonData {
         deletion::delete_elements(self.get_cd(), stop_flag, progress_sender, delete_item_type)
     }
 
-    #[expect(clippy::print_stdout)]
+    #[expect(clippy::print_stderr)]
     fn debug_print_common(&self) {
-        println!("---------------DEBUG PRINT COMMON---------------");
-        println!(
+        eprintln!("---------------DEBUG PRINT COMMON---------------");
+        eprintln!(
             "Included paths(before optimization) - {:?}",
             self.get_cd().directories.original_included_paths
         );
-        println!(
+        eprintln!(
             "Excluded paths(before optimization) - {:?}",
             self.get_cd().directories.original_excluded_paths
         );
-        println!(
+        eprintln!(
             "Reference paths(before optimization) - {:?}",
             self.get_cd().directories.original_reference_paths
         );
-        println!(
+        eprintln!(
             "Included directories(optimized) - {:?}",
             self.get_cd().directories.included_directories
         );
-        println!(
+        eprintln!(
             "Included files(optimized) - {:?}",
             self.get_cd().directories.included_files
         );
-        println!(
+        eprintln!(
             "Excluded directories(optimized) - {:?}",
             self.get_cd().directories.excluded_directories
         );
-        println!(
+        eprintln!(
             "Excluded files(optimized) - {:?}",
             self.get_cd().directories.excluded_files
         );
-        println!(
+        eprintln!(
             "Reference directories(optimized) - {:?}",
             self.get_cd().directories.reference_directories
         );
-        println!(
+        eprintln!(
             "Reference files(optimized) - {:?}",
             self.get_cd().directories.reference_files
         );
-        println!("Tool type: {:?}", self.get_cd().tool_type);
-        println!("Directories: {:?}", self.get_cd().directories);
-        println!("Extensions: {:?}", self.get_cd().extensions);
-        println!("Excluded items: {:?}", self.get_cd().excluded_items);
-        println!("Recursive search: {}", self.get_cd().recursive_search);
-        println!("Maximal file size: {}", self.get_cd().maximal_file_size);
-        println!("Minimal file size: {}", self.get_cd().minimal_file_size);
-        println!("Stopped search: {}", self.get_cd().stopped_search);
-        println!("Use cache: {}", self.get_cd().use_cache);
-        println!("Delete outdated cache: {}", self.get_cd().delete_outdated_cache);
-        println!("Save also as json: {}", self.get_cd().save_also_as_json);
-        println!("Delete method: {:?}", self.get_cd().delete_method);
-        println!("Use reference folders: {}", self.get_cd().use_reference_folders);
-        println!("Dry run: {}", self.get_cd().dry_run);
-        println!("Hide hard links: {}", self.get_cd().hide_hard_links);
+        eprintln!("Tool type: {:?}", self.get_cd().tool_type);
+        eprintln!("Directories: {:?}", self.get_cd().directories);
+        eprintln!("Extensions: {:?}", self.get_cd().extensions);
+        eprintln!("Excluded items: {:?}", self.get_cd().excluded_items);
+        eprintln!("Recursive search: {}", self.get_cd().recursive_search);
+        eprintln!("Maximal file size: {}", self.get_cd().maximal_file_size);
+        eprintln!("Minimal file size: {}", self.get_cd().minimal_file_size);
+        eprintln!("Stopped search: {}", self.get_cd().stopped_search);
+        eprintln!("Use cache: {}", self.get_cd().use_cache);
+        eprintln!("Delete outdated cache: {}", self.get_cd().delete_outdated_cache);
+        eprintln!("Save also as json: {}", self.get_cd().save_also_as_json);
+        eprintln!("Delete method: {:?}", self.get_cd().delete_method);
+        eprintln!("Use reference folders: {}", self.get_cd().use_reference_folders);
+        eprintln!("Dry run: {}", self.get_cd().dry_run);
+        eprintln!("Hide hard links: {}", self.get_cd().hide_hard_links);
 
-        println!("---------------DEBUG PRINT MESSAGES---------------");
-        println!("Errors size - {}", self.get_cd().text_messages.errors.len());
-        println!("Warnings size - {}", self.get_cd().text_messages.warnings.len());
-        println!("Messages size - {}", self.get_cd().text_messages.messages.len());
+        eprintln!("---------------DEBUG PRINT MESSAGES---------------");
+        eprintln!("Errors size - {}", self.get_cd().text_messages.errors.len());
+        eprintln!("Warnings size - {}", self.get_cd().text_messages.warnings.len());
+        eprintln!("Messages size - {}", self.get_cd().text_messages.messages.len());
     }
 }
 

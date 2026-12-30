@@ -43,17 +43,17 @@ impl DeletingItems for FileSearch {
 }
 
 impl DebugPrint for FileSearch {
-    #[expect(clippy::print_stdout)]
+    #[expect(clippy::print_stderr)]
     fn debug_print(&self) {
         if !cfg!(debug_assertions) || cfg!(test) {
             return;
         }
 
-        println!("### INDIVIDUAL DEBUG PRINT ###");
-        println!("Info: {:?}", self.information);
-        println!("Params: {:?}", self.params);
+        eprintln!("### INDIVIDUAL DEBUG PRINT ###");
+        eprintln!("Info: {:?}", self.information);
+        eprintln!("Params: {:?}", self.params);
         self.debug_print_common();
-        println!("-----------------------------------------");
+        eprintln!("-----------------------------------------");
     }
 }
 
@@ -102,8 +102,8 @@ impl PrintResults for FileSearch {
         Ok(())
     }
 
-    fn save_results_to_file_as_json(&self, file_name: &str, pretty_print: bool) -> std::io::Result<()> {
-        self.save_results_to_file_as_json_internal(file_name, &self.biggest_entries(), pretty_print)
+    fn write_results_as_json<T: Write>(&self, writer: &mut T, pretty_print: bool) -> std::io::Result<()> {
+        self.write_json(writer, &self.biggest_entries(), pretty_print)
     }
 }
 

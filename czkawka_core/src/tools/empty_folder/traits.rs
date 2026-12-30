@@ -49,16 +49,16 @@ impl Search for EmptyFolder {
 }
 
 impl DebugPrint for EmptyFolder {
-    #[expect(clippy::print_stdout)]
+    #[expect(clippy::print_stderr)]
     fn debug_print(&self) {
         if !cfg!(debug_assertions) || cfg!(test) {
             return;
         }
 
-        println!("---------------DEBUG PRINT---------------");
-        println!("Number of empty folders - {}", self.information.number_of_empty_folders);
+        eprintln!("---------------DEBUG PRINT---------------");
+        eprintln!("Number of empty folders - {}", self.information.number_of_empty_folders);
         self.debug_print_common();
-        println!("-----------------------------------------");
+        eprintln!("-----------------------------------------");
     }
 }
 
@@ -87,12 +87,8 @@ impl PrintResults for EmptyFolder {
         Ok(())
     }
 
-    fn save_results_to_file_as_json(&self, file_name: &str, pretty_print: bool) -> std::io::Result<()> {
-        self.save_results_to_file_as_json_internal(
-            file_name,
-            &self.empty_folder_list.keys().collect::<Vec<_>>(),
-            pretty_print,
-        )
+    fn write_results_as_json<T: Write>(&self, writer: &mut T, pretty_print: bool) -> std::io::Result<()> {
+        self.write_json(writer, &self.empty_folder_list.keys().collect::<Vec<_>>(), pretty_print)
     }
 }
 

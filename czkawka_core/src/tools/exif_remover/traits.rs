@@ -57,20 +57,20 @@ impl FixingItems for ExifRemover {
 }
 
 impl DebugPrint for ExifRemover {
-    #[expect(clippy::print_stdout)]
+    #[expect(clippy::print_stderr)]
     fn debug_print(&self) {
         if !cfg!(debug_assertions) || cfg!(test) {
             return;
         }
 
-        println!("### INDIVIDUAL DEBUG PRINT ###");
-        println!("Info: {:?}", self.information);
-        println!(
+        eprintln!("### INDIVIDUAL DEBUG PRINT ###");
+        eprintln!("Info: {:?}", self.information);
+        eprintln!(
             "Number of files with EXIF: {}",
             self.information.number_of_files_with_exif
         );
         self.debug_print_common();
-        println!("-----------------------------------------");
+        eprintln!("-----------------------------------------");
     }
 }
 
@@ -106,8 +106,8 @@ impl PrintResults for ExifRemover {
         Ok(())
     }
 
-    fn save_results_to_file_as_json(&self, file_name: &str, pretty_print: bool) -> std::io::Result<()> {
-        self.save_results_to_file_as_json_internal(file_name, &self.exif_files, pretty_print)
+    fn write_results_as_json<T: Write>(&self, writer: &mut T, pretty_print: bool) -> std::io::Result<()> {
+        self.write_json(writer, &self.exif_files, pretty_print)
     }
 }
 

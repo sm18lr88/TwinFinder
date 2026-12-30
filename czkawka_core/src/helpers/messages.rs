@@ -1,9 +1,11 @@
 //! Messages: Utility for collecting and printing messages, warnings, and errors.
 
+use serde::Serialize;
+
 use crate::flc;
 
 /// Stores messages, warnings, and errors for reporting.
-#[derive(Debug, Default, Clone)]
+#[derive(Debug, Default, Clone, Serialize)]
 pub struct Messages {
     pub critical: Option<String>,
     /// Informational messages.

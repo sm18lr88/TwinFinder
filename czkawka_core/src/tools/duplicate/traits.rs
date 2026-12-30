@@ -185,63 +185,63 @@ impl Search for DuplicateFinder {
 }
 
 impl DebugPrint for DuplicateFinder {
-    #[expect(clippy::print_stdout)]
+    #[expect(clippy::print_stderr)]
     fn debug_print(&self) {
         if !cfg!(debug_assertions) || cfg!(test) {
             return;
         }
-        println!("---------------DEBUG PRINT---------------");
-        println!(
+        eprintln!("---------------DEBUG PRINT---------------");
+        eprintln!(
             "Number of duplicated files by size(in groups) - {} ({})",
             self.information.number_of_duplicated_files_by_size, self.information.number_of_groups_by_size
         );
-        println!(
+        eprintln!(
             "Number of duplicated files by hash(in groups) - {} ({})",
             self.information.number_of_duplicated_files_by_hash, self.information.number_of_groups_by_hash
         );
-        println!(
+        eprintln!(
             "Number of duplicated files by name(in groups) - {} ({})",
             self.information.number_of_duplicated_files_by_name, self.information.number_of_groups_by_name
         );
-        println!(
+        eprintln!(
             "Lost space by size - {} ({} bytes)",
             format_size(self.information.lost_space_by_size, BINARY),
             self.information.lost_space_by_size
         );
-        println!(
+        eprintln!(
             "Lost space by hash - {} ({} bytes)",
             format_size(self.information.lost_space_by_hash, BINARY),
             self.information.lost_space_by_hash
         );
 
-        println!("### Other");
+        eprintln!("### Other");
 
-        println!("Files list size - {}", self.files_with_identical_size.len());
-        println!("Hashed files list size - {}", self.files_with_identical_hashes.len());
-        println!("Files with identical names - {}", self.files_with_identical_names.len());
-        println!(
+        eprintln!("Files list size - {}", self.files_with_identical_size.len());
+        eprintln!("Hashed files list size - {}", self.files_with_identical_hashes.len());
+        eprintln!("Files with identical names - {}", self.files_with_identical_names.len());
+        eprintln!(
             "Files with identical size names - {}",
             self.files_with_identical_size_names.len()
         );
-        println!(
+        eprintln!(
             "Files with identical names referenced - {}",
             self.files_with_identical_names_referenced.len()
         );
-        println!(
+        eprintln!(
             "Files with identical size names referenced - {}",
             self.files_with_identical_size_names_referenced.len()
         );
-        println!(
+        eprintln!(
             "Files with identical size referenced - {}",
             self.files_with_identical_size_referenced.len()
         );
-        println!(
+        eprintln!(
             "Files with identical hashes referenced - {}",
             self.files_with_identical_hashes_referenced.len()
         );
-        println!("Checking Method - {:?}", self.get_params().check_method);
+        eprintln!("Checking Method - {:?}", self.get_params().check_method);
         self.debug_print_common();
-        println!("-----------------------------------------");
+        eprintln!("-----------------------------------------");
     }
 }
 
@@ -465,54 +465,38 @@ impl PrintResults for DuplicateFinder {
     }
 
     // TODO - check if is possible to save also data in header about size and name in SizeName mode - https://github.com/qarmin/czkawka/issues/1137
-    fn save_results_to_file_as_json(&self, file_name: &str, pretty_print: bool) -> io::Result<()> {
+    fn write_results_as_json<T: Write>(&self, writer: &mut T, pretty_print: bool) -> io::Result<()> {
         if self.get_use_reference() {
             match self.get_params().check_method {
-                CheckingMethod::Name => self.save_results_to_file_as_json_internal(
-                    file_name,
-                    &self.files_with_identical_names_referenced,
-                    pretty_print,
-                ),
-                CheckingMethod::SizeName => self.save_results_to_file_as_json_internal(
-                    file_name,
+                CheckingMethod::Name => {
+                    self.write_json(writer, &self.files_with_identical_names_referenced, pretty_print)
+                }
+                CheckingMethod::SizeName => self.write_json(
+                    writer,
                     &self
                         .files_with_identical_size_names_referenced
                         .values()
                         .collect::<Vec<_>>(),
                     pretty_print,
                 ),
-                CheckingMethod::Size => self.save_results_to_file_as_json_internal(
-                    file_name,
-                    &self.files_with_identical_size_referenced,
-                    pretty_print,
-                ),
-                CheckingMethod::Hash => self.save_results_to_file_as_json_internal(
-                    file_name,
-                    &self.files_with_identical_hashes_referenced,
-                    pretty_print,
-                ),
+                CheckingMethod::Size => {
+                    self.write_json(writer, &self.files_with_identical_size_referenced, pretty_print)
+                }
+                CheckingMethod::Hash => {
+                    self.write_json(writer, &self.files_with_identical_hashes_referenced, pretty_print)
+                }
                 _ => panic!(),
             }
         } else {
             match self.get_params().check_method {
-                CheckingMethod::Name => self.save_results_to_file_as_json_internal(
-                    file_name,
-                    &self.files_with_identical_names,
-                    pretty_print,
-                ),
-                CheckingMethod::SizeName => self.save_results_to_file_as_json_internal(
-                    file_name,
+                CheckingMethod::Name => self.write_json(writer, &self.files_with_identical_names, pretty_print),
+                CheckingMethod::SizeName => self.write_json(
+                    writer,
                     &self.files_with_identical_size_names.values().collect::<Vec<_>>(),
                     pretty_print,
                 ),
-                CheckingMethod::Size => {
-                    self.save_results_to_file_as_json_internal(file_name, &self.files_with_identical_size, pretty_print)
-                }
-                CheckingMethod::Hash => self.save_results_to_file_as_json_internal(
-                    file_name,
-                    &self.files_with_identical_hashes,
-                    pretty_print,
-                ),
+                CheckingMethod::Size => self.write_json(writer, &self.files_with_identical_size, pretty_print),
+                CheckingMethod::Hash => self.write_json(writer, &self.files_with_identical_hashes, pretty_print),
                 _ => panic!(),
             }
         }
