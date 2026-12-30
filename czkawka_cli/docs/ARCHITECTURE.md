@@ -13,10 +13,14 @@ terminal.
 
 ```
 czkawka_cli/src/
-├-- main.rs       # Entry point, thread spawning, tool dispatchers
+├-- main.rs       # Entry point, thread spawning, run_command + tool dispatchers
 ├-- commands.rs   # All clap CLI argument definitions
+├-- output.rs     # Result files, text output or the --json document, CliOutput
 ├-- parsers.rs    # parse_* clap value-parser functions used by commands.rs
-└-- progress.rs   # indicatif progress bar rendering
+├-- progress.rs   # indicatif progress bar rendering
+└-- mcp/
+    ├-- mod.rs    # `mcp` subcommand: MCP server loop on stdin/stdout
+    └-- tools.rs  # MCP tools generated from the clap subcommands
 ```
 
 ---
@@ -28,7 +32,8 @@ main()
  ├- Parse args (clap)
  ├- Create crossbeam channel  (Sender<ProgressData>, Receiver<ProgressData>)
  ├- Create Arc<AtomicBool> stop_flag
- ├- spawn calculation_thread → dispatches to one of 14 tool functions
+ ├- `mcp` → mcp::serve() instead of the steps below (see MCP Server)
+ ├- spawn calculation_thread → run_command dispatches to one of the tool functions
  ├- Register Ctrl+C handler → sets stop_flag = true
  ├- connect_progress(&progress_receiver)   [blocks, renders progress bar]
  └- join calculation_thread → print output → exit(11) if items found
@@ -60,6 +65,7 @@ variants:
 | `BadNames`        | `bad-names`      | Find problematic file names             |
 | `VideoOptimizer`  | `video-optimizer`| Transcode or crop videos                |
 | `ExifRemover`     | `exif-remover`   | Remove EXIF metadata from images        |
+| `Mcp`             | `mcp`            | MCP server for AI agents (no scan)      |
 
 ### `CommonCliItems` (shared by every subcommand)
 
@@ -74,6 +80,7 @@ variants:
 - `-C` save compact JSON results to file
 - `--pretty-file-to-save` (`-p`) save pretty JSON results to file
 - `-N` / `-M` suppress result/message output
+- `--json` print one JSON document to stdout instead of text
 - `-W` suppress non-zero exit code when items found
 - `-T` thread count (0 = all CPUs)
 - `-H` disable cache
@@ -125,12 +132,46 @@ The stage label (e.g. "Calculating hashes", "Reading tags") is derived from the
 
 ## Result Output
 
-`save_and_write_results_to_writer` writes three optional file formats (text,
-compact JSON, pretty JSON) and buffers stdout output, which is printed after the
-thread join. The `CliOutput.found_any_files` flag drives the exit code:
+`save_and_write_results_to_writer` (`output.rs`) writes three optional file
+formats (text, compact JSON, pretty JSON) and buffers stdout output, which is
+printed after the thread join. With `--json` the stdout output is one document
+`{"found_any_items", "results", "messages"}`: `results` comes from
+`PrintResults::write_results_as_json` (the same JSON as `-C`), `messages` is the
+serialized `Messages`, and `-N` / `-M` make them `null`. The
+`CliOutput.found_any_files` flag drives the exit code:
 
 - `exit(11)` when items are found (and `-W` is not set) - useful in scripts.
 - `exit(0)` otherwise.
+
+---
+
+## MCP Server (`mcp/`)
+
+`czkawka_cli mcp` serves every scan to AI agents over the Model Context
+Protocol: newline-delimited JSON-RPC 2.0 on stdin/stdout, protocol versions
+2024-11-05 to 2025-11-25, capability `tools` only.
+
+- **Tools from clap** (`tools.rs`): every leaf subcommand of `Args::command()`
+  except `completions` and `mcp` is a tool (`video-optimizer transcode` becomes
+  `video_optimizer_transcode`). Each visible long option is a property of the
+  input schema (flag → boolean, `Append`/delimited → array, numeric value
+  parser → integer/number, possible values → enum, help → description,
+  required → required). A call is turned back into `--long=value` arguments and
+  parsed by `Args::try_parse_from`, so validation and defaults are the CLI's.
+  `--json` is always added; `thread-number` and `ignore-error-code-on-found`
+  are not offered.
+- **Threads** (`mod.rs`): a reader thread forwards stdin lines; the main thread
+  owns stdout and the state. A `tools/call` starts `run_command` on a worker
+  thread (`catch_unwind`, a panic becomes an `isError` result). While it runs
+  the main thread answers `ping`, queues other requests, turns `ProgressData`
+  into `notifications/progress` (only growing values, for a `progressToken`)
+  and sets the stop flag on `notifications/cancelled` (no response is sent for
+  a cancelled request). Closing stdin stops the scan and ends the server.
+- **Errors**: malformed JSON → -32700, unknown method → -32601, unknown tool →
+  -32602; wrong arguments and clap errors → a tool result with `isError`.
+- The rayon global pool can be built once, so `set_common_settings` sets the
+  number of threads only for the first scan of the process.
+- Debug builds print `DebugPrint` dumps to stderr, never to stdout.
 
 ---
 
@@ -151,6 +192,7 @@ and stop gracefully when it is `true`.
 | `crossbeam-channel`| Unbounded channel for progress   |
 | `ctrlc` 3.4        | SIGINT / Ctrl+C handling         |
 | `humansize` 2.1    | Human-readable byte sizes        |
+| `serde_json`       | `--json` document, MCP messages  |
 | `czkawka_core`     | All scanning logic               |
 
 ### Optional features (forwarded to `czkawka_core`)

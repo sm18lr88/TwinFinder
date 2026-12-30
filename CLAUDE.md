@@ -50,3 +50,4 @@ Fluent `.ftl` files, English is the source. Edit only `i18n/en/*.ftl` (`krokiet.
 - `docs/TODO.md` what is missing or to verify; update in the same commit as the work.
 - `<crate>/docs/ARCHITECTURE.md` per-crate details, linked from each crate's `CLAUDE.md`.
 - `misc/` helper scripts (`ruff`, `pyrefly`, config in `misc/pyproject.toml`).
+- `skills/czkawka-cli/SKILL.md` agent skill for AI agents that use `czkawka_cli` (`--json`, `mcp`); update it when CLI options change.

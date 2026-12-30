@@ -16,6 +16,14 @@
 - Filter: glob mode (`*.jpg`) next to plain text and regex.
 - Krokiet File Search: the Type column of the list is still text (it shows the category name), while the toggles above are icons; decide together with the list redesign.
 
+## AI agents (`--json`, `mcp`, skill)
+
+- Verify: `czkawka_cli mcp` was tested on Windows only (official Python MCP SDK client and a raw JSON-RPC driver: tools, errors, progress, cancellation); not yet with Claude Desktop, VS Code or Cursor as clients, and not on Linux or macOS.
+- MCP: `outputSchema` and `structuredContent` per tool; `resources` with the last results so a client can read big results in parts.
+- A real removal run does not list the removed files in `messages` (only the dry run lists `Would delete`); report them, so agents can confirm what happened.
+- Register `czkawka_cli` in the CLI-Hub `public_registry.json` of HKUDS/CLI-Anything (`skill_md`: `npx skills add qarmin/czkawka --skill czkawka-cli`).
+- Fluent isolation marks (U+2068, U+2069) around numbers end up in the `--json` messages; agents read them fine, but plain text would be cleaner.
+
 ## Removing Symphonia, rodio
 
 - Tests of Video Optimizer, Similar Videos and Same Music in Krokiet (`krokiet/tests/real_backend.rs`) were removed with ffmpeg that made their media; bring them back with small fixture files.

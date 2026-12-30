@@ -9,6 +9,7 @@ Czkawka CLI is a terminal frontend for `czkawka_core` that exposes all scanning 
 - [Quick Start](#quick-start)
 - [Common Flags](#common-flags)
 - [Output Formats and Exit Codes](#output-formats-and-exit-codes)
+- [AI Agents (JSON output and MCP server)](#ai-agents-json-output-and-mcp-server)
 - [Tools](#tools)
   - [dup - Duplicate Files](#dup---duplicate-files)
   - [empty-folders](#empty-folders)
@@ -101,6 +102,7 @@ These flags are available for every tool:
 | `-T` | `--thread-number` | 0 (all) | Limit CPU threads; 0 = all available |
 | `-N` | `--do-not-print-results` | false | Suppress result output to console |
 | `-M` | `--do-not-print-messages` | false | Suppress all messages, warnings, errors |
+| | `--json` | false | Print one JSON document to stdout instead of text (see [AI Agents](#ai-agents-json-output-and-mcp-server)) |
 | `-W` | `--ignore-error-code-on-found` | false | Return exit code 0 even when files found |
 | `-H` | `--disable-cache` | false | Disable the hash/metadata cache entirely |
 | | `--keep-outdated-cache` | false | Do not remove cache entries of missing or modified files |
@@ -158,6 +160,53 @@ All three output formats can be combined in a single command:
 | `11` | Success, matching files were found |
 
 Use `-W` / `--ignore-error-code-on-found` in CI/scripts where "files found" is not an error condition.
+
+---
+
+## AI Agents (JSON output and MCP server)
+
+AI agents (Claude, Codex, Copilot, Cursor and others) can run every tool for you in two ways. Both run the same scans with the same options as the commands below.
+
+### `--json`: one JSON document on stdout
+
+```shell
+czkawka_cli dup -d C:\Users\me\Pictures --json -W
+```
+
+stdout then holds only this document (progress bars go to stderr and disappear when stderr is not a terminal):
+
+```json
+{"found_any_items": true, "results": [...], "messages": {"critical": null, "messages": [], "warnings": [], "errors": []}}
+```
+
+- `results` is the same JSON that `-C` saves; its shape depends on the tool (groups of files for `dup`, `image`, `video`, `music`, a list for the others).
+- `-N` sets `results` to `null` and `-M` sets `messages` to `null`. For big scans combine `-C results.json -N --json`: the file keeps everything, stdout only the summary.
+- Exit codes do not change: add `-W` so finding files does not return 11.
+
+### `czkawka_cli mcp`: Model Context Protocol server
+
+`czkawka_cli mcp` serves all tools over MCP on stdin/stdout. Every subcommand is one tool (`dup`, `empty_folders`, `big`, `video_optimizer_transcode`, ...), its long options are the tool arguments (`{"directories": ["C:\\Users\\me\\Pictures"], "delete-method": "AEN", "dry-run": true}`), and the result is the `--json` document. One scan runs at a time, the client gets progress notifications, and cancelling the request stops the scan.
+
+Add it to an agent as a stdio server:
+
+```shell
+# Claude Code
+claude mcp add czkawka -- C:\Tools\czkawka_cli.exe mcp
+# Codex CLI
+codex mcp add czkawka -- C:\Tools\czkawka_cli.exe mcp
+```
+
+Claude Desktop, Cursor and VS Code use a JSON file (`%APPDATA%\Claude\claude_desktop_config.json` for Claude Desktop):
+
+```json
+{"mcpServers": {"czkawka": {"command": "C:\\Tools\\czkawka_cli.exe", "args": ["mcp"]}}}
+```
+
+Nothing is deleted, moved, renamed or rewritten unless a delete or fix argument is set (`delete-method`, `delete-files`, `fix-names`, `fix-extensions`, `fix-exif`, `fix-videos`). Agents are told to run with `dry-run` first and ask before removing anything, and every tool is marked destructive, so clients ask before running it.
+
+### Agent skill
+
+[`skills/czkawka-cli/SKILL.md`](../skills/czkawka-cli/SKILL.md) teaches an agent to use the CLI directly. Install it with `npx skills add qarmin/czkawka --skill czkawka-cli`, or copy the folder into the skills folder of your agent (for example `%USERPROFILE%\.claude\skills`).
 
 ---
 
