@@ -162,6 +162,13 @@ pub enum Commands {
     ExifRemover(ExifRemoverArgs),
     #[clap(name = "completions", about = "Generates shell completions", hide = true)]
     Completions(CompletionsArgs),
+    #[clap(
+        name = "mcp",
+        about = "Serves all tools to AI agents as an MCP server on stdin/stdout",
+        long_about = "Runs a Model Context Protocol server on stdin/stdout, so AI agents (Claude, Codex, Copilot, Cursor and others) can run every tool of this CLI. Each tool takes the long options of its subcommand as arguments and returns the --json document. Add it to an agent as a stdio server with the command 'czkawka_cli.exe mcp'.",
+        after_help = "EXAMPLE:\n    claude mcp add czkawka -- C:\\Tools\\czkawka_cli.exe mcp"
+    )]
+    Mcp,
 }
 
 #[derive(Debug, clap::Args)]

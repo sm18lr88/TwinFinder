@@ -1,6 +1,6 @@
 use std::{
     path::PathBuf,
-    sync::{Arc, atomic::AtomicBool},
+    sync::{Arc, Once, atomic::AtomicBool},
     thread,
 };
 
@@ -52,6 +52,7 @@ use crate::{
 };
 
 mod commands;
+mod mcp;
 mod output;
 mod parsers;
 mod progress;
@@ -76,6 +77,11 @@ fn main() {
         config_cache_path_set_result.infos,
         config_cache_path_set_result.warnings,
     );
+
+    if matches!(command, Commands::Mcp) {
+        mcp::serve();
+        return;
+    }
 
     if cfg!(debug_assertions) {
         debug!("Running command - {command:?}");
@@ -135,7 +141,9 @@ fn run_command(command: Commands, stop_flag: &Arc<AtomicBool>, progress_sender: 
             video_optimizer(video_optimizer_args, stop_flag, progress_sender)
         }
         Commands::ExifRemover(exif_remover_args) => exif_remover(exif_remover_args, stop_flag, progress_sender),
-        Commands::Completions(_) => unreachable!("Completions are handled before the scan starts"),
+        Commands::Completions(_) | Commands::Mcp => {
+            unreachable!("Completions and MCP are handled before a scan starts")
+        }
     }
 }
 
@@ -779,7 +787,9 @@ fn set_common_settings<T>(
 ) where
     T: AllTraits,
 {
-    set_number_of_threads(common_cli_items.thread_number);
+    // The global thread pool can be built once, so in `mcp` the first scan sets it for the whole session.
+    static THREADS: Once = Once::new();
+    THREADS.call_once(|| set_number_of_threads(common_cli_items.thread_number));
 
     let mut included_directories = common_cli_items.directories.clone();
     if let Some(reference_directories) = reference_directories {
