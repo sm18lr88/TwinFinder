@@ -52,12 +52,6 @@ def build_rules(old: str, new: str, iso_date: str) -> list[Rule]:
         Rule(".github/ISSUE_TEMPLATE/BUG_REPORT.md", f"version: {esc},", f"version: {new},"),
         Rule(".github/ISSUE_TEMPLATE/BUG_REPORT.md", f"e.g. {esc} cli/gui", f"e.g. {new} cli/gui"),
     ]
-    old_major_minor = ".".join(old.split(".")[:2])
-    new_major_minor = ".".join(new.split(".")[:2])
-    if old_major_minor != new_major_minor:
-        rules.append(
-            Rule("README.md", f"about the {re.escape(old_major_minor)} release", f"about the {new_major_minor} release")
-        )
     for crate in CRATES:
         manifest = f"{crate}/Cargo.toml"
         rules.append(Rule(manifest, f'^version = "{esc}"$', f'version = "{new}"'))
@@ -113,7 +107,6 @@ def main() -> None:
     print(format_green(f"Changed version {old_version} -> {new_version} ({iso_date}) in {len(contents)} files"))
     print(format_yellow("Remaining manual steps:"))
     print(format_yellow("  - add the CHANGELOG.md entry with the release date"))
-    print(format_yellow("  - update the release article links in README.md"))
     print(format_yellow("  - regenerate cedinia/THIRD_PARTY_LICENSES.txt with `just gen_cedinia_licenses`"))
 
 
