@@ -1113,6 +1113,12 @@ pub struct CommonCliItems {
     #[clap(flatten)]
     pub do_not_print: DoNotPrint,
     #[clap(
+        long,
+        help = "Print results as one JSON document",
+        long_help = "Prints one JSON document to stdout instead of text: {\"found_any_items\": bool, \"results\": <the same JSON that -C saves>, \"messages\": {\"critical\", \"messages\", \"warnings\", \"errors\"}}. With -N the results are null, with -M the messages are null. Meant for scripts and AI agents."
+    )]
+    pub json: bool,
+    #[clap(
         short = 'W',
         long,
         help = "Ignore error code when files are found",

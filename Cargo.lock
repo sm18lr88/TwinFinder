@@ -1100,6 +1100,7 @@ dependencies = [
  "czkawka_core",
  "indicatif",
  "log",
+ "serde_json",
 ]
 
 [[package]]

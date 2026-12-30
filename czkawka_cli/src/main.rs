@@ -15,7 +15,7 @@ use czkawka_core::{
         progress_data::ProgressData,
         set_number_of_threads,
         tool_data::{CommonData, DeleteMethod},
-        traits::{AllTraits, FixingItems, PrintResults, Search},
+        traits::{AllTraits, FixingItems, Search},
     },
     tools::{
         bad_extensions::{BadExtensions, BadExtensionsFixParams, BadExtensionsParameters},
@@ -38,7 +38,7 @@ use czkawka_core::{
         },
     },
 };
-use log::{debug, error, info};
+use log::{debug, info};
 
 use crate::{
     commands::{
@@ -47,19 +47,14 @@ use crate::{
         SDMethod, SameMusicArgs, SimilarImagesArgs, SimilarVideosArgs, TemporaryArgs, VideoOptimizerArgs,
         validate_file_sizes,
     },
+    output::{CliOutput, save_and_write_results_to_writer},
     progress::connect_progress,
 };
 
 mod commands;
+mod output;
 mod parsers;
 mod progress;
-
-#[derive(Debug)]
-pub struct CliOutput {
-    pub found_any_files: bool,
-    pub ignored_error_code_on_found: bool,
-    pub output: String,
-}
 
 fn main() {
     if cfg!(debug_assertions) {
@@ -92,38 +87,7 @@ fn main() {
 
     let calculate_thread = thread::Builder::new()
         .stack_size(DEFAULT_THREAD_SIZE)
-        .spawn(move || match command {
-            Commands::Duplicates(duplicates_args) => duplicates(duplicates_args, &stop_flag, &progress_sender),
-            Commands::EmptyFolders(empty_folders_args) => {
-                empty_folders(empty_folders_args, &stop_flag, &progress_sender)
-            }
-            Commands::BiggestFiles(biggest_files_args) => {
-                biggest_files(biggest_files_args, &stop_flag, &progress_sender)
-            }
-            Commands::DiskUsage(disk_usage_args) => disk_usage(disk_usage_args, &stop_flag, &progress_sender),
-            Commands::EmptyFiles(empty_files_args) => empty_files(empty_files_args, &stop_flag, &progress_sender),
-            Commands::Temporary(temporary_args) => temporary(temporary_args, &stop_flag, &progress_sender),
-            Commands::SimilarImages(similar_images_args) => {
-                similar_images(similar_images_args, &stop_flag, &progress_sender)
-            }
-            Commands::SameMusic(same_music_args) => same_music(same_music_args, &stop_flag, &progress_sender),
-            Commands::InvalidSymlinks(invalid_symlinks_args) => {
-                invalid_symlinks(invalid_symlinks_args, &stop_flag, &progress_sender)
-            }
-            Commands::BrokenFiles(broken_files_args) => broken_files(broken_files_args, &stop_flag, &progress_sender),
-            Commands::SimilarVideos(similar_videos_args) => {
-                similar_videos(similar_videos_args, &stop_flag, &progress_sender)
-            }
-            Commands::BadExtensions(bad_extensions_args) => {
-                bad_extensions(bad_extensions_args, &stop_flag, &progress_sender)
-            }
-            Commands::BadNames(bad_names_args) => bad_names(bad_names_args, &stop_flag, &progress_sender),
-            Commands::VideoOptimizer(video_optimizer_args) => {
-                video_optimizer(video_optimizer_args, &stop_flag, &progress_sender)
-            }
-            Commands::ExifRemover(exif_remover_args) => exif_remover(exif_remover_args, &stop_flag, &progress_sender),
-            Commands::Completions(_) => unreachable!("Completions are handled before the scan starts"),
-        })
+        .spawn(move || run_command(command, &stop_flag, &progress_sender))
         .expect("Failed to spawn calculation thread");
 
     ctrlc::set_handler(move || {
@@ -148,6 +112,31 @@ fn main() {
         std::process::exit(11);
     }
     std::process::exit(0);
+}
+
+fn run_command(command: Commands, stop_flag: &Arc<AtomicBool>, progress_sender: &Sender<ProgressData>) -> CliOutput {
+    match command {
+        Commands::Duplicates(duplicates_args) => duplicates(duplicates_args, stop_flag, progress_sender),
+        Commands::EmptyFolders(empty_folders_args) => empty_folders(empty_folders_args, stop_flag, progress_sender),
+        Commands::BiggestFiles(biggest_files_args) => biggest_files(biggest_files_args, stop_flag, progress_sender),
+        Commands::DiskUsage(disk_usage_args) => disk_usage(disk_usage_args, stop_flag, progress_sender),
+        Commands::EmptyFiles(empty_files_args) => empty_files(empty_files_args, stop_flag, progress_sender),
+        Commands::Temporary(temporary_args) => temporary(temporary_args, stop_flag, progress_sender),
+        Commands::SimilarImages(similar_images_args) => similar_images(similar_images_args, stop_flag, progress_sender),
+        Commands::SameMusic(same_music_args) => same_music(same_music_args, stop_flag, progress_sender),
+        Commands::InvalidSymlinks(invalid_symlinks_args) => {
+            invalid_symlinks(invalid_symlinks_args, stop_flag, progress_sender)
+        }
+        Commands::BrokenFiles(broken_files_args) => broken_files(broken_files_args, stop_flag, progress_sender),
+        Commands::SimilarVideos(similar_videos_args) => similar_videos(similar_videos_args, stop_flag, progress_sender),
+        Commands::BadExtensions(bad_extensions_args) => bad_extensions(bad_extensions_args, stop_flag, progress_sender),
+        Commands::BadNames(bad_names_args) => bad_names(bad_names_args, stop_flag, progress_sender),
+        Commands::VideoOptimizer(video_optimizer_args) => {
+            video_optimizer(video_optimizer_args, stop_flag, progress_sender)
+        }
+        Commands::ExifRemover(exif_remover_args) => exif_remover(exif_remover_args, stop_flag, progress_sender),
+        Commands::Completions(_) => unreachable!("Completions are handled before the scan starts"),
+    }
 }
 
 fn duplicates(
@@ -761,57 +750,6 @@ fn exif_remover(
     }
 
     save_and_write_results_to_writer(&tool, &common_cli_items)
-}
-
-fn save_and_write_results_to_writer<T: CommonData + PrintResults>(
-    component: &T,
-    common_cli_items: &CommonCliItems,
-) -> CliOutput {
-    if let Some(file_name) = common_cli_items.file_to_save.file_name()
-        && let Err(e) = component.print_results_to_file(file_name)
-    {
-        error!("Failed to save results to file {e}");
-    }
-    if let Some(file_name) = common_cli_items.json_compact_file_to_save.file_name()
-        && let Err(e) = component.save_results_to_file_as_json(file_name, false)
-    {
-        error!("Failed to save compact json results to file {e}");
-    }
-    if let Some(file_name) = common_cli_items.json_pretty_file_to_save.file_name()
-        && let Err(e) = component.save_results_to_file_as_json(file_name, true)
-    {
-        error!("Failed to save pretty json results to file {e}");
-    }
-
-    let mut buf_writer = std::io::BufWriter::new(Vec::new());
-    if !common_cli_items.do_not_print.do_not_print_results {
-        let _ = component.print_results_to_writer(&mut buf_writer).map_err(|e| {
-            error!("Failed to print results to output: {e}");
-        });
-    }
-
-    if !common_cli_items.do_not_print.do_not_print_messages {
-        let _ = component
-            .get_text_messages()
-            .print_messages_to_writer(&mut buf_writer)
-            .map_err(|e| {
-                error!("Failed to print results to output: {e}");
-            });
-    }
-
-    let mut cli_output = CliOutput {
-        found_any_files: component.found_any_items(),
-        ignored_error_code_on_found: common_cli_items.ignore_error_code_on_found,
-        output: String::new(),
-    };
-
-    if let Ok(file_vec) = buf_writer.into_inner()
-        && let Ok(output) = String::from_utf8(file_vec)
-    {
-        cli_output.output = output;
-    }
-
-    cli_output
 }
 
 fn set_simple_delete<T>(component: &mut T, s_delete: SDMethod)
