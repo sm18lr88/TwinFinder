@@ -1,7 +1,8 @@
 use std::{env, path::PathBuf};
 
 use handsome_logger::{
-    ActiveOutputs, CombinedLogger, ConfigBuilder, FormatText, Naming, RotationConfig, RotationType, TimeFormat,
+    ActiveOutputs, ColorChoice, CombinedLogger, ConfigBuilder, FormatText, Naming, RotationConfig, RotationType,
+    TerminalMode, TimeFormat,
 };
 use log::{LevelFilter, Record, info, warn};
 
@@ -44,8 +45,15 @@ pub fn setup_logger(disabled_terminal_printing: bool, app_name: &str, filtering_
         .set_format_text(FormatText::DefaultWithThreadFile.get(), None)
         .build();
 
+    // A frontend that disables terminal printing (the CLI) prints its results on stdout, so its logs, when
+    // switched on with RUST_LOG or ENABLE_TERMINAL_LOGS_IN_CLI, go to stderr.
+    let terminal_mode = if disabled_terminal_printing {
+        TerminalMode::Stderr
+    } else {
+        TerminalMode::Mixed
+    };
     let mut builder = CombinedLogger::builder()
-        .terminal(term_config)
+        .terminal_with(term_config, terminal_mode, ColorChoice::Auto)
         .fallback_to_terminal(true);
     let log_path = log_file_path(app_name);
     if let Some(path) = &log_path {
