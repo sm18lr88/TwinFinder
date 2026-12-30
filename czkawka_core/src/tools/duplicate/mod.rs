@@ -143,11 +143,15 @@ pub struct DuplicateFinder {
 
 #[cfg(target_family = "windows")]
 fn filter_hard_links(vec_file_entry: Vec<FileEntry>) -> Vec<FileEntry> {
-    let mut inodes: IndexSet<u128> = IndexSet::with_capacity(vec_file_entry.len());
+    // File ids are unique only within a volume; new NTFS volumes even give their first files the same ids.
+    let mut inodes: IndexSet<(u64, u128)> = IndexSet::with_capacity(vec_file_entry.len());
     let mut identical: Vec<FileEntry> = Vec::with_capacity(vec_file_entry.len());
     for f in vec_file_entry {
-        if let Ok(file_id::FileId::HighRes { file_id, .. }) = file_id::get_high_res_file_id(&f.path)
-            && !inodes.insert(file_id)
+        if let Ok(file_id::FileId::HighRes {
+            volume_serial_number,
+            file_id,
+        }) = file_id::get_high_res_file_id(&f.path)
+            && !inodes.insert((volume_serial_number, file_id))
         {
             continue;
         }
