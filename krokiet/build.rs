@@ -3,11 +3,11 @@ fn main() {
     embed_windows_resources();
 }
 
-/// The icon and the version information of `krokiet.exe`; does nothing for other targets.
+/// The icon and the version information of `twinfinder.exe`; does nothing for other targets.
 fn embed_windows_resources() {
     zelazo_build::WindowsResources::from_cargo()
         .icon("assets/krokiet.ico")
-        .product("Krokiet")
+        .product("TwinFinder")
         .copyright("Rafał Mikrut, MIT")
         .embed()
         .expect("the resources of the executable");

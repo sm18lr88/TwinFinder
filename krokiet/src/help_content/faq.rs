@@ -18,17 +18,17 @@ pub const FAQ: Section = Section {
                 Block::Answer(
                     "No. It has no telemetry, no update checks and no networking code. Official downloads are only on the GitHub releases page and on crates.io.",
                 ),
-                Block::Question("What is the difference between Czkawka, Krokiet and the CLI?"),
+                Block::Question("What is the difference between TwinFinder, Krokiet, Czkawka and the CLI?"),
                 Block::Answer(
-                    "All of them use the same scanning engine. Krokiet is the current graphical interface, the GTK version is deprecated and receives no new features, and czkawka_cli is the command line version for scripts.",
+                    "All of them use the same scanning engine. TwinFinder is a fork of Krokiet, the current graphical interface of Czkawka, the GTK version is deprecated and receives no new features, and twinfinder_cli is the command line version for scripts.",
                 ),
                 Block::Question("What is the license?"),
                 Block::Answer(
-                    "The engine, the command line tool, Krokiet, Cedinia and the GTK version are MIT. Images and audio are CC BY 4.0.",
+                    "The engine, the command line tool, TwinFinder, Cedinia and the GTK version are MIT. Images and audio are CC BY 4.0.",
                 ),
                 Block::Question("Which build should I download?"),
                 Block::Answer(
-                    "Take the krokiet build for your system with the default renderer. Use the other renderers only if the default one shows blurry text or crashes. Builds with heif, raw or avif in the name are needed only for those image formats. AppImage is no longer provided, and Snap and Flatpak are outdated.",
+                    "Take the twinfinder build for your system with the default renderer. Use the other renderers only if the default one shows blurry text or crashes. Builds with heif, raw or avif in the name are needed only for those image formats. AppImage is no longer provided, and Snap and Flatpak are outdated.",
                 ),
                 Block::Question("Which systems are supported?"),
                 Block::Answer(
@@ -141,7 +141,7 @@ pub const FAQ: Section = Section {
                 Block::Answer(
                     "Use a build with the matching feature and install its library. Plain builds do not include HEIF and AVIF.",
                 ),
-                Block::Question("The antivirus reports Krokiet as a threat."),
+                Block::Question("The antivirus reports TwinFinder as a threat."),
                 Block::Answer(
                     "This is a known false positive of optimized Rust binaries. The files are built from open source code on a public CI. Allow the file or report it to the antivirus vendor.",
                 ),

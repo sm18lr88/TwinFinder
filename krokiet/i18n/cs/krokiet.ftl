@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    Může to být způsobeno chybějícími nebo nefunkčními ovladači OpenGL/Vulkan, spuštěním aplikace ve virtuálním stroji nebo chybou v Krokiet nebo jedné z jeho knihoven.
+    Může to být způsobeno chybějícími nebo nefunkčními ovladači OpenGL/Vulkan, spuštěním aplikace ve virtuálním stroji nebo chybou v TwinFinder nebo jedné z jeho knihoven.
     
     Můžete zkusit spustit různá sestavení (skia_opengl, skia_vulkan, femtovg_opengl - výchozí) nebo se softwarovým vykreslováním, abyste zjistili, zda to problém vyřeší.
 rust_loaded_preset = Načtené přednastavení { $preset_idx }
@@ -117,7 +117,7 @@ cancel_button = Zrušit
 yes_text = ano
 no_text = ne
 do_you_want_to_continue = Chcete pokračovat?
-main_window_title = Krokiet (Kroketa) - čistič dat
+main_window_title = TwinFinder - čistič dat
 file_dialog_open = Pro pokračování zavřete okno
 scan_button = Skenovat
 stop_button = Zastavit

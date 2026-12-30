@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    قد يكون ذلك بسبب نقص أو تلف تعريفات OpenGL/Vulkan، أو تشغيل التطبيق في جهاز افتراضي أو خلل في Krokiet أو أحد مكتباته.
+    قد يكون ذلك بسبب نقص أو تلف تعريفات OpenGL/Vulkan، أو تشغيل التطبيق في جهاز افتراضي أو خلل في TwinFinder أو أحد مكتباته.
     
     يمكنك محاولة تشغيل إصدارات مختلفة (skia_opengl، skia_vulkan، femtovg_opengl - الافتراضي) أو مع مُسرِّع رسومي للبرامج لتحديد ما إذا كان ذلك يحل المشكلة.
 rust_loaded_preset = تم تحميل الإعداد المسبق { $preset_idx }
@@ -117,7 +117,7 @@ cancel_button = إلغاء
 yes_text = نعم
 no_text = لا
 do_you_want_to_continue = هل تريد المتابعة؟
-main_window_title = Krokiet (كروكيت) - منظف البيانات
+main_window_title = TwinFinder - منظف البيانات
 file_dialog_open = إغلاق نافذة الحوار للمتابعة
 scan_button = فحص
 stop_button = توقف
@@ -149,7 +149,7 @@ other_apps_open_button = فتح
 other_apps_szyszka_desc = إعادة تسمية الملفات بسرعة وقوة.
 other_apps_mykrut_desc = مدير ملفات لينكس بسيط وسريع وله نهج واضح.
 other_apps_dcmki_viewer_desc = عارض ديكوم بسيط.
-other_apps_video_thumbnailer_desc = تغليف حول مولد مصغرات الفيديو المستخدم في Czkawka.
+other_apps_video_thumbnailer_desc = تغليف حول مولد مصغرات الفيديو المستخدم في TwinFinder.
 other_apps_space_finder_desc = الباحث البسيط عن أكبر الملفات على النظام الخاص بك.
 other_apps_system_info_collector_desc = يجمع استخدام RAM/CPU من نظام التشغيل ويعرضها كرسوم بيانية.
 included_paths = المسارات المضمنة

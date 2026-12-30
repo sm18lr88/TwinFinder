@@ -1,4 +1,4 @@
-# czkawka_cli
+# czkawka_cli (executable: `twinfinder_cli`)
 
 Thin command-line wrapper around `czkawka_core`: argument parsing (clap), thread orchestration, progress rendering, result output. No scanning logic here.
 

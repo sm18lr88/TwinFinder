@@ -1,4 +1,6 @@
-# Czkawka
+# TwinFinder
+
+TwinFinder is a fork of Czkawka and Krokiet. The visible name is TwinFinder everywhere: `twinfinder` is the GUI executable (crate `krokiet`), `twinfinder_cli` the command line and MCP server (crate `czkawka_cli`). Crate and folder names stay as in the original, so its changes can still be merged.
 
 Cargo workspace (edition 2024) of a file cleaner with many scanning tools: duplicates, similar images/videos/music, empty files and folders, broken files, bad names/extensions, big files, EXIF remover, video optimizer, disk usage. Everything (code, comments, docs, commits) is in **English**.
 
@@ -36,7 +38,7 @@ Fluent `.ftl` files, English is the source. Edit only `i18n/en/*.ftl` (`krokiet.
 
 ## Useful commands
 
-`just run krokiet`, `just runr krokiet` (fast_release), `just fix`, `just krokiet <recipe>` (recipes of the crate: `shot`, `test`, `perf`, `capture`, `screens`), `just translate`, `just android`. Build profiles: `release`, `fast_release` (quick iteration), `rdebug` (profiling), `fastest` (benchmarks), `fastci`.
+`just run twinfinder`, `just runr twinfinder` (fast_release), `just fix`, `just krokiet <recipe>` (recipes of the crate: `shot`, `test`, `perf`, `capture`, `screens`), `just translate`, `just android`. Build profiles: `release`, `fast_release` (quick iteration), `rdebug` (profiling), `fastest` (benchmarks), `fastci`.
 
 ## Docs
 
@@ -50,4 +52,4 @@ Fluent `.ftl` files, English is the source. Edit only `i18n/en/*.ftl` (`krokiet.
 - `docs/TODO.md` what is missing or to verify; update in the same commit as the work.
 - `<crate>/docs/ARCHITECTURE.md` per-crate details, linked from each crate's `CLAUDE.md`.
 - `misc/` helper scripts (`ruff`, `pyrefly`, config in `misc/pyproject.toml`).
-- `skills/czkawka-cli/SKILL.md` agent skill for AI agents that use `czkawka_cli` (`--json`, `mcp`); update it when CLI options change.
+- `skills/twinfinder-cli/SKILL.md` agent skill for AI agents that use `twinfinder_cli` (`--json`, `mcp`); update it when CLI options change.

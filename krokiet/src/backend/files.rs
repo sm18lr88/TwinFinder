@@ -392,7 +392,7 @@ fn copy_symlink(source: &Path, wanted: &Path) -> std::io::Result<()> {
 }
 
 /// Removes the tags the scan kept for each file (the ignored tags stay), in place or into a copy named
-/// `*.czkawka_cleaned_exif.*`.
+/// `*.twinfinder_cleaned_exif.*`.
 pub fn clean_exif(files: Vec<(String, Vec<(u16, String)>)>, overwrite: bool, run: &ActionRun) -> Outcome {
     use czkawka_core::tools::exif_remover::core::clean_exif_tags;
     in_parallel(files, run, |(path, tags)| {

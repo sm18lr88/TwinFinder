@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    Esto puede ser causado por controladores OpenGL/Vulkan faltantes o defectuosos, ejecutando la aplicación en una máquina virtual o un error en Krokiet o en una de sus bibliotecas.
+    Esto puede ser causado por controladores OpenGL/Vulkan faltantes o defectuosos, ejecutando la aplicación en una máquina virtual o un error en TwinFinder o en una de sus bibliotecas.
     
     Puede intentar ejecutar diferentes versiones (skia_opengl, skia_vulkan, femtovg_opengl - la predeterminada) o con renderizador de software para ver si eso resuelve el problema.
 rust_loaded_preset = Preset cargado { $preset_idx }
@@ -117,7 +117,7 @@ cancel_button = Cancelar
 yes_text = sí
 no_text = no
 do_you_want_to_continue = ¿Quieres continuar?
-main_window_title = Krokiet (Croqueta) - Limpiador de datos
+main_window_title = TwinFinder - Limpiador de datos
 file_dialog_open = Cerrar la ventana de diálogo para continuar
 scan_button = Escanear
 stop_button = Parar

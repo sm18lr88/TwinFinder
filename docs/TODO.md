@@ -18,10 +18,10 @@
 
 ## AI agents (`--json`, `mcp`, skill)
 
-- Verify: `czkawka_cli mcp` was tested on Windows only (official Python MCP SDK client and a raw JSON-RPC driver: tools, errors, progress, cancellation); not yet with Claude Desktop, VS Code or Cursor as clients, and not on Linux or macOS.
+- Verify: `twinfinder_cli mcp` was tested on Windows only (official Python MCP SDK client and a raw JSON-RPC driver: tools, errors, progress, cancellation); not yet with Claude Desktop, VS Code or Cursor as clients, and not on Linux or macOS.
 - MCP: `outputSchema` and `structuredContent` per tool; `resources` with the last results so a client can read big results in parts.
 - A real removal run does not list the removed files in `messages` (only the dry run lists `Would delete`); report them, so agents can confirm what happened.
-- Register `czkawka_cli` in the CLI-Hub `public_registry.json` of HKUDS/CLI-Anything (`skill_md`: `npx skills add sm18lr88/czkawka --skill czkawka-cli`).
+- Register `twinfinder_cli` in the CLI-Hub `public_registry.json` of HKUDS/CLI-Anything (`skill_md`: `npx skills add sm18lr88/TwinFinder --skill twinfinder-cli`).
 - Fluent isolation marks (U+2068, U+2069) around numbers end up in the `--json` messages; agents read them fine, but plain text would be cleaner.
 
 ## Removing Symphonia, rodio
@@ -31,7 +31,7 @@
 ## Bugs (from code review, not reproduced with tests yet)
 
 - Duplicates and Similar Images: `filter_hard_links` (`czkawka_core/src/tools/duplicate/mod.rs`) keys on the inode only on Unix, so different files on different disks or mounts are taken for hard links and dropped from results; it is on by default (`hide_hard_links`). Key must be `(dev, ino)`; Windows already uses `(volume, file_id)`.
-- EXIF Remover: `write_cleaned_file` (`exif_remover/core.rs`) overwrites the original with `fs::write` (truncate first), so a crash or full disk destroys the photo; write to a temp file and rename. The non-override mode silently overwrites an existing `czkawka_cleaned_exif.*` file. `fs::read` of whole files in parallel can use a lot of RAM.
+- EXIF Remover: `write_cleaned_file` (`exif_remover/core.rs`) overwrites the original with `fs::write` (truncate first), so a crash or full disk destroys the photo; write to a temp file and rename. The non-override mode silently overwrites an existing `twinfinder_cleaned_exif.*` file. `fs::read` of whole files in parallel can use a lot of RAM.
 - Empty Folders: `remove_folder_if_contains_only_empty_folders` checks and then calls `remove_dir_all` (race, a new file is deleted without trash); remove from the leaves with `remove_dir` instead.
 - Empty Folders scan: `common_get_entry_data` / `file_type()` failures use `continue` without marking the folder as not empty, so a folder with unreadable entries can be reported empty.
 - `trash_delete` with feature `xdg_portal_trash` opens the path with `.write(true)`: fails for folders (EISDIR) and read-only files.
@@ -41,7 +41,7 @@
 - Bad Names and Bad Extensions renames: `exists()` then `rename` race (rename overwrites on Unix); on case-insensitive filesystems `A.txt` -> `a.txt` is always refused.
 - `fix_bad_names` and EXIF `fix_files` use `mem::take` on the results, so after Stop the unprocessed entries disappear from the list.
 - Broken Files: `Err(_) => None` on open failure hides unreadable files without any warning; JSON, XML and similar checks read whole files with no size limit.
-- `make_hard_link` / `make_file_symlink` return `Err` when only the final `remove_file(temp)` fails, although the link exists and `*.czkawka_tmp` stays behind.
+- `make_hard_link` / `make_file_symlink` return `Err` when only the final `remove_file(temp)` fails, although the link exists and `*.twinfinder_tmp` stays behind.
 - `hash_calculation` treats `ErrorKind::Interrupted` as a file error (`read_filling` handles it).
 - Video optimizer `replace_original`: when removing the original fails after the rename both files stay but an error is returned; the new file loses permissions, owner and mtime of the original.
 - CLI: a second Ctrl+C is ignored (no forced exit), the handler is set after the worker thread starts, a stopped scan exits with 0 or 11 instead of 130.

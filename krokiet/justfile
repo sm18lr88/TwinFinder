@@ -76,7 +76,7 @@ samply *args:
 samplyrd *args:
     cargo build --profile rdebug
     mkdir -p tmp/profiles
-    samply record --unstable-presymbolicate -o tmp/profiles/profile.json.gz ../target/rdebug/krokiet {{args}}
+    samply record --unstable-presymbolicate -o tmp/profiles/profile.json.gz ../target/rdebug/twinfinder {{args}}
 
 # run the real application and record the session into tmp/capture/<time>: the messages you cause (clicks, typing, scans) with their timing, every frame with its stage times and a samply profile. just capture, or just capture --mock
 [group('profiling')]

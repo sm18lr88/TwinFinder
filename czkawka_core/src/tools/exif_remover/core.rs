@@ -287,7 +287,7 @@ fn write_cleaned_file(file_path: &Path, data: Vec<u8>, override_file: bool) -> R
         return fs::write(file_path, data).map_err(|e| e.to_string());
     }
     let extension = file_path.extension().and_then(|ext| ext.to_str()).unwrap_or("");
-    let new_file_path = file_path.with_extension(format!("czkawka_cleaned_exif.{extension}"));
+    let new_file_path = file_path.with_extension(format!("twinfinder_cleaned_exif.{extension}"));
     fs::write(new_file_path, data).map_err(|e| e.to_string())
 }
 

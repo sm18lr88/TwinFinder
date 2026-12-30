@@ -1,6 +1,6 @@
-# krokiet
+# krokiet (executable: `twinfinder`)
 
-The desktop GUI of Czkawka, built on [zelazo](https://github.com/qarmin/zelazo). A member of the czkawka cargo workspace (shared `Cargo.lock` and `target/`), recipes in its own `justfile` (`just krokiet <recipe>` from the root, or `just <recipe>` here). It uses `czkawka_core` by path. The window draws with wgpu or glow (cargo features `wgpu` and `glow`, both default, chosen at run time, `ZELAZO_RENDERER` forces one); `mock` mode, wide harness tests and screenshots without a window.
+The desktop GUI of TwinFinder, built on [zelazo](https://github.com/qarmin/zelazo). A member of the czkawka cargo workspace (shared `Cargo.lock` and `target/`), recipes in its own `justfile` (`just krokiet <recipe>` from the root, or `just <recipe>` here). It uses `czkawka_core` by path. The window draws with wgpu or glow (cargo features `wgpu` and `glow`, both default, chosen at run time, `ZELAZO_RENDERER` forces one); `mock` mode, wide harness tests and screenshots without a window.
 
 Everything (code, comments, docs, commits) is in English. The root `CLAUDE.md` rules apply (no `[AI]` prefix for the owner, never edit `CHANGELOG.md`).
 

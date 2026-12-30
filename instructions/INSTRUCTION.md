@@ -1,8 +1,8 @@
 # Instruction
 
-Czkawka consists of several independent frontends sharing a common core library. Each frontend has its own dedicated guide:
+TwinFinder consists of several independent frontends sharing a common core library. Each frontend has its own dedicated guide:
 
-- [Krokiet GUI (zelazo frontend)](INSTRUCTION_KROKIET.md) - recommended GUI for all platforms
+- [TwinFinder GUI](INSTRUCTION_KROKIET.md) - recommended GUI for all platforms
 - [CLI (command-line frontend)](INSTRUCTION_CLI.md) - full flag reference and automation examples
 - [Core library integration](INSTRUCTION_CORE.md) - tool descriptions, API, embedding czkawka_core
 - [FAQ](FAQ.md) - frequently asked questions from 1200+ GitHub issues (blank window, min file size, etc.)
@@ -25,7 +25,7 @@ Czkawka consists of several independent frontends sharing a common core library.
   - Glob patterns matched against full file and directory paths (e.g. `*/tmp*`, `*/.git`). More flexible than excluded paths but slightly slower.
 
 - **Configuration vs Cache**
-  - Configuration files are frontend-specific. Configuration is not shared between Krokiet and CLI.
+  - Configuration files are frontend-specific. Configuration is not shared between the GUI and the CLI.
   - Cache files are shared across all frontends. They contain computed data (hashes, thumbnails, analysis results) placed in a shared cache directory so all frontends can reuse computed results.
 
 ---
@@ -34,7 +34,7 @@ Czkawka consists of several independent frontends sharing a common core library.
 
 **Configuration files (per frontend, not shared):**
 
-- Krokiet stores `config_general.json` and `config_preset_N.json` under the user config directory (`~/.config/krokiet/` on Linux).
+- TwinFinder stores `config_general.json` and `config_preset_N.json` under the user config directory (`~/.config/twinfinder/` on Linux).
 - CLI does not store configuration files.
 
 **Cache files (shared across all frontends):**
@@ -51,18 +51,18 @@ Notable files (`<ver>` is the cache format version, for example `120`; a version
 
 JSON-format cache files can be manually edited (useful when moving a collection to a different disk or machine). To generate them, enable "Save also as JSON" in settings. By default `.bin` files are loaded; if missing, the `.json` fallback is used.
 
-**Default paths (CLI uses "Czkawka" for both config and cache; Krokiet uses "Krokiet" for config but "Czkawka" for cache):**
+**Default paths (the GUI and the CLI both use "TwinFinder"):**
 
-| OS | CLI Config | Krokiet Config | Cache (all frontends) |
+| OS | CLI Config | GUI Config | Cache (all frontends) |
 |----|----------------|----------------|-----------------------|
-| Linux | `~/.config/czkawka/` | `~/.config/krokiet/` | `~/.cache/czkawka/` |
-| macOS | `~/Library/Application Support/pl.Qarmin.Czkawka/` | `~/Library/Application Support/pl.Qarmin.Krokiet/` | `~/Library/Caches/pl.Qarmin.Czkawka/` |
-| Windows | `%APPDATA%\Qarmin\Czkawka\config\` | `%APPDATA%\Qarmin\Krokiet\config\` | `%LOCALAPPDATA%\Qarmin\Czkawka\cache\` |
+| Linux | `~/.config/twinfinder/` | `~/.config/twinfinder/` | `~/.cache/twinfinder/` |
+| macOS | `~/Library/Application Support/pl.Qarmin.TwinFinder/` | `~/Library/Application Support/pl.Qarmin.TwinFinder/` | `~/Library/Caches/pl.Qarmin.TwinFinder/` |
+| Windows | `%APPDATA%\Qarmin\TwinFinder\config\` | `%APPDATA%\Qarmin\TwinFinder\config\` | `%LOCALAPPDATA%\Qarmin\TwinFinder\cache\` |
 
 Override with environment variables:
 
 ```shell
-CZKAWKA_CONFIG_PATH="/media/rafal/Ventoy/config" CZKAWKA_CACHE_PATH="/media/rafal/Ventoy/cache" krokiet
+CZKAWKA_CONFIG_PATH="/media/rafal/Ventoy/config" CZKAWKA_CACHE_PATH="/media/rafal/Ventoy/cache" twinfinder
 ```
 
 Portable setup script (place next to binary on a USB drive):
@@ -71,7 +71,7 @@ Portable setup script (place next to binary on a USB drive):
 #!/bin/bash
 CZKAWKA_CONFIG_PATH="$(dirname "$(realpath "$0")")/config"
 CZKAWKA_CACHE_PATH="$(dirname "$(realpath "$0")")/cache"
-./krokiet
+./twinfinder
 ```
 
 ---
@@ -103,7 +103,7 @@ CZKAWKA_CACHE_PATH="$(dirname "$(realpath "$0")")/cache"
   You can stop a scan mid-way. All computed hashes are already written to cache and will speed up the next full scan.
 
 - **Prehash cache**  
-  Caches partial hashes (first and last 4 KB) of large files so re-scans only need to fully hash new or changed files. **Enabled by default in Krokiet.** In the CLI it must be explicitly enabled with `--use-prehash-cache`. Disable if the cache file size is a concern.
+  Caches partial hashes (first and last 4 KB) of large files so re-scans only need to fully hash new or changed files. **Enabled by default in TwinFinder.** In the CLI it must be explicitly enabled with `--use-prehash-cache`. Disable if the cache file size is a concern.
 
 - **Cache for removable drives**  
   Disable "Delete outdated cache entries automatically" when scanning external drives that you regularly unplug. Use "Remove outdated results" manually instead to avoid entries being evicted on disconnect.

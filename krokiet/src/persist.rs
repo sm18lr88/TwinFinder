@@ -36,7 +36,7 @@ struct Stored {
 
 pub(crate) fn file(preset: usize) -> Option<PathBuf> {
     crate::backend::init_paths(None);
-    get_config_cache_path().map(|paths| paths.config_folder.join(format!("krokiet_preset_{}.json", preset + 1)))
+    get_config_cache_path().map(|paths| paths.config_folder.join(format!("twinfinder_preset_{}.json", preset + 1)))
 }
 
 /// Writes the settings of `state` as preset `preset`; the path of the file.

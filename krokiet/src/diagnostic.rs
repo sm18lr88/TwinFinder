@@ -19,7 +19,7 @@ use crate::{
 };
 
 const SIZE: (f32, f32) = (640.0, 440.0);
-const APP: &str = "Krokiet";
+const APP: &str = "TwinFinder";
 const MOCK_TEST: &str = "OK - sample.jpg - 800x600 Rgb8 - imagia";
 
 #[derive(Debug, Default)]

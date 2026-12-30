@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    Dit kan worden veroorzaakt door ontbrekende of defecte OpenGL/Vulkan drivers, het uitvoeren van de applicatie in een virtuele machine of een bug in Krokiet of een van zijn libraries.
+    Dit kan worden veroorzaakt door ontbrekende of defecte OpenGL/Vulkan drivers, het uitvoeren van de applicatie in een virtuele machine of een bug in TwinFinder of een van zijn libraries.
 rust_loaded_preset = Voorinstelling geladen { $preset_idx }
 rust_file_already_exists = Bestand "{ $file }" bestaat al en zal niet worden overschreven
 rust_error_removing_file_after_copy = Fout bij het verwijderen van bestand "{ $file }" (na kopiëren naar een andere partitie), reden: { $reason }
@@ -115,7 +115,7 @@ cancel_button = Annuleren
 yes_text = ja
 no_text = nee
 do_you_want_to_continue = Wilt u doorgaan?
-main_window_title = Krokiet (Kroket) - Gegevensopschoner
+main_window_title = TwinFinder - Gegevensopschoner
 file_dialog_open = Sluit het dialoogvenster om door te gaan
 scan_button = Scannen
 stop_button = Stoppen
@@ -147,7 +147,7 @@ other_apps_open_button = Open
 other_apps_szyszka_desc = Snelle en krachtige bestandshernoemer.
 other_apps_mykrut_desc = Eenvoudige, snelle en eigenzinnige Linux bestandsbeheerder.
 other_apps_dcmki_viewer_desc = Eenvoudige DICOM kijker.
-other_apps_video_thumbnailer_desc = Wrapper om de video-thumbnail generator die gebruikt wordt in Czkawka.
+other_apps_video_thumbnailer_desc = Wrapper om de video-thumbnail generator die gebruikt wordt in TwinFinder.
 other_apps_space_finder_desc = Eenvoudige zoeker van de grootste bestanden op uw systeem.
 other_apps_system_info_collector_desc = Verzamelt RAM/CPU-gebruik van het besturingssysteem en toont het als grafiek.
 included_paths = Ingesloten paden

@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    Hal ini mungkin disebabkan oleh driver OpenGL/Vulkan yang hilang atau bermasalah, menjalankan aplikasi di dalam mesin virtual, atau adanya bug pada Krokiet atau salah satu library-nya.
+    Hal ini mungkin disebabkan oleh driver OpenGL/Vulkan yang hilang atau bermasalah, menjalankan aplikasi di dalam mesin virtual, atau adanya bug pada TwinFinder atau salah satu library-nya.
     
     Anda dapat mencoba menjalankan versi aplikasi yang berbeda (skia_opengl, skia_vulkan, femtovg_opengl - versi default) atau menggunakan renderer berbasis perangkat lunak untuk melihat apakah masalah tersebut teratasi.
 rust_loaded_preset = Preset yang dimuat: { $preset_idx }
@@ -117,7 +117,7 @@ cancel_button = Batal
 yes_text = ya
 no_text = tidak
 do_you_want_to_continue = Apakah Anda ingin melanjutkan?
-main_window_title = Krokiet (Kroket) - Pembersih Data
+main_window_title = TwinFinder - Pembersih Data
 file_dialog_open = Tutup jendela dialog untuk melanjutkan
 scan_button = Pindai
 stop_button = Hentikan
@@ -149,7 +149,7 @@ other_apps_open_button = Buka
 other_apps_szyszka_desc = Pengganti nama file yang cepat dan kuat.
 other_apps_mykrut_desc = Manajer file Linux yang sederhana, cepat, dan memiliki preferensi bawaan.
 other_apps_dcmki_viewer_desc = Penampil DICOM sederhana.
-other_apps_video_thumbnailer_desc = Lapisan pembungkus (wrapper) untuk generator thumbnail video yang digunakan dalam Czkawka.
+other_apps_video_thumbnailer_desc = Lapisan pembungkus (wrapper) untuk generator thumbnail video yang digunakan dalam TwinFinder.
 other_apps_space_finder_desc = Program sederhana untuk menemukan file-file terbesar di sistem Anda.
 other_apps_system_info_collector_desc = Mengumpulkan data penggunaan RAM/CPU dari sistem operasi dan menampilkannya dalam bentuk grafik.
 included_paths = Jalur yang Disertakan

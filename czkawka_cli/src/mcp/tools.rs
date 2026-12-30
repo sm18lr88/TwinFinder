@@ -110,7 +110,7 @@ fn build_tool(path: &[&Command], args: &[(usize, &Arg)]) -> Tool {
         .map_or_default(ToString::to_string);
     let definition = json!({
         "name": name,
-        "title": format!("czkawka_cli {}", command_path.join(" ")),
+        "title": format!("twinfinder_cli {}", command_path.join(" ")),
         "description": description,
         "inputSchema": {
             "type": "object",
@@ -249,7 +249,7 @@ impl Tool {
             target.push(format!("--{JSON_FLAG}"));
         }
 
-        Ok(std::iter::once("czkawka_cli".to_string())
+        Ok(std::iter::once("twinfinder_cli".to_string())
             .chain(levels.into_iter().flatten())
             .collect())
     }

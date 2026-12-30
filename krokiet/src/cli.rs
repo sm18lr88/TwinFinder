@@ -20,21 +20,21 @@ use crate::{
 };
 
 pub const USAGE: &str = "usage:
-  krokiet [--gui] [--mock] [--stdio | --control SOCKET] [--debug-overlay] [--window WxH]
-    Krokiet in a window; it scans the disk with czkawka_core and acts on real files. With --mock the results are made
+  twinfinder [--gui] [--mock] [--stdio | --control SOCKET] [--debug-overlay] [--window WxH]
+    TwinFinder in a window; it scans the disk with czkawka_core and acts on real files. With --mock the results are made
     up and nothing on disk is touched; --results N then makes a scan of duplicates find N generated files (default
     1 000 000, 0 for the small sample; also in the duplicates' tool settings: Mock results)
   --capture DIR    with a window: writes the messages handled (what was clicked or typed, with how long each took) and every frame with its stage times into DIR; `just capture` also profiles it
   --real    with --stdio, --mcp or --png: the real application instead of the mock (the explorer always uses the mock)
-  krokiet --png FILE [--tool N | --state NAME] [--light] [--window WxH]
+  twinfinder --png FILE [--tool N | --state NAME] [--light] [--window WxH]
     one picture after a scan of tool N (0 to 15, default 0), or of a state named as the screenshots of the original:
     start, duplicates, row_selected, checked, select_popup, context_menu, delete_popup, sort_popup, info_panel,
     empty_folders, big_files, empty_files, settings, settings_search, settings_tools, settings_cache, tool_settings, scanning, disk_usage, disk_usage_scanned, disk_rings, disk_zoomed, about, diagnostic, compare, scope, scope_overridden, settings_changed, folder_set_name
-  krokiet --stdio | --mcp [--window WxH]    control protocol on stdin and stdout
-  krokiet --png FILE --gallery PAGE
+  twinfinder --stdio | --mcp [--window WxH]    control protocol on stdin and stdout
+  twinfinder --png FILE --gallery PAGE
     the widget gallery, every widget in every state, one of its pages (0 to 4); also with --stdio, --explore
-  krokiet --list-states    the names --state takes, one a line
-  krokiet --explore SEED [--explore-steps N] [--explore-report DIR] [--explore-deny KEY]...    the explorer without a window: only what a user can reach, checked after every step";
+  twinfinder --list-states    the names --state takes, one a line
+  twinfinder --explore SEED [--explore-steps N] [--explore-report DIR] [--explore-deny KEY]...    the explorer without a window: only what a user can reach, checked after every step";
 
 /// What a scan of duplicates finds in a window unless `--results` says otherwise: enough to feel the speed.
 const GUI_RESULTS: usize = 1_000_000;
@@ -153,7 +153,7 @@ fn parse(args: impl IntoIterator<Item = String>) -> Result<Options, CliError> {
     }
     if options.common.theme.is_some() {
         return Err(CliError::Usage(
-            "Krokiet has its own theme, --theme does not apply".to_owned(),
+            "TwinFinder has its own theme, --theme does not apply".to_owned(),
         ));
     }
     Ok(options)
@@ -223,9 +223,9 @@ fn run_parsed(args: impl IntoIterator<Item = String>) -> Result<String, CliError
     }
     if let Mode::Window { control, debug_overlay } = mode {
         let window = crate::bundled_font::apply(WindowOptions {
-            title: format!("Krokiet {}", crate::VERSION),
+            title: format!("TwinFinder {}", crate::VERSION),
             app_id: Some(crate::APP_ID.to_owned()),
-            app_name: Some("Krokiet".to_owned()),
+            app_name: Some("TwinFinder".to_owned()),
             control,
             debug_overlay,
             icon: crate::pictures::window_icon(),
@@ -245,7 +245,7 @@ fn run_parsed(args: impl IntoIterator<Item = String>) -> Result<String, CliError
             #[cfg(target_os = "macos")]
             crate::notifications::set_macos_sender();
             let mut app = Krokiet::real_with_saved_settings();
-            if let Some(cli) = process_cli_args("Krokiet", "krokiet", options.krokiet_args.clone()) {
+            if let Some(cli) = process_cli_args("TwinFinder", "twinfinder", options.krokiet_args.clone()) {
                 app.apply_cli(&cli);
             }
             app

@@ -80,7 +80,7 @@ pub const EXIF_REMOVER: Section = Section {
                 "Press Clean to remove the metadata from the checked files. The list of ignored tags keeps the listed tags, separated by commas, using their exact names with the same case. By default it contains Orientation, so that pictures are not rotated. When the list is empty, all tags are removed.",
             ),
             Block::Paragraph(
-                "The Clean popup has the option Overwrite files, which is off by default. Without it the original stays untouched and a copy named name.czkawka_cleaned_exif.ext is created. When you overwrite, make a backup of pictures that you cannot afford to lose.",
+                "The Clean popup has the option Overwrite files, which is off by default. Without it the original stays untouched and a copy named name.twinfinder_cleaned_exif.ext is created. When you overwrite, make a backup of pictures that you cannot afford to lose.",
             ),
             Block::Paragraph(
                 "Only the formats supported by the cleaning library are handled, for example JPEG, PNG, TIFF, WebP, JXL and HEIF.",

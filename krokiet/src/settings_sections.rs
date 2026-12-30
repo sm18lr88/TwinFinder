@@ -394,13 +394,13 @@ pub fn cache(state: &SettingsState) -> Vec<Element<Msg>> {
                 "open-config",
                 "Open config folder",
                 crate::cache_info::Folder::Config,
-                "Would open ~/.config/czkawka in the file manager (mock: nothing is opened)",
+                "Would open ~/.config/twinfinder in the file manager (mock: nothing is opened)",
             ))
             .child(open(
                 "open-cache",
                 "Open cache folder",
                 crate::cache_info::Folder::Cache,
-                "Would open ~/.cache/czkawka in the file manager (mock: nothing is opened)",
+                "Would open ~/.cache/twinfinder in the file manager (mock: nothing is opened)",
             )),
     ]
 }

@@ -311,7 +311,7 @@ pub fn view(app: &Krokiet, cx: &ViewCx) -> Element<Msg> {
     if app.screen != Screen::About {
         header = header.child(
             Element::new("logo", Role::Button)
-                .named("About Krokiet")
+                .named("About TwinFinder")
                 .layout(absolute((width - LOGO) / 2.0, (LOGO_AREA - LOGO) / 2.0, LOGO, LOGO))
                 .cursor(Cursor::Pointer)
                 .on_press(Msg::Show(Screen::About))

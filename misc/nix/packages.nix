@@ -16,11 +16,11 @@ rec {
     buildInputs = [];
     nativeBuildInputs = [];
     name = "czkawka-cli";
-    cargoExtraArgs = "--bin czkawka_cli";
+    cargoExtraArgs = "--bin twinfinder_cli";
     cargoArtifacts = craneLib.buildDepsOnly {
       inherit version src cargoToml buildInputs nativeBuildInputs doCheck;
       name = "czkawka-cli";
-      cargoExtraArgs  = "--bin czkawka_cli";
+      cargoExtraArgs  = "--bin twinfinder_cli";
     };
   };
 }

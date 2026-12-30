@@ -4,7 +4,7 @@
 use czkawka_core::common::logger::{print_version_mode, setup_logger};
 use log::{Record, info};
 
-const APP_NAME: &str = "krokiet";
+const APP_NAME: &str = "twinfinder";
 const FEATURES: &[(&str, bool)] = &[("mock", cfg!(feature = "mock"))];
 /// Module prefixes that are logged: the application, the core and zelazo (its crates are named `zelazo_*`).
 const OWN_MODULES: &[&str] = &["krokiet", "czkawka", "zelazo", "log_panics"];
@@ -21,9 +21,9 @@ pub fn init() {
     crate::backend::init_paths(None);
     setup_logger(false, APP_NAME, own_message);
     crate::backend::log_paths_report();
-    print_version_mode("Krokiet");
+    print_version_mode("TwinFinder");
     let features: Vec<&str> = FEATURES.iter().filter(|(_, on)| *on).map(|(name, _)| *name).collect();
-    info!("Krokiet features({}): [{}]", features.len(), features.join(", "));
+    info!("TwinFinder features({}): [{}]", features.len(), features.join(", "));
 }
 
 #[cfg(test)]

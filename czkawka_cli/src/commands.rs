@@ -57,7 +57,7 @@ const LONG_VERSION: &str = concat!(
 
 #[derive(clap::Parser)]
 #[clap(
-    name = "czkawka",
+    name = "twinfinder_cli",
     help_template = HELP_TEMPLATE,
     version = CZKAWKA_VERSION,
     long_version = LONG_VERSION,
@@ -73,91 +73,91 @@ pub enum Commands {
     #[clap(
         name = "dup",
         about = "Finds duplicate files",
-        after_help = "EXAMPLE:\n    czkawka dup -d /home/rafal -e /home/rafal/Obrazy  -m 25 -x 7z rar IMAGE -s hash -f results.txt -D aeo"
+        after_help = "EXAMPLE:\n    twinfinder_cli dup -d /home/rafal -e /home/rafal/Obrazy  -m 25 -x 7z rar IMAGE -s hash -f results.txt -D aeo"
     )]
     Duplicates(DuplicatesArgs),
     #[clap(
         name = "empty-folders",
         about = "Finds empty folders",
-        after_help = "EXAMPLE:\n    czkawka empty-folders -d /home/rafal/rr /home/gateway -f results.txt"
+        after_help = "EXAMPLE:\n    twinfinder_cli empty-folders -d /home/rafal/rr /home/gateway -f results.txt"
     )]
     EmptyFolders(EmptyFoldersArgs),
     #[clap(
         name = "big",
         about = "Finds big files",
-        after_help = "EXAMPLE:\n    czkawka big -d /home/rafal/ /home/piszczal -e /home/rafal/Roman -n 25 -J -x VIDEO -f results.txt"
+        after_help = "EXAMPLE:\n    twinfinder_cli big -d /home/rafal/ /home/piszczal -e /home/rafal/Roman -n 25 -J -x VIDEO -f results.txt"
     )]
     BiggestFiles(BiggestFilesArgs),
     #[clap(
         name = "disk-usage",
         about = "Shows how much space directories and files take",
-        after_help = "EXAMPLE:\n    czkawka disk-usage -d /home/rafal -e /home/rafal/Obrazy --depth 3 --top 15 -f results.txt"
+        after_help = "EXAMPLE:\n    twinfinder_cli disk-usage -d /home/rafal -e /home/rafal/Obrazy --depth 3 --top 15 -f results.txt"
     )]
     DiskUsage(DiskUsageArgs),
     #[clap(
         name = "empty-files",
         about = "Finds empty files",
-        after_help = "EXAMPLE:\n    czkawka empty-files -d /home/rafal /home/szczekacz -e /home/rafal/Pulpit -R -f results.txt"
+        after_help = "EXAMPLE:\n    twinfinder_cli empty-files -d /home/rafal /home/szczekacz -e /home/rafal/Pulpit -R -f results.txt"
     )]
     EmptyFiles(EmptyFilesArgs),
     #[clap(
         name = "temp",
         about = "Finds temporary files",
-        after_help = "EXAMPLE:\n    czkawka temp -d /home/rafal/ -E */.git */tmp* *Pulpit -f results.txt -D"
+        after_help = "EXAMPLE:\n    twinfinder_cli temp -d /home/rafal/ -E */.git */tmp* *Pulpit -f results.txt -D"
     )]
     Temporary(TemporaryArgs),
     #[clap(
         name = "image",
         about = "Finds similar images",
-        after_help = "EXAMPLE:\n    czkawka image -d /home/rafal/ -E */.git */tmp* *Pulpit -f results.txt"
+        after_help = "EXAMPLE:\n    twinfinder_cli image -d /home/rafal/ -E */.git */tmp* *Pulpit -f results.txt"
     )]
     SimilarImages(SimilarImagesArgs),
     #[clap(
         name = "music",
         about = "Finds same music by tags",
-        after_help = "EXAMPLE:\n    czkawka music -d /home/rafal -f results.txt"
+        after_help = "EXAMPLE:\n    twinfinder_cli music -d /home/rafal -f results.txt"
     )]
     SameMusic(SameMusicArgs),
     #[clap(
         name = "symlinks",
         about = "Finds invalid symlinks",
-        after_help = "EXAMPLE:\n    czkawka symlinks -d /home/kicikici/ /home/szczek -e /home/kicikici/jestempsem -x jpg -f results.txt"
+        after_help = "EXAMPLE:\n    twinfinder_cli symlinks -d /home/kicikici/ /home/szczek -e /home/kicikici/jestempsem -x jpg -f results.txt"
     )]
     InvalidSymlinks(InvalidSymlinksArgs),
     #[clap(
         name = "broken",
         about = "Finds broken files",
-        after_help = "EXAMPLE:\n    czkawka broken -d /home/kicikici/ /home/szczek -e /home/kicikici/jestempsem -x jpg -f results.txt"
+        after_help = "EXAMPLE:\n    twinfinder_cli broken -d /home/kicikici/ /home/szczek -e /home/kicikici/jestempsem -x jpg -f results.txt"
     )]
     BrokenFiles(BrokenFilesArgs),
     #[clap(
         name = "video",
         about = "Finds similar video files",
-        after_help = "EXAMPLE:\n    czkawka video -d /home/rafal -f results.txt"
+        after_help = "EXAMPLE:\n    twinfinder_cli video -d /home/rafal -f results.txt"
     )]
     SimilarVideos(SimilarVideosArgs),
     #[clap(
         name = "ext",
         about = "Finds files with invalid extensions",
-        after_help = "EXAMPLE:\n    czkawka ext -d /home/czokolada/ -f results.txt"
+        after_help = "EXAMPLE:\n    twinfinder_cli ext -d /home/czokolada/ -f results.txt"
     )]
     BadExtensions(BadExtensionsArgs),
     #[clap(
         name = "bad-names",
         about = "Finds files with bad names",
-        after_help = "EXAMPLE:\n    czkawka bad-names -d /home/rafal -f results.txt"
+        after_help = "EXAMPLE:\n    twinfinder_cli bad-names -d /home/rafal -f results.txt"
     )]
     BadNames(BadNamesArgs),
     #[clap(
         name = "video-optimizer",
         about = "Optimizes video files (transcode or crop)",
-        after_help = "EXAMPLE:\n    czkawka video-optimizer -d /home/rafal -f results.txt"
+        after_help = "EXAMPLE:\n    twinfinder_cli video-optimizer -d /home/rafal -f results.txt"
     )]
     VideoOptimizer(VideoOptimizerArgs),
     #[clap(
         name = "exif-remover",
         about = "Finds and removes EXIF tags from images",
-        after_help = "EXAMPLE:\n    czkawka exif-remover -d /home/rafal -f results.txt"
+        after_help = "EXAMPLE:\n    twinfinder_cli exif-remover -d /home/rafal -f results.txt"
     )]
     ExifRemover(ExifRemoverArgs),
     #[clap(name = "completions", about = "Generates shell completions", hide = true)]
@@ -165,8 +165,8 @@ pub enum Commands {
     #[clap(
         name = "mcp",
         about = "Serves all tools to AI agents as an MCP server on stdin/stdout",
-        long_about = "Runs a Model Context Protocol server on stdin/stdout, so AI agents (Claude, Codex, Copilot, Cursor and others) can run every tool of this CLI. Each tool takes the long options of its subcommand as arguments and returns the --json document. Add it to an agent as a stdio server with the command 'czkawka_cli.exe mcp'.",
-        after_help = "EXAMPLE:\n    claude mcp add czkawka -- C:\\Tools\\czkawka_cli.exe mcp"
+        long_about = "Runs a Model Context Protocol server on stdin/stdout, so AI agents (Claude, Codex, Copilot, Cursor and others) can run every tool of this CLI. Each tool takes the long options of its subcommand as arguments and returns the --json document. Add it to an agent as a stdio server with the command 'twinfinder_cli.exe mcp'.",
+        after_help = "EXAMPLE:\n    claude mcp add twinfinder -- C:\\Tools\\twinfinder_cli.exe mcp"
     )]
     Mcp,
 }
@@ -650,7 +650,7 @@ pub struct SimilarVideosArgs {
     #[clap(
         long,
         help = "Generate thumbnails for found similar videos",
-        long_help = "Generate thumbnails for found similar videos. Thumbnail preview is only available in GUI (krokiet/cedinia), but generating them via CLI can pre-populate the cache for later GUI usage."
+        long_help = "Generate thumbnails for found similar videos. Thumbnail preview is only available in GUI, but generating them via CLI can pre-populate the cache for later GUI usage."
     )]
     pub generate_thumbnails: bool,
     #[clap(
@@ -1043,7 +1043,7 @@ pub struct ExifRemoverArgs {
         short = 'o',
         long,
         help = "Override original files",
-        long_help = "Override original files instead of creating a copy with 'czkawka_cleaned_exif' inserted before the extension (e.g. 'photo.jpg' becomes 'photo.czkawka_cleaned_exif.jpg')"
+        long_help = "Override original files instead of creating a copy with 'twinfinder_cleaned_exif' inserted before the extension (e.g. 'photo.jpg' becomes 'photo.twinfinder_cleaned_exif.jpg')"
     )]
     pub override_file: bool,
 }

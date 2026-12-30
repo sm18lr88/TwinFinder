@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    Questo può essere causato da driver OpenGL/Vulkan mancanti o malfunzionanti, dall'esecuzione dell'applicazione in una macchina virtuale o da un bug in Krokiet o in una delle sue librerie.
+    Questo può essere causato da driver OpenGL/Vulkan mancanti o malfunzionanti, dall'esecuzione dell'applicazione in una macchina virtuale o da un bug in TwinFinder o in una delle sue librerie.
     
     È possibile provare ad eseguire diverse build (skia_opengl, skia_vulkan, femtovg_opengl - predefinito) o con il renderer software per vedere se ciò risolve il problema.
 rust_loaded_preset = Preimpostazione caricata { $preset_idx }
@@ -117,7 +117,7 @@ cancel_button = Annulla
 yes_text = sì
 no_text = no
 do_you_want_to_continue = Vuoi continuare?
-main_window_title = Krokiet (Crocchetta) - Pulitore dei Dati
+main_window_title = TwinFinder - Pulitore dei Dati
 file_dialog_open = Chiudi la finestra di dialogo per continuare
 scan_button = Scansiona
 stop_button = Interrompi
@@ -149,7 +149,7 @@ other_apps_open_button = Apri
 other_apps_szyszka_desc = Rinominatore di file veloce e potente.
 other_apps_mykrut_desc = Semplice file manager Linux, veloce e con scelte di design precise.
 other_apps_dcmki_viewer_desc = Semplice visualizzatore DICOM.
-other_apps_video_thumbnailer_desc = Wrapper intorno al generatore di miniature video utilizzato in Czkawka.
+other_apps_video_thumbnailer_desc = Wrapper intorno al generatore di miniature video utilizzato in TwinFinder.
 other_apps_space_finder_desc = Cercatore semplice dei file più grandi sul vostro sistema.
 other_apps_system_info_collector_desc = Raccoglie l'utilizzo di RAM/CPU dal sistema operativo e lo mostra come grafici.
 included_paths = Percorsi Inclusi

@@ -4,9 +4,13 @@ version = "12.0.2"
 authors = ["Rafał Mikrut <mikrutrafal@protonmail.com>"]
 edition = "2024"
 rust-version = "1.99.0"
-description = "CLI frontend of Czkawka"
+description = "Command line and MCP server of TwinFinder"
 license = "MIT"
 repository = "https://github.com/qarmin/czkawka"
+
+[[bin]]
+name = "twinfinder_cli"
+path = "src/main.rs"
 
 [dependencies]
 clap = { version = "4.6", features = ["derive", "color"] }

@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    यह OpenGL/Vulkan ड्राइवरों की कमी या खराबी, एप्लिकेशन को वर्चुअल मशीन में चलाने या Krokiet या उसके किसी एक लाइब्रेरी में मौजूद बग के कारण हो सकता है।
+    यह OpenGL/Vulkan ड्राइवरों की कमी या खराबी, एप्लिकेशन को वर्चुअल मशीन में चलाने या TwinFinder या उसके किसी एक लाइब्रेरी में मौजूद बग के कारण हो सकता है।
     
     आप विभिन्न बिल्ड (skia_opengl, skia_vulkan, femtovg_opengl - डिफ़ॉल्ट) या सॉफ़्टवेयर रेंडरर के साथ एप्लिकेशन चलाने की कोशिश कर सकते हैं, यह देखने के लिए कि क्या इससे समस्या हल होती है।.
 rust_loaded_preset = लोड किया गया प्रीसेट { $preset_idx }
@@ -117,7 +117,7 @@ cancel_button = रद्द करें
 yes_text = हाँ
 no_text = नहीं
 do_you_want_to_continue = क्या आप जारी रखना चाहेंगे?
-main_window_title = Krokiet (क्रोकेट) - डेटा क्लीनर
+main_window_title = TwinFinder - डेटा क्लीनर
 file_dialog_open = जारी रखने के लिए, डायलॉग विंडो को बंद करें
 scan_button = स्कैन करें
 stop_button = रुकें
@@ -149,7 +149,7 @@ other_apps_open_button = खोलें
 other_apps_szyszka_desc = तेज़ और शक्तिशाली फ़ाइल रीनेमर।.
 other_apps_mykrut_desc = एक सरल, तेज़ और अपने नियमों वाला लिनक्स फ़ाइल मैनेजर।.
 other_apps_dcmki_viewer_desc = एक साधारण DICOM दर्शक।.
-other_apps_video_thumbnailer_desc = Czkawka में उपयोग किए जाने वाले वीडियो थंबनेल जनरेटर के चारों ओर एक रैपर।.
+other_apps_video_thumbnailer_desc = TwinFinder में उपयोग किए जाने वाले वीडियो थंबनेल जनरेटर के चारों ओर एक रैपर।.
 other_apps_space_finder_desc = अपने सिस्टम पर मौजूद सबसे बड़ी फ़ाइलों को आसानी से ढूंढने वाला टूल।.
 other_apps_system_info_collector_desc = यह एप्लिकेशन ऑपरेटिंग सिस्टम से रैम/सीपीयू के उपयोग की जानकारी एकत्र करता है और उसे ग्राफ़ के रूप में प्रदर्शित करता है।.
 included_paths = शामिल पथ

@@ -44,9 +44,9 @@ jobs:
           
           echo "VERS=release" >> $GITHUB_ENV
           
-          cargo build --bin czkawka_cli --bin krokiet --release --features krokiet/bundled_cjk_font
-          mv target/release/czkawka_cli mac_czkawka_cli_${{ env.ARCHNAME }}
-          mv target/release/krokiet mac_krokiet_${{ env.ARCHNAME }}
+          cargo build --bin twinfinder_cli --bin twinfinder --release --features krokiet/bundled_cjk_font
+          mv target/release/twinfinder_cli mac_czkawka_cli_${{ env.ARCHNAME }}
+          mv target/release/twinfinder mac_krokiet_${{ env.ARCHNAME }}
 
       - name: Build Debug
         if: ${{ github.ref != 'refs/heads/master' }}
@@ -57,9 +57,9 @@ jobs:
           
           echo "VERS=debug" >> $GITHUB_ENV
           
-          cargo build --bin czkawka_cli --bin krokiet --profile fastci --features krokiet/bundled_cjk_font
-          mv target/fastci/czkawka_cli mac_czkawka_cli_${{ env.ARCHNAME }}
-          mv target/fastci/krokiet mac_krokiet_${{ env.ARCHNAME }}
+          cargo build --bin twinfinder_cli --bin twinfinder --profile fastci --features krokiet/bundled_cjk_font
+          mv target/fastci/twinfinder_cli mac_czkawka_cli_${{ env.ARCHNAME }}
+          mv target/fastci/twinfinder mac_krokiet_${{ env.ARCHNAME }}
 
       - name: Package krokiet as DMG
         run: |

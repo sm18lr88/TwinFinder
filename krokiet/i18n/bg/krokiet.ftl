@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    Това може да се дължи на липсващи или дефектни драйвери OpenGL/Vulkan, стартиране на приложението във виртуална машина или бъг в Krokiet или една от библиотеките му.
+    Това може да се дължи на липсващи или дефектни драйвери OpenGL/Vulkan, стартиране на приложението във виртуална машина или бъг в TwinFinder или една от библиотеките му.
     
     Можете да опитате да стартирате различни версии (skia_opengl, skia_vulkan, femtovg_opengl - стандартната) или с софтуерен ренделер, за да видите дали това разрешава проблема.
 rust_loaded_preset = Зареден preset { $preset_idx }
@@ -117,7 +117,7 @@ cancel_button = Отказ
 yes_text = да
 no_text = не
 do_you_want_to_continue = Желаете ли да продължите?
-main_window_title = Krokiet (Крокет) - Чистител на данни
+main_window_title = TwinFinder - Чистител на данни
 file_dialog_open = Затворете диалоговия прозорец, за да продължите
 scan_button = Сканирай
 stop_button = Спри
@@ -149,7 +149,7 @@ other_apps_open_button = Отвори
 other_apps_szyszka_desc = Бърз и мощен инструмент за преименуване на файлове.
 other_apps_mykrut_desc = Прост, бърз и насочен файлов мениджър за Linux.
 other_apps_dcmki_viewer_desc = Прост прегледник на DICOM файлове.
-other_apps_video_thumbnailer_desc = Опаковка около генератора на миниатюри за видео, използван в Czkawka.
+other_apps_video_thumbnailer_desc = Опаковка около генератора на миниатюри за видео, използван в TwinFinder.
 other_apps_space_finder_desc = Прост инструмент за намиране на най-големите файлове във вашата система.
 other_apps_system_info_collector_desc = Събира информация за използването на RAM и процесора от операционната система и я визуализира под формата на графики.
 included_paths = Включени пътища

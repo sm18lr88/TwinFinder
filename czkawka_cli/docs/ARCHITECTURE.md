@@ -147,7 +147,7 @@ serialized `Messages`, and `-N` / `-M` make them `null`. The
 
 ## MCP Server (`mcp/`)
 
-`czkawka_cli mcp` serves every scan to AI agents over the Model Context
+`twinfinder_cli mcp` serves every scan to AI agents over the Model Context
 Protocol: newline-delimited JSON-RPC 2.0 on stdin/stdout, protocol versions
 2024-11-05 to 2025-11-25, capability `tools` only.
 

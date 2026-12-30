@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    Αυτό μπορεί να οφείλεται σε ελλιπείς ή ελαττωματικούς οδηγούς OpenGL/Vulkan, στην εκτέλεση της εφαρμογής σε εικονικό μηχάνημα ή σε σφάλμα στο Krokiet ή σε μία από τις βιβλιοθήκες του.
+    Αυτό μπορεί να οφείλεται σε ελλιπείς ή ελαττωματικούς οδηγούς OpenGL/Vulkan, στην εκτέλεση της εφαρμογής σε εικονικό μηχάνημα ή σε σφάλμα στο TwinFinder ή σε μία από τις βιβλιοθήκες του.
     
     Μπορείτε να δοκιμάσετε να εκτελέσετε διαφορετικές εκδόσεις (skia_opengl, skia_vulkan, femtovg_opengl - η προεπιλεγμένη) ή με renderer λογισμικού για να δείτε αν αυτό επιλύσει το πρόβλημα.
 rust_loaded_preset = Φορτωμένη προεπιλογή { $preset_idx }
@@ -117,7 +117,7 @@ cancel_button = Ακύρωση
 yes_text = ναι
 no_text = όχι
 do_you_want_to_continue = Θέλετε να συνεχίσετε;
-main_window_title = Krokiet (Κροκέτα) - Καθαρισμός Δεδομένων
+main_window_title = TwinFinder - Καθαρισμός Δεδομένων
 file_dialog_open = Κλείσιμο του παραθύρου διαλόγου για συνέχεια
 scan_button = Σάρωση
 stop_button = Διακοπή
@@ -149,7 +149,7 @@ other_apps_open_button = Άνοιγμα
 other_apps_szyszka_desc = Γρήγορο και ισχυρό εργαλείο μετονομασίας αρχείων.
 other_apps_mykrut_desc = Απλός, γρήγορος διαχειριστής αρχείων Linux με ξεκάθαρη άποψη σχεδίασης.
 other_apps_dcmki_viewer_desc = Απλό πρόγραμμα προβολής DICOM.
-other_apps_video_thumbnailer_desc = Περιτύλιγμα γύρω από τη γεννήτρια μικρογραφιών βίντεο που χρησιμοποιείται στην Czkawka.
+other_apps_video_thumbnailer_desc = Περιτύλιγμα γύρω από τη γεννήτρια μικρογραφιών βίντεο που χρησιμοποιείται στην TwinFinder.
 other_apps_space_finder_desc = Απλό εργαλείο εντοπισμού των μεγαλύτερων αρχείων στο σύστημά σας.
 other_apps_system_info_collector_desc = Συλλέγει τη χρήση RAM/CPU από το λειτουργικό σύστημα και την εμφανίζει ως γραφήματα.
 included_paths = Συμπεριλημμένες Διαδρομές

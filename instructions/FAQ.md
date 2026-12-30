@@ -1,11 +1,13 @@
-# Czkawka / Krokiet - Frequently Asked Questions
+# TwinFinder - Frequently Asked Questions
+
+TwinFinder is a fork of [Czkawka and Krokiet](https://github.com/qarmin/czkawka). It has no downloads of its own, so the answers about releases, nightly builds, installers and packages describe the original apps.
 
 This document collects recurring questions and problems from the GitHub issue tracker.
 It is derived from hundreds of real user reports and is updated alongside the project.
 
 ## Related Documentation
 
-- [INSTRUCTION_KROKIET.md](INSTRUCTION_KROKIET.md) - full guide for the Krokiet GUI (recommended frontend)
+- [INSTRUCTION_KROKIET.md](INSTRUCTION_KROKIET.md) - full guide for the TwinFinder GUI (recommended frontend)
 - [INSTRUCTION_CLI.md](INSTRUCTION_CLI.md) - full guide for the command-line interface
 - [INSTRUCTION_CORE.md](INSTRUCTION_CORE.md) - internals: algorithms, cache, configuration format
 
@@ -16,7 +18,7 @@ It is derived from hundreds of real user reports and is updated alongside the pr
 1. [General & Project Overview](#general--project-overview)
 2. [Installation & Requirements](#installation--requirements)
 3. [Which Build / Binary to Use](#which-build--binary-to-use)
-5. [Krokiet Rendering Issues (blank/transparent window, GPU)](#krokiet-rendering-issues)
+5. [TwinFinder Rendering Issues (blank/transparent window, GPU)](#twinfinder-rendering-issues)
 6. [Cache & Config Files](#cache--config-files)
 7. [Duplicate Files - Not Finding Expected Duplicates](#duplicate-files---not-finding-expected-duplicates)
 8. [Similar Images](#similar-images)
@@ -42,18 +44,18 @@ It is derived from hundreds of real user reports and is updated alongside the pr
 
 ## General & Project Overview
 
-### Q: What is the difference between Czkawka and Krokiet?
+### Q: What is the difference between the TwinFinder GUI and twinfinder_cli?
 
 Both share the same scanning engine (`czkawka_core`). The difference is the frontend:
 
-- **Krokiet** - the current recommended GUI, built with the zelazo framework. Statically linked, no external GUI dependencies, works reliably on Windows, macOS, and Linux. Actively developed.
-- **czkawka_cli** - the command-line interface for scripting and automation.
+- **TwinFinder** - the current recommended GUI, built with the zelazo framework. Statically linked, no external GUI dependencies, works reliably on Windows, macOS, and Linux. Actively developed.
+- **twinfinder_cli** - the command-line interface for scripting and automation.
 
-Just use Krokiet - it is the recommended frontend for all platforms.
+Just use TwinFinder - it is the recommended frontend for all platforms.
 
-### Q: Is Czkawka safe? Does it access the Internet?
+### Q: Is TwinFinder safe? Does it access the Internet?
 
-Czkawka and Krokiet do not make any network connections. The application has no telemetry, no update checks, and no analytics. If you observe network traffic in a sandboxed analysis, it is typically caused by the analysis environment itself.
+TwinFinder does not make any network connections. The application has no telemetry, no update checks, and no analytics. If you observe network traffic in a sandboxed analysis, it is typically caused by the analysis environment itself.
 
 If you want to confirm this yourself, look through `Cargo.lock` in the repository - there are no networking/HTTP/telemetry crates among the dependencies (no `reqwest`, `hyper`, `curl`, etc.), so the app has no code path that could reach the Internet.
 
@@ -63,15 +65,15 @@ The actively maintained download sources are:
 
 The project has no official website. Other sites that present themselves as one are **not** official and may be unsafe.
 
-### Q: Can I run two instances of Czkawka at the same time?
+### Q: Can I run two instances of TwinFinder at the same time?
 
 You can run instances of different tools simultaneously (each tool has its own cache file). However, you must **not** run two instances of the same tool at the same time - doing so can corrupt the cache for that tool.
 
 ### Q: What is the project license?
 
-All code (**czkawka_core**, **czkawka_cli**, **Krokiet**, **Cedinia**) is MIT; all **images and audio files** are CC BY 4.0. The `LICENSE_*` files in each crate directory hold the exact texts.
+All code (**czkawka_core**, **twinfinder_cli**, **TwinFinder**, **Cedinia**) is MIT; all **images and audio files** are CC BY 4.0. The `LICENSE_*` files in each crate directory hold the exact texts.
 
-### Q: Is there a web-based UI or Docker-based web interface for Czkawka?
+### Q: Is there a web-based UI or Docker-based web interface for TwinFinder?
 
 There are third-party Docker images by jlesage that wrap the GUI in a VNC/web UI accessible from a browser: `jlesage/krokiet`.
 
@@ -86,12 +88,12 @@ Yes. Nightly builds compiled from the latest master branch commits are published
 ### Q: What are the system requirements?
 
 - **Linux**: any distribution with glibc 2.17 or newer (x86_64 and arm64) - almost every Linux distribution released after 2014 (e.g. RHEL/CentOS 7, Debian 8, Ubuntu 14.04 and newer) meets this. The pre-built binaries are built with `cargo zigbuild` against glibc 2.17, so they do not depend on a newer system glibc.
-- **Windows**: Windows 10 or newer. Krokiet binaries are self-contained.
+- **Windows**: Windows 10 or newer. TwinFinder binaries are self-contained.
 - **macOS**: macOS 11 or newer. Pre-built Krokiet binaries and the DMG are available for Apple Silicon (ARM64) only. On Intel Macs install it with Homebrew (`brew install czkawka`, which also installs `krokiet`) or compile it (`cargo install krokiet --locked`).
 
 ### Q: How do I run it, and what do I need to install? (Linux / Windows / macOS)
 
-Krokiet is a single static binary - just download and run it. Nothing else needs to be installed, not even for the video tools.
+TwinFinder is a single static binary - just download and run it. Nothing else needs to be installed, not even for the video tools.
 
 Per platform:
 
@@ -118,44 +120,44 @@ The release assets stack a few naming components, e.g. `<os>_<app>[_<features>][
 ### Legend
 
 - `krokiet` - primary graphical version of the application, fully supported and actively developed, includes new features and ongoing improvements
-- `cli` (`czkawka_cli`) - command-line version of the app
+- `cli` (`twinfinder_cli`) - command-line version of the app
 - `cedinia` - Android app
 - `arm` / `arm64`, `x86_64` - CPU architecture. Most Windows/Linux machines use `x86_64`, while on Mac the `arm` (Apple Silicon) version is becoming the most common choice
-- `wgpu`, `glow` - Krokiet builds with a single rendering backend (smaller); the default build has both and picks one that works
+- `wgpu`, `glow` - TwinFinder builds with a single rendering backend (smaller); the default build has both and picks one that works
 - `apk` - Cedinia Android package
 
 ### Q: Which one should I pick?
 
 Pick `krokiet` for your architecture - the default build has both GPU renderers and a CPU fallback, so it is the most compatible everywhere. On Windows, start with `windows_krokiet`.
 
-### Q: On Linux Krokiet shows nothing or crashes with a rendering error
+### Q: On Linux TwinFinder shows nothing or crashes with a rendering error
 
 Try another renderer by setting the environment variable before launching (`wgpu`, `glow` or `cpu`):
 
 ```bash
-ZELAZO_RENDERER=cpu krokiet
+ZELAZO_RENDERER=cpu twinfinder
 ```
 
 On systems without a GPU (VMs, headless servers), this is often the only option.
 
 The default `linux_krokiet_*` binary has the wgpu and glow renderers and picks one that works; try `ZELAZO_RENDERER=glow`, `ZELAZO_RENDERER=wgpu` and `ZELAZO_RENDERER=cpu` until one renders correctly.
 
-### Q: Does Czkawka work on Windows 7 or older Windows versions?
+### Q: Does TwinFinder work on Windows 7 or older Windows versions?
 
 Windows 10 is the minimum supported version. The Rust standard library has dropped support for older Windows versions, so running on Windows 7 or Windows XP is not supported and is very unlikely to work with any current release. There are no plans to support systems that have themselves been out of support for years. Windows 10 will likely keep working until Rust itself drops it, which is probably ~10 years away.
 
-Adjust the value as needed. Alternatively, use Krokiet, which supports a manual scale factor in Settings.
+Adjust the value as needed. Alternatively, use TwinFinder, which supports a manual scale factor in Settings.
 
 ---
 
-## Krokiet Rendering Issues
+## TwinFinder Rendering Issues
 
-### Q: Krokiet window is completely black / blank / invisible
+### Q: TwinFinder window is completely black / blank / invisible
 
 This is usually a GPU driver or rendering backend issue. Try, in order:
 
-1. **Try a different rendering backend.** No single backend works with every system and GPU driver: set `ZELAZO_RENDERER` to `wgpu`, `glow` or `cpu` and start Krokiet again.
-2. Force the CPU renderer: `ZELAZO_RENDERER=cpu krokiet` (Linux/macOS), or set `ZELAZO_RENDERER=cpu` in Windows system environment variables and restart. On machines without a GPU (VMs, headless servers) this is often the only option.
+1. **Try a different rendering backend.** No single backend works with every system and GPU driver: set `ZELAZO_RENDERER` to `wgpu`, `glow` or `cpu` and start TwinFinder again.
+2. Force the CPU renderer: `ZELAZO_RENDERER=cpu twinfinder` (Linux/macOS), or set `ZELAZO_RENDERER=cpu` in Windows system environment variables and restart. On machines without a GPU (VMs, headless servers) this is often the only option.
 3. Update your GPU drivers.
 
 ---
@@ -166,13 +168,13 @@ This is usually a GPU driver or rendering backend issue. Try, in order:
 
 | Platform | Config | Cache |
 |----------|--------|-------|
-| Linux | `~/.config/krokiet/` | `~/.cache/czkawka/` |
-| macOS | `~/Library/Application Support/pl.Qarmin.Krokiet/` | `~/Library/Caches/pl.Qarmin.Czkawka/` |
-| Windows | `%APPDATA%\Qarmin\Krokiet\config\` | `%LOCALAPPDATA%\Qarmin\Czkawka\cache\` |
+| Linux | `~/.config/twinfinder/` | `~/.cache/twinfinder/` |
+| macOS | `~/Library/Application Support/pl.Qarmin.TwinFinder/` | `~/Library/Caches/pl.Qarmin.TwinFinder/` |
+| Windows | `%APPDATA%\Qarmin\TwinFinder\config\` | `%LOCALAPPDATA%\Qarmin\TwinFinder\cache\` |
 
-The cache is **shared between all frontends** (CLI and Krokiet). Both read and write the same cache files in `~/.cache/czkawka/`.
+The cache is **shared between all frontends** (CLI and TwinFinder). Both read and write the same cache files in `~/.cache/twinfinder/`.
 
-The Krokiet config files are:
+The TwinFinder config files are:
 - `config_general.json` - window size, language, dark/light theme, default preset, scan scope sets, etc.
 - `config_preset_N.json` (N = 0, 1, ...) - per-preset tool settings and scan scope overrides. Any number of user presets plus a reserved last one ("CLI Folders").
 - `config_custom_select_state.json` - saved state for the custom-select dialog.
@@ -187,7 +189,7 @@ It removes cache entries for files that no longer exist on disk. This keeps the 
 
 ### Q: Should I delete the cache to fix problems?
 
-If you suspect cache corruption (e.g., scan results look wrong, or the app crashes when loading cache), you can delete the cache files in `~/.cache/czkawka/`. The next scan will rebuild the cache from scratch, which will be slower but may fix your issues.
+If you suspect cache corruption (e.g., scan results look wrong, or the app crashes when loading cache), you can delete the cache files in `~/.cache/twinfinder/`. The next scan will rebuild the cache from scratch, which will be slower but may fix your issues.
 
 ### Q: What is the difference between the prehash cache file and the hash cache file?
 
@@ -207,11 +209,11 @@ Changing directory paths in the JSON cache directly is possible in principle, bu
 
 ## Duplicate Files - Not Finding Expected Duplicates
 
-### Q: Czkawka does not find my duplicate files even though I can see they are identical
+### Q: TwinFinder does not find my duplicate files even though I can see they are identical
 
-The most common reason is the **minimum file size** setting. In the Krokiet GUI the default minimum is **16 KB (16 384 bytes)**, so smaller files are ignored. (The CLI uses per-tool defaults, and for `dup` that default is lower - 8 192 bytes.) To scan smaller files:
+The most common reason is the **minimum file size** setting. In the TwinFinder GUI the default minimum is **16 KB (16 384 bytes)**, so smaller files are ignored. (The CLI uses per-tool defaults, and for `dup` that default is lower - 8 192 bytes.) To scan smaller files:
 
-- **Krokiet**: Settings > minimum file size > set to a low value (the GUI value is in KB).
+- **TwinFinder**: Settings > minimum file size > set to a low value (the GUI value is in KB).
 - **CLI**: add `--minimal-file-size 1` to the command.
 
 ### Q: I have files below 16 KB that are duplicates - why are they excluded by default?
@@ -232,10 +234,10 @@ If trash files still show up in the GUI, your **Excluded Items** field was proba
 
 ```bash
 # Skip the trash while scanning a whole drive:
-czkawka_cli dup -d / -E '$TRASH'
+twinfinder_cli dup -d / -E '$TRASH'
 
 # Or apply the complete GUI default exclusion set:
-czkawka_cli dup -d / -E DEFAULT
+twinfinder_cli dup -d / -E DEFAULT
 ```
 
 (Quote `$TRASH` in shells like bash/zsh so it is not treated as a variable.)
@@ -253,7 +255,7 @@ For some tools this has been improved by splitting large tasks into smaller, ind
 ### Q: How are symlinks and hard links treated in the duplicate scan?
 
 - **Symbolic links are not followed and not scanned.** During file collection a symlink is skipped entirely - the scanner never compares a symlink against its target, so a symlink will not be reported as a "duplicate" of the file it points to. To scan the contents a symlink points at, add the real target path as an included directory.
-- **Hard links are ignored by default** (the "Ignore hard links" / `hide_hard_links` option is on in both Krokiet and the CLI), so multiple names sharing one inode are counted once rather than flagged as duplicates of each other. Turn that option off (CLI `-L` / `--allow-hard-links`) if you want hard links treated as separate files.
+- **Hard links are ignored by default** (the "Ignore hard links" / `hide_hard_links` option is on in both TwinFinder and the CLI), so multiple names sharing one inode are counted once rather than flagged as duplicates of each other. Turn that option off (CLI `-L` / `--allow-hard-links`) if you want hard links treated as separate files.
 
 ---
 
@@ -263,8 +265,8 @@ For some tools this has been improved by splitting large tasks into smaller, ind
 
 Check these settings:
 1. **Minimum file size**: default is 16 KB. Images smaller than this are skipped. Lower it if needed.
-2. **Max difference (similarity threshold)**: a value of `0` means only effectively identical hashes are matched. The Krokiet GUI default is `10`. The allowed range scales with hash size (up to about 40 at hash size 64), so raise it to catch looser near-duplicates. (The CLI's default is lower - `5` - so if you scan via CLI you may need to raise `-s`.)
-3. **Hash algorithm and hash size**: different algorithms catch different types of similarity. The default in Krokiet is Mean hash with hash size 16. If you miss duplicates, try Gradient or DoubleGradient with hash size 32 or 64.
+2. **Max difference (similarity threshold)**: a value of `0` means only effectively identical hashes are matched. The TwinFinder GUI default is `10`. The allowed range scales with hash size (up to about 40 at hash size 64), so raise it to catch looser near-duplicates. (The CLI's default is lower - `5` - so if you scan via CLI you may need to raise `-s`.)
+3. **Hash algorithm and hash size**: different algorithms catch different types of similarity. The default in TwinFinder is Mean hash with hash size 16. If you miss duplicates, try Gradient or DoubleGradient with hash size 32 or 64.
 4. The image format must be supported. See the next question.
 
 ### Q: What image formats does Similar Images support?
@@ -299,7 +301,7 @@ Lower the **Max difference** (similarity threshold). The default setting `10` ca
 ### Q: What do the hash algorithm and hash size settings mean? Which should I use?
 
 The settings control the perceptual hashing step in Similar Images:
-- **Hash algorithm**: how the image is converted to a short fingerprint. The available algorithms are `Mean`, `Gradient`, `VertGradient`, `DoubleGradient`, `Median`, and `Blockhash`. `Mean` (the Krokiet GUI default) is the fastest and most permissive. `Gradient` / `VertGradient` / `DoubleGradient` are more sensitive to structural differences. `Median` is more robust against brightness/color shifts. `Blockhash` is a different approach that can find different near-duplicates.
+- **Hash algorithm**: how the image is converted to a short fingerprint. The available algorithms are `Mean`, `Gradient`, `VertGradient`, `DoubleGradient`, `Median`, and `Blockhash`. `Mean` (the TwinFinder GUI default) is the fastest and most permissive. `Gradient` / `VertGradient` / `DoubleGradient` are more sensitive to structural differences. `Median` is more robust against brightness/color shifts. `Blockhash` is a different approach that can find different near-duplicates.
 - **Hash size**: 8, 16, 32, or 64 bits per dimension. Larger values produce longer, more precise fingerprints that reduce false positives but may miss re-encoded versions.
 
 Practical guidance: for finding re-encoded/resized copies of the same image, start with Mean hash + size 16 and a "max difference" of 8-10. For stricter matching (fewer false positives), use Gradient/Double Gradient with size 32 and lower the max difference to 4-5.
@@ -314,7 +316,7 @@ Similar Videos works by sampling frames from the video and computing visual perc
 
 ### Q: What are the main tuning settings in Similar Videos?
 
-The Krokiet GUI exposes visual presets (Custom, Near-identical, Similar, Movies) that set sensible values; the underlying parameters (also exposed individually in the CLI) are:
+The TwinFinder GUI exposes visual presets (Custom, Near-identical, Similar, Movies) that set sensible values; the underlying parameters (also exposed individually in the CLI) are:
 
 - **Max difference / tolerance**: how different two videos may be and still match (`0-20`; GUI default `15`, CLI `-t` default `10`). Lower = stricter.
 - **Skip forward amount** (`--skip-forward-amount`, default `15` s): how many seconds to seek into the video before sampling begins, to skip intros/black openers (`0-300`; `0` = no skip).
@@ -343,7 +345,7 @@ The algorithm is fundamentally heuristic and works best for finding re-encoded c
 
 ### Q: Similar Videos cache - is it reused across scans?
 
-Yes, the video hash cache is stored in `~/.cache/czkawka/` and is reused on subsequent scans. Each video is processed once; subsequent scans load the pre-computed hash from cache.
+Yes, the video hash cache is stored in `~/.cache/twinfinder/` and is reused on subsequent scans. Each video is processed once; subsequent scans load the pre-computed hash from cache.
 
 Note that the cache is keyed by the video **processing** parameters (the settings that affect how each video is sampled and hashed - scan duration, window count, skip forward amount, etc.). Changing any of these makes the app use a **different** cache file, because the computed hashes would otherwise differ. So after changing a processing parameter you have to rescan, and that scan re-processes the videos from scratch. Parameters that only affect how the already-computed hashes are **grouped** into the similar-videos list (e.g. max difference / min matching windows) do not invalidate the cache.
 
@@ -370,7 +372,7 @@ No. When a reference folder is set, only groups that contain at least one file f
 Use the `-r` / `--reference-directories` flag. To specify multiple reference directories, repeat the flag:
 
 ```bash
-czkawka_cli dup -d /path/to/search -r /path/to/ref1 -r /path/to/ref2 -D AEO
+twinfinder_cli dup -d /path/to/search -r /path/to/ref1 -r /path/to/ref2 -D AEO
 ```
 
 Using comma- or semicolon-separated values in a single `-r` flag does **not** work. Each reference directory must be a separate `-r` flag.
@@ -382,12 +384,12 @@ Using comma- or semicolon-separated values in a single `-r` flag does **not** wo
 ### Q: Delete does nothing / "Deleted 0 items, failed to remove 1 items"
 
 Common causes:
-1. **Trash on Samba/NFS shares**: Krokiet offers two separate actions - a permanent **Delete** button and a **Move to trash** button (and the CLI permanently deletes by default, with `-y`/`--move-to-trash` opting into trash). On network shares (SMB, NFS) the move-to-trash path can fail because the remote filesystem has no usable trash location. **Fix**: use the permanent **Delete** button (or omit `-y` in the CLI) instead of moving to trash.
+1. **Trash on Samba/NFS shares**: TwinFinder offers two separate actions - a permanent **Delete** button and a **Move to trash** button (and the CLI permanently deletes by default, with `-y`/`--move-to-trash` opting into trash). On network shares (SMB, NFS) the move-to-trash path can fail because the remote filesystem has no usable trash location. **Fix**: use the permanent **Delete** button (or omit `-y` in the CLI) instead of moving to trash.
 2. **Read-only files/folders**: the file itself may be writable but its parent directory is read-only. Check permissions on the containing folder.
 
 ### Q: Move is slow - it copies the whole file instead of just renaming
 
-On the same filesystem, Krokiet performs a rename (which is instant). If the source and destination are on different filesystems (e.g., moving from one drive to another), a full copy-then-delete is performed, which is expected to be slow. This is not a bug.
+On the same filesystem, TwinFinder performs a rename (which is instant). If the source and destination are on different filesystems (e.g., moving from one drive to another), a full copy-then-delete is performed, which is expected to be slow. This is not a bug.
 
 ### Q: How does Hardlink work? What does it actually do to my files?
 
@@ -433,12 +435,12 @@ A pattern without `*` must match the whole value. Use a trailing wildcard, for e
 
 ### Q: Bad Extensions says my file has the wrong extension. How do I rename it?
 
-In **Krokiet**: select the files in the results list and use the **Rename** button (or right-click > Rename). The suggested new extension is shown in the "Extra" column (`current_ext -> correct_ext`).
+In **TwinFinder**: select the files in the results list and use the **Rename** button (or right-click > Rename). The suggested new extension is shown in the "Extra" column (`current_ext -> correct_ext`).
 
 In the **CLI**: pass `-F` / `--fix-extensions` to `bad-ext` and the matched files are renamed automatically to use the detected correct extension:
 
 ```bash
-czkawka_cli bad-ext -d /path/to/scan -F
+twinfinder_cli bad-ext -d /path/to/scan -F
 ```
 
 ### Q: Bad Extensions incorrectly flags a file's extension, or makes other obvious mistakes
@@ -463,19 +465,19 @@ Use the **Excluded Items** field (not Excluded Directories). Add a wildcard patt
 
 The excluded items patterns use `*` as a wildcard and match against the full path of each file/directory.
 
-### Q: Cannot scan a Windows network share (SMB path) with Krokiet on Windows
+### Q: Cannot scan a Windows network share (SMB path) with TwinFinder on Windows
 
 On Windows, UNC paths like `\\server\share\` may not be shown in the file picker dialog. Use the "Manual add" text input in the directories panel to type or paste the UNC path directly.
 
 If that still gives you trouble, it is worth mapping the share to a drive letter (e.g. `net use Z: \\server\share` or Explorer > "Map network drive"), then scan the resulting `Z:\` path instead - a regular drive letter behaves more predictably than a raw UNC path.
 
-### Q: Czkawka / Krokiet cannot access `C:\System Volume Information` - Access is denied
+### Q: TwinFinder cannot access `C:\System Volume Information` - Access is denied
 
-This is expected. System directories and volumes reserved by Windows are inaccessible to normal user processes. Czkawka logs access errors but continues scanning the rest of the directory tree. These errors are harmless.
+This is expected. System directories and volumes reserved by Windows are inaccessible to normal user processes. TwinFinder logs access errors but continues scanning the rest of the directory tree. These errors are harmless.
 
-### Q: Can I use drag and drop to add directories in Krokiet?
+### Q: Can I use drag and drop to add directories in TwinFinder?
 
-Not currently. Drag and drop to add directories is not implemented, because zelazo (the UI framework Krokiet uses) does not expose drag-and-drop support yet. For now, use the "Add" button or type/paste the path directly in the text field.
+Not currently. Drag and drop to add directories is not implemented, because zelazo (the UI framework TwinFinder uses) does not expose drag-and-drop support yet. For now, use the "Add" button or type/paste the path directly in the text field.
 
 ---
 
@@ -495,13 +497,13 @@ Scanning speed on HDDs is limited by seek time. The application collects file me
 
 Tips:
 - Enable the **cache** (enabled by default). The second scan of the same files is much faster.
-- Enable **prehash** (enabled by default in Krokiet). This adds a fast partial-hash stage that eliminates most non-duplicates before the full hash.
+- Enable **prehash** (enabled by default in TwinFinder). This adds a fast partial-hash stage that eliminates most non-duplicates before the full hash.
 - Limit the scan to specific subdirectories rather than scanning an entire multi-TB drive in one run.
 - It is possible to limit how many threads read from disk at once, but in practice this currently helps little: file data is already read in fairly large chunks (1-2 MB at a time), so the threads are not generating the kind of tiny random reads that throttling the thread count would smooth out.
 
 ### Q: The UI becomes very slow / laggy after a scan with thousands of groups
 
-In Krokiet itself this should not happen - the results list is virtualized and Krokiet can render millions of entries without any problem. The one place that can genuinely slow down is the **bottom text/output panel**: when it accumulates a very large amount of text, rendering that text gets slow. That is slow text rendering, not a problem with the result list. As a workaround, collapse or hide the bottom panel.
+In TwinFinder itself this should not happen - the results list is virtualized and TwinFinder can render millions of entries without any problem. The one place that can genuinely slow down is the **bottom text/output panel**: when it accumulates a very large amount of text, rendering that text gets slow. That is slow text rendering, not a problem with the result list. As a workaround, collapse or hide the bottom panel.
 
 ### Q: CPU usage rises sharply during a large Similar Images or Similar Videos scan - is this expected?
 
@@ -517,10 +519,10 @@ Repeat the `-d` / `--directories` flag for each directory. **Do not** separate p
 
 ```bash
 # Correct:
-czkawka_cli dup -d /path/to/dir1 -d /path/to/dir2
+twinfinder_cli dup -d /path/to/dir1 -d /path/to/dir2
 
 # Wrong (will fail):
-czkawka_cli dup -d /path/to/dir1 /path/to/dir2
+twinfinder_cli dup -d /path/to/dir1 /path/to/dir2
 ```
 
 ### Q: How do I delete duplicates via CLI?
@@ -528,7 +530,7 @@ czkawka_cli dup -d /path/to/dir1 /path/to/dir2
 Use the `-D` flag with a delete strategy. Example - keep the oldest copy, delete all others:
 
 ```bash
-czkawka_cli dup -d /path -D AEO
+twinfinder_cli dup -d /path -D AEO
 ```
 
 Available strategies: `AEN` (all except newest), `AEO` (all except oldest), `ON` (only newest), `OO` (only oldest), `AEB` (all except biggest), `AES` (all except smallest), `OB` (only biggest), `OS` (only smallest), `HARD` (replace with hard links).
@@ -544,9 +546,9 @@ This was a bug in older versions (the filter logic was inverted). It is fixed in
 Use the `-f` / `--file-results` flag for a plain text output, or `-C` for compact JSON, or `-p` for pretty-printed JSON:
 
 ```bash
-czkawka_cli dup -d /path -f results.txt          # plain text
-czkawka_cli dup -d /path -C results.json         # compact JSON
-czkawka_cli dup -d /path -p results_pretty.json  # pretty JSON
+twinfinder_cli dup -d /path -f results.txt          # plain text
+twinfinder_cli dup -d /path -C results.json         # compact JSON
+twinfinder_cli dup -d /path -p results_pretty.json  # pretty JSON
 ```
 
 ### Q: Does the CLI have a progress display?
@@ -572,8 +574,8 @@ Use `-E <pattern>` / `--excluded-items <pattern>` with wildcards (e.g. `-E '*/te
 - `DEFAULT` - the full default GUI exclusion set (trash plus `.git`, `node_modules`, caches, Windows system dirs, etc.).
 
 ```bash
-czkawka_cli dup -d / -E '$TRASH'     # skip the trash/recycle bin
-czkawka_cli dup -d / -E DEFAULT      # apply all GUI default exclusions
+twinfinder_cli dup -d / -E '$TRASH'     # skip the trash/recycle bin
+twinfinder_cli dup -d / -E DEFAULT      # apply all GUI default exclusions
 ```
 
 Quote `$TRASH` so your shell does not expand it as a variable.
@@ -586,7 +588,7 @@ Yes. Add `--dry-run` to preview what would be deleted without actually deleting 
 
 ## Security - Antivirus False Positives
 
-### Q: Windows Defender / antivirus detects Krokiet as malware
+### Q: Windows Defender / antivirus detects TwinFinder as malware
 
 This is a well-documented false positive affecting Rust binaries compiled with Link-Time Optimization (LTO). The binary is built from open source code via a public CI (GitHub Actions), and the SHA256 checksums match the CI artifacts.
 
@@ -604,7 +606,7 @@ If your antivirus continues to flag it, report the file as a false positive to y
 
 ### Q: "Cannot open dir /home/user/.ssh, reason Permission denied (os error 13)"
 
-This is normal. Czkawka tries to scan all directories under the included path. Some system directories (`.ssh`, `/proc`, `/sys`, `/dev`) are not readable by normal users. These errors are logged and the scan continues. To suppress them, add those directories to the excluded paths.
+This is normal. TwinFinder tries to scan all directories under the included path. Some system directories (`.ssh`, `/proc`, `/sys`, `/dev`) are not readable by normal users. These errors are logged and the scan continues. To suppress them, add those directories to the excluded paths.
 
 If you genuinely need to scan such a location, first check your own permissions on it (ownership and mode), and only as a last resort run the application as administrator / root - though scanning a whole system as root is rarely what you actually want, and it lets the tool act on files a normal user could not.
 
@@ -620,31 +622,31 @@ This message comes from the `symphonia` decoding library, which checks the bitst
 
 ### Q: The app shows ".fuse_hidden..." files
 
-These files are created automatically by the operating system / FUSE-based filesystems - this is not something Czkawka or Krokiet does. When a file that is still open in another application is "deleted", FUSE renames it to a hidden `.fuse_hidden...` name and only truly removes it once the last handle is closed. They are not duplicates in the usual sense. You can exclude them by adding `*/.fuse_hidden*` to the excluded items list.
+These files are created automatically by the operating system / FUSE-based filesystems - this is not something TwinFinder or TwinFinder does. When a file that is still open in another application is "deleted", FUSE renames it to a hidden `.fuse_hidden...` name and only truly removes it once the last handle is closed. They are not duplicates in the usual sense. You can exclude them by adding `*/.fuse_hidden*` to the excluded items list.
 
 ---
 
 ## Portable / Custom Data Paths
 
-### Q: Can I make Krokiet store its config and cache in a custom location (portable mode)?
+### Q: Can I make TwinFinder store its config and cache in a custom location (portable mode)?
 
 Yes. Set the following environment variables before launching the application:
 
 - `CZKAWKA_CACHE_PATH` - path where cache files are stored
 - `CZKAWKA_CONFIG_PATH` - path where config files are stored
 
-These variables are read by `czkawka_core`, so they apply to all frontends (CLI and Krokiet).
+These variables are read by `czkawka_core`, so they apply to all frontends (CLI and TwinFinder).
 
 Example (Windows):
 ```bat
-set CZKAWKA_CACHE_PATH=D:\czkawka\cache
-set CZKAWKA_CONFIG_PATH=D:\czkawka\config
-krokiet.exe
+set CZKAWKA_CACHE_PATH=D:\twinfinder\cache
+set CZKAWKA_CONFIG_PATH=D:\twinfinder\config
+twinfinder.exe
 ```
 
 Example (Linux/macOS):
 ```bash
-CZKAWKA_CACHE_PATH=/opt/czkawka/cache CZKAWKA_CONFIG_PATH=/opt/czkawka/config krokiet
+CZKAWKA_CACHE_PATH=/opt/twinfinder/cache CZKAWKA_CONFIG_PATH=/opt/twinfinder/config krokiet
 ```
 
 ---
@@ -679,15 +681,15 @@ Yes. When "Ignore same inode" (or "Hide hardlinks") is enabled, files that share
 
 ## Symlink Handling
 
-### Q: Does Czkawka follow symlinks when scanning?
+### Q: Does TwinFinder follow symlinks when scanning?
 
-By default, Czkawka does **not** follow symbolic links. A symlink is treated as its own filesystem entry; the scan does not traverse into the symlink target. This prevents accidental deletion of original files when a symlink points to them.
+By default, TwinFinder does **not** follow symbolic links. A symlink is treated as its own filesystem entry; the scan does not traverse into the symlink target. This prevents accidental deletion of original files when a symlink points to them.
 
 If you want to scan the contents of a symlinked directory, add the target path directly as an included directory instead of the symlink.
 
-### Q: What happens if I symlink files with Czkawka? Does it delete the original?
+### Q: What happens if I symlink files with TwinFinder? Does it delete the original?
 
-When you use the "Symlink" action, Czkawka replaces the selected (duplicate) files with symlinks pointing to the first unselected file in the group. The original (unselected) file is kept intact. The selected files are replaced in-place; their directory entry becomes a symlink.
+When you use the "Symlink" action, TwinFinder replaces the selected (duplicate) files with symlinks pointing to the first unselected file in the group. The original (unselected) file is kept intact. The selected files are replaced in-place; their directory entry becomes a symlink.
 
 On Windows, creating symlinks requires elevated privileges or Developer Mode to be enabled.
 
@@ -695,15 +697,15 @@ On Windows, creating symlinks requires elevated privileges or Developer Mode to 
 
 ## Scanning Phones / Android Devices
 
-### Q: Can Czkawka scan files on a connected phone (MTP)?
+### Q: Can TwinFinder scan files on a connected phone (MTP)?
 
-No. Czkawka reads files through the standard filesystem API. MTP (Media Transfer Protocol, used by Android phones) is not a real filesystem and is not accessible via normal file paths on Windows or Linux. To scan phone contents, either:
+No. TwinFinder reads files through the standard filesystem API. MTP (Media Transfer Protocol, used by Android phones) is not a real filesystem and is not accessible via normal file paths on Windows or Linux. To scan phone contents, either:
 - Mount the phone's storage via a tool that creates a local filesystem mount (e.g., `jmtpfs` on Linux).
 - Copy the files to a local drive, scan, then act on results.
 
-### Q: Can Czkawka run on Android?
+### Q: Can TwinFinder run on Android?
 
-Not officially. `czkawka_core` is platform-independent and can be compiled for Android, but there is no official Android app. Community members have successfully run Krokiet inside Termux (using termux-x11 or SSH X forwarding) on arm64 devices, but this is unsupported and requires manual compilation. See discussion #1073 for community notes.
+Not officially. `czkawka_core` is platform-independent and can be compiled for Android, but there is no official Android app. Community members have successfully run TwinFinder inside Termux (using termux-x11 or SSH X forwarding) on arm64 devices, but this is unsupported and requires manual compilation. See discussion #1073 for community notes.
 
 ---
 
@@ -721,9 +723,9 @@ Yes. Use `-C <filename>` for compact JSON or `-p <filename>` for pretty-printed 
 
 ## How Duplicate Detection Works Internally
 
-### Q: Does Czkawka use only hashes, or does it do a full byte-by-byte comparison to confirm duplicates?
+### Q: Does TwinFinder use only hashes, or does it do a full byte-by-byte comparison to confirm duplicates?
 
-Czkawka uses hashes only (size + prehash + full hash pipeline) - no byte-by-byte comparison. This is reliable: candidates are first grouped by exact file size, and only files of the same size are ever compared by hash, so the hash space each comparison draws from is tiny. A collision would require two different files of the *identical* size to also produce the same full hash, which in practice never happens with the default Blake3 (a cryptographic hash). A byte-by-byte pass would only confirm what the hashes already establish, while being much slower, so it is intentionally not done.
+TwinFinder uses hashes only (size + prehash + full hash pipeline) - no byte-by-byte comparison. This is reliable: candidates are first grouped by exact file size, and only files of the same size are ever compared by hash, so the hash space each comparison draws from is tiny. A collision would require two different files of the *identical* size to also produce the same full hash, which in practice never happens with the default Blake3 (a cryptographic hash). A byte-by-byte pass would only confirm what the hashes already establish, while being much slower, so it is intentionally not done.
 
 ### Q: What hash algorithm does the duplicate finder use?
 

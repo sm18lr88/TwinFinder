@@ -203,8 +203,8 @@ mod tests {
         assert_eq!(format.container, ContainerFormat::Matroska);
         assert_eq!(format.extension, "mkv");
         assert_eq!(
-            format.temp_path(Path::new("dir/a.avi"), "czkawka_optimized"),
-            Path::new("dir/a.czkawka_optimized.mkv")
+            format.temp_path(Path::new("dir/a.avi"), "twinfinder_optimized"),
+            Path::new("dir/a.twinfinder_optimized.mkv")
         );
         assert_eq!(format.final_path(Path::new("dir/a.avi")), Path::new("dir/a.mkv"));
     }
@@ -213,7 +213,7 @@ mod tests {
     fn replacing_renames_original_and_refuses_existing_target() {
         let dir = tempfile::tempdir().expect("temp dir");
         let original = dir.path().join("a.avi");
-        let temp = dir.path().join("a.czkawka_optimized.mkv");
+        let temp = dir.path().join("a.twinfinder_optimized.mkv");
         fs::write(&original, AVI_HEADER).expect("write");
         fs::write(&temp, b"new").expect("write");
         let format = OutputFormat::of_file(&original).expect("format");

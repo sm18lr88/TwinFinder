@@ -66,13 +66,13 @@ fn main() {
 
     if let Commands::Completions(CompletionsArgs { shell }) = command {
         use clap::CommandFactory;
-        clap_complete::generate(shell, &mut Args::command(), "czkawka_cli", &mut std::io::stdout());
+        clap_complete::generate(shell, &mut Args::command(), "twinfinder_cli", &mut std::io::stdout());
         return;
     }
 
-    let config_cache_path_set_result = set_config_cache_path("Czkawka", "Czkawka");
-    setup_logger(true, "czkawka_cli", filtering_messages);
-    print_version_mode("Czkawka cli");
+    let config_cache_path_set_result = set_config_cache_path("TwinFinder", "TwinFinder");
+    setup_logger(true, "twinfinder_cli", filtering_messages);
+    print_version_mode("TwinFinder cli");
     print_infos_and_warnings(
         config_cache_path_set_result.infos,
         config_cache_path_set_result.warnings,

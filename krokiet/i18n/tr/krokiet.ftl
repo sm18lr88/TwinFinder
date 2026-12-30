@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    Bu, eksik veya arızalı OpenGL/Vulkan sürücüleri, bir sanal makinede uygulama çalıştırma veya Krokiet veya kütüphanelerinden birinde bir hata nedeniyle oluşmuş olabilir.
+    Bu, eksik veya arızalı OpenGL/Vulkan sürücüleri, bir sanal makinede uygulama çalıştırma veya TwinFinder veya kütüphanelerinden birinde bir hata nedeniyle oluşmuş olabilir.
     
     Sorunu çözmek için farklı sürümler (skia_opengl, skia_vulkan, femtovg_opengl - varsayılan) veya yazılım render'ı kullanarak denemeyi deneyebilirsiniz.
 rust_loaded_preset = Yüklenen ön ayar { $preset_idx }
@@ -117,7 +117,7 @@ cancel_button = İptal
 yes_text = evet
 no_text = hayır
 do_you_want_to_continue = Devam etmek istiyor musun?
-main_window_title = Krokiet (Kroket) - Veri Temizleyici
+main_window_title = TwinFinder - Veri Temizleyici
 file_dialog_open = Devam etmek için, lütfen iletişim kutusunu kapatın
 scan_button = Tarama
 stop_button = Durdur
@@ -149,7 +149,7 @@ other_apps_open_button = Açık
 other_apps_szyszka_desc = Hızlı ve güçlü bir dosya yeniden adlandırma aracı.
 other_apps_mykrut_desc = Basit, hızlı ve belirli bir amaca yönelik olarak tasarlanmış bir Linux dosya yöneticisi.
 other_apps_dcmki_viewer_desc = Basit bir DICOM görüntüleyici.
-other_apps_video_thumbnailer_desc = Czkawka'da kullanılan video önizleme üreticisini saran bir katman.
+other_apps_video_thumbnailer_desc = TwinFinder'da kullanılan video önizleme üreticisini saran bir katman.
 other_apps_space_finder_desc = Sisteminizdeki en büyük dosyaları kolayca bulmanızı sağlayan basit bir araç.
 other_apps_system_info_collector_desc = İşletim sisteminden RAM/CPU kullanım verilerini toplar ve bunları grafikler halinde gösterir.
 included_paths = Dahil Edilen Yollar

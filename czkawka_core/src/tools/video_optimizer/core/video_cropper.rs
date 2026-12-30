@@ -524,7 +524,7 @@ pub fn fix_video_crop(
     };
 
     let format = OutputFormat::of_file(video_path)?;
-    let temp_output = format.temp_path(video_path, &format!("czkawka_cropped_{crop_type_suffix}"));
+    let temp_output = format.temp_path(video_path, &format!("twinfinder_cropped_{crop_type_suffix}"));
 
     if params.target_codec.is_some() != params.quality.is_some() {
         return Err("Both target_codec and quality must be specified together".to_string());

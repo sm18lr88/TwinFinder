@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 THEME=${2:-dark}
 OUT=$(realpath -m "${1:-tmp/release/krokiet/$THEME}")
-BIN=${BIN:-../target/debug/krokiet}
+BIN=${BIN:-../target/debug/twinfinder}
 SIZE=${SIZE:-1600x900}
 [ -x "$BIN" ] || { echo "no binary at $BIN, build it first (cargo build)" >&2; exit 1; }
 LIGHT=()

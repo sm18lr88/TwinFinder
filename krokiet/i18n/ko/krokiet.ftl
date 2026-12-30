@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    이는 OpenGL/Vulkan 드라이버가 누락되었거나 제대로 작동하지 않아서, 가상 머신에서 애플리케이션을 실행하거나 Krokiet 또는 해당 라이브러리의 버그 때문일 수 있습니다.
+    이는 OpenGL/Vulkan 드라이버가 누락되었거나 제대로 작동하지 않아서, 가상 머신에서 애플리케이션을 실행하거나 TwinFinder 또는 해당 라이브러리의 버그 때문일 수 있습니다.
     
     다른 빌드(skia_opengl, skia_vulkan, femtovg_opengl - 기본)를 실행하거나 소프트웨어 렌더러를 사용하여 문제가 해결되는지 확인해 볼 수 있습니다.
 rust_loaded_preset = 로드된 프리셋 { $preset_idx }
@@ -117,7 +117,7 @@ cancel_button = 취소
 yes_text = 네
 no_text = 아니요
 do_you_want_to_continue = 계속하시겠습니까?
-main_window_title = Krokiet (크로켓) - 데이터 클리너
+main_window_title = TwinFinder - 데이터 클리너
 file_dialog_open = 대화 상자를 닫으시면 계속 진행할 수 있습니다
 scan_button = 스캔
 stop_button = 정지
@@ -149,7 +149,7 @@ other_apps_open_button = 열기
 other_apps_szyszka_desc = 빠르고 강력한 파일 이름 변경 도구.
 other_apps_mykrut_desc = 간단하고 빠르며, 특정 기능에 집중된 Linux 파일 관리자.
 other_apps_dcmki_viewer_desc = 간단한 DICOM 뷰어.
-other_apps_video_thumbnailer_desc = Czkawka에서 사용되는 동영상 썸네일 생성기를 감싸는 래퍼입니다.
+other_apps_video_thumbnailer_desc = TwinFinder에서 사용되는 동영상 썸네일 생성기를 감싸는 래퍼입니다.
 other_apps_space_finder_desc = 시스템 내에서 가장 큰 파일들을 쉽게 찾아주는 프로그램입니다.
 other_apps_system_info_collector_desc = OS에서 RAM/CPU 사용량을 수집하여 그래프 형태로 표시합니다.
 included_paths = 포함된 경로

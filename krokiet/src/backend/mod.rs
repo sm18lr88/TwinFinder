@@ -401,8 +401,8 @@ pub fn log_paths_report() {
 const CACHE_ENV: &str = "CZKAWKA_CACHE_PATH";
 const CONFIG_ENV: &str = "CZKAWKA_CONFIG_PATH";
 
-const CACHE_NAME: &str = "Czkawka";
-const CONFIG_NAME: &str = "Krokiet";
+const CACHE_NAME: &str = "TwinFinder";
+const CONFIG_NAME: &str = "TwinFinder";
 
 fn run(context: &Context<'_>) -> ScanOutput {
     match context.request.tool {

@@ -38,18 +38,18 @@ jobs:
         run: |
           sed -i 's/#lto = /lto = /g' Cargo.toml
           sed -i 's/#codegen-units /codegen-units /g' Cargo.toml
-          cargo build --release --target x86_64-pc-windows-gnu --bin krokiet --bin czkawka_cli --features krokiet/bundled_cjk_font
-          mv target/x86_64-pc-windows-gnu/release/krokiet.exe windows_krokiet.exe
-          mv target/x86_64-pc-windows-gnu/release/czkawka_cli.exe windows_czkawka_cli.exe
+          cargo build --release --target x86_64-pc-windows-gnu --bin twinfinder --bin twinfinder_cli --features krokiet/bundled_cjk_font
+          mv target/x86_64-pc-windows-gnu/release/twinfinder.exe windows_krokiet.exe
+          mv target/x86_64-pc-windows-gnu/release/twinfinder_cli.exe windows_czkawka_cli.exe
 
       - name: Compile Krokiet Debug
         if: ${{ github.ref != 'refs/heads/master' }}
         run: |
           sed -i 's/^\(\[profile\.dev\.package.*\)/#\1/' Cargo.toml
           sed -i 's|^opt-level = 3 # OPT PACKAGES|#opt-level = 3 # OPT PACKAGES|' Cargo.toml
-          cargo build --target x86_64-pc-windows-gnu --bin krokiet --bin czkawka_cli --features krokiet/bundled_cjk_font
-          mv target/x86_64-pc-windows-gnu/debug/krokiet.exe windows_krokiet.exe
-          mv target/x86_64-pc-windows-gnu/debug/czkawka_cli.exe windows_czkawka_cli.exe
+          cargo build --target x86_64-pc-windows-gnu --bin twinfinder --bin twinfinder_cli --features krokiet/bundled_cjk_font
+          mv target/x86_64-pc-windows-gnu/debug/twinfinder.exe windows_krokiet.exe
+          mv target/x86_64-pc-windows-gnu/debug/twinfinder_cli.exe windows_czkawka_cli.exe
 
       - name: Pack with 7z
         run: |

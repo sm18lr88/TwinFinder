@@ -66,7 +66,7 @@ pub fn process_video(
     params: &VideoTranscodeFixParams,
 ) -> Result<(), String> {
     let format = OutputFormat::of_file(Path::new(video_path))?;
-    let temp_output = format.temp_path(Path::new(video_path), "czkawka_optimized");
+    let temp_output = format.temp_path(Path::new(video_path), "twinfinder_optimized");
 
     let options = transcode_params_to_options(params, format.container, stop_flag);
     match run_transcode(Path::new(video_path), &temp_output, &options)? {

@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    Lỗi này có thể do thiếu hoặc lỗi trong trình điều khiển OpenGL/Vulkan, chạy ứng dụng trong máy ảo, hoặc một lỗi trong Krokiet hoặc một trong các thư viện của nó.
+    Lỗi này có thể do thiếu hoặc lỗi trong trình điều khiển OpenGL/Vulkan, chạy ứng dụng trong máy ảo, hoặc một lỗi trong TwinFinder hoặc một trong các thư viện của nó.
     
     Bạn có thể thử chạy các phiên bản khác nhau (skia_opengl, skia_vulkan, femtovg_opengl - mặc định) hoặc sử dụng trình render phần mềm để xem liệu điều đó có giải quyết vấn đề không.
 rust_loaded_preset = Đã tải cài đặt sẵn { $preset_idx }
@@ -117,7 +117,7 @@ cancel_button = Hủy bỏ
 yes_text = Có
 no_text = không
 do_you_want_to_continue = Bạn có muốn tiếp tục không?
-main_window_title = Krokiet (Cốt-lết) - Công cụ làm sạch dữ liệu
+main_window_title = TwinFinder - Công cụ làm sạch dữ liệu
 file_dialog_open = Vui lòng đóng cửa sổ hội thoại để tiếp tục
 scan_button = Quét
 stop_button = Dừng lại
@@ -149,7 +149,7 @@ other_apps_open_button = Mở
 other_apps_szyszka_desc = Phần mềm đổi tên tệp nhanh chóng và mạnh mẽ.
 other_apps_mykrut_desc = Trình quản lý tệp Linux đơn giản, nhanh chóng và tập trung vào tính thực dụng.
 other_apps_dcmki_viewer_desc = Trình xem DICOM đơn giản.
-other_apps_video_thumbnailer_desc = Lớp bao bọc xung quanh trình tạo hình thu nhỏ video được sử dụng trong Czkawka.
+other_apps_video_thumbnailer_desc = Lớp bao bọc xung quanh trình tạo hình thu nhỏ video được sử dụng trong TwinFinder.
 other_apps_space_finder_desc = Công cụ tìm kiếm đơn giản để xác định các tệp lớn nhất trên hệ thống của bạn.
 other_apps_system_info_collector_desc = Thu thập thông tin về mức sử dụng RAM/CPU từ hệ điều hành và hiển thị chúng dưới dạng biểu đồ.
 included_paths = Đường dẫn được bao gồm

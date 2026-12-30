@@ -1,4 +1,4 @@
-# Krokiet - Instructions
+# TwinFinder - Instructions
 
 ## Table of Contents
 
@@ -17,7 +17,7 @@
 
 For shared terminology (Reference paths, Included/Excluded paths, Excluded items, Cache) see [Terminology in the main guide](INSTRUCTION.md#terminology-shared-across-all-frontends).
 
-Krokiet-specific or tool-focused terms:
+TwinFinder-specific or tool-focused terms:
 
 | Term | Definition |
 |------|------------|
@@ -27,22 +27,20 @@ Krokiet-specific or tool-focused terms:
 | **Similarity threshold** | For similar images/videos/music: the maximum allowed difference between two items for them to be considered similar. Lower = stricter. |
 | **Preset** | A saved configuration profile storing tool parameters and the scan scope overrides of single tools. Any number of presets can be created and switched between. |
 | **Scan scope set** | A named, global collection of folders, excluded items, extensions and size limits. Every tool uses the default set unless it overrides it. |
-| **Backend / renderer** | The graphics API used to draw the Krokiet window. Options: wgpu (Vulkan, Metal, DirectX 12), glow (OpenGL, Linux) and cpu. The first one that works is used; set `ZELAZO_RENDERER` to force one. Use `cpu` on unusual setups or when no GPU driver works. |
-| **Hard link** | A filesystem feature where two filenames point to the same inode. Krokiet detects hard links and counts them only once by default to avoid false duplicates. |
+| **Backend / renderer** | The graphics API used to draw the TwinFinder window. Options: wgpu (Vulkan, Metal, DirectX 12), glow (OpenGL, Linux) and cpu. The first one that works is used; set `ZELAZO_RENDERER` to force one. Use `cpu` on unusual setups or when no GPU driver works. |
+| **Hard link** | A filesystem feature where two filenames point to the same inode. TwinFinder detects hard links and counts them only once by default to avoid false duplicates. |
 
 ---
 
 ## Installation
 
-Prebuilt binaries (no extra dependencies required) are available for Windows 10/11, macOS, and Linux (glibc 2.17+, so almost every distribution released after 2014).
-
-Download from the [GitHub releases page](https://github.com/qarmin/czkawka/releases).
+TwinFinder has no prebuilt downloads. Build it from source; the program is one exe with no extra dependencies.
 
 ### Compile from source
 
 ```shell
-# Simplest - installs the latest optimized binary
-cargo install krokiet --locked
+# Creates target\release\twinfinder.exe
+cargo build --release --bin twinfinder
 ```
 
 ### Renderers
@@ -50,9 +48,9 @@ cargo install krokiet --locked
 The first renderer that starts is used. Force one:
 
 ```shell
-ZELAZO_RENDERER=wgpu ./krokiet   # Vulkan / Metal / DirectX 12
-ZELAZO_RENDERER=glow ./krokiet   # OpenGL (Linux)
-ZELAZO_RENDERER=cpu ./krokiet    # pure CPU rendering, safest fallback
+ZELAZO_RENDERER=wgpu ./twinfinder   # Vulkan / Metal / DirectX 12
+ZELAZO_RENDERER=glow ./twinfinder   # OpenGL (Linux)
+ZELAZO_RENDERER=cpu ./twinfinder    # pure CPU rendering, safest fallback
 ```
 
 The log written at start (terminal and the log file) says which renderer and GPU are in use.
@@ -307,7 +305,7 @@ Finds image files containing EXIF metadata (GPS coordinates, camera model, creat
 **Sub-settings (options popup):**
 - Ignored tags - comma-separated list of exact, case-sensitive EXIF tag names to preserve (default `Orientation`; leave empty to strip all tags)
 
-Use the **Clean** button to remove EXIF from checked files. The popup has an **Overwrite files** option (off by default): without it the original stays untouched and a copy `name.czkawka_cleaned_exif.<ext>` is written. Only formats supported by the cleaning library are handled (JPEG, PNG, TIFF, WebP, JXL, HEIF). Results are cached.
+Use the **Clean** button to remove EXIF from checked files. The popup has an **Overwrite files** option (off by default): without it the original stays untouched and a copy `name.twinfinder_cleaned_exif.<ext>` is written. Only formats supported by the cleaning library are handled (JPEG, PNG, TIFF, WebP, JXL, HEIF). Results are cached.
 
 ### Video Optimizer
 
@@ -383,7 +381,7 @@ Open settings via the gear icon at the bottom of the left panel. Settings is a s
 
 Each preset stores the tool-specific parameters, the general options and the scan scope overrides of single tools (not the scan scope values themselves, those live in the sets).
 
-Presets are created in Settings, General: **New**, **Duplicate**, **Delete** (the last user preset cannot be deleted) and **Edit name**. There is also one reserved slot used for folders passed on the command line. The default preset (**Set as default**) is loaded at startup. A preset with unsaved changes is marked with a dot and switching to another preset is blocked until it is saved or loaded again; an orange dot next to a setting shows that it differs from the saved preset. Presets are saved at `~/.config/krokiet/config_preset_0.json`, `config_preset_1.json`, ... (Linux; the number is the UI number minus one). Language, theme, scale, window size, preset names, the default preset and the scan scope sets are global and live in `config_general.json`. The preset Save/Load/Reset buttons act immediately; other settings are written when the application exits normally (not after a crash).
+Presets are created in Settings, General: **New**, **Duplicate**, **Delete** (the last user preset cannot be deleted) and **Edit name**. There is also one reserved slot used for folders passed on the command line. The default preset (**Set as default**) is loaded at startup. A preset with unsaved changes is marked with a dot and switching to another preset is blocked until it is saved or loaded again; an orange dot next to a setting shows that it differs from the saved preset. Presets are saved at `~/.config/twinfinder/config_preset_0.json`, `config_preset_1.json`, ... (Linux; the number is the UI number minus one). Language, theme, scale, window size, preset names, the default preset and the scan scope sets are global and live in `config_general.json`. The preset Save/Load/Reset buttons act immediately; other settings are written when the application exits normally (not after a crash).
 
 ### Scan scope
 
@@ -422,10 +420,10 @@ The scan scope is the included and excluded folders, excluded items, allowed and
 ### Pre-scanning video thumbnails via CLI for faster GUI loading
 
 ```shell
-czkawka_cli video -d /your/videos --generate-thumbnails
+twinfinder_cli video -d /your/videos --generate-thumbnails
 ```
 
-This populates the thumbnail cache so Krokiet can display previews without re-computing them.
+This populates the thumbnail cache so TwinFinder can display previews without re-computing them.
 
 ---
 
@@ -433,20 +431,20 @@ This populates the thumbnail cache so Krokiet can display previews without re-co
 
 For default paths, cache file descriptions, env var overrides, and portable-drive setup see [Config/Cache files in the main guide](INSTRUCTION.md#configcache-files).
 
-### Krokiet config files
+### TwinFinder config files
 
 | OS | Path |
 |----|------|
-| Linux | `~/.config/krokiet/` |
-| macOS | `~/Library/Application Support/pl.Qarmin.Krokiet/` |
-| Windows | `C:\Users\<user>\AppData\Roaming\Qarmin\Krokiet\config\` |
+| Linux | `~/.config/twinfinder/` |
+| macOS | `~/Library/Application Support/pl.Qarmin.TwinFinder/` |
+| Windows | `C:\Users\<user>\AppData\Roaming\Qarmin\TwinFinder\config\` |
 
 Key files:
 - `config_general.json` - window size, theme, preset count, active preset index
 - `config_preset_N.json` - all scan settings for preset N (paths, filters, tool parameters)
 - `config_custom_select_state.json` - saved custom selection rules
 
-Cache is shared with CLI (`~/.cache/czkawka/` on Linux).
+Cache is shared with CLI (`~/.cache/twinfinder/` on Linux).
 
 ---
 

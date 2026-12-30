@@ -45,7 +45,7 @@ const APPS: [(&str, &str, &str); 6] = [
     (
         "Video Thumbnailer",
         "https://github.com/qarmin/video_thumbnailer",
-        "Wrapper around the video thumbnail generator used in Czkawka.",
+        "Wrapper around the video thumbnail generator used in TwinFinder.",
     ),
     (
         "Space Finder",

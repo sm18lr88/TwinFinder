@@ -4,7 +4,7 @@ version = "12.0.2"
 authors = ["Rafał Mikrut <mikrutrafal@protonmail.com>"]
 edition = "2024"
 rust-version = "1.99.0"
-description = "Desktop frontend of Czkawka Core on zelazo"
+description = "TwinFinder, a desktop app that finds duplicate and unneeded files"
 license = "MIT"
 repository = "https://github.com/qarmin/czkawka"
 
@@ -12,7 +12,7 @@ repository = "https://github.com/qarmin/czkawka"
 workspace = true
 
 [[bin]]
-name = "krokiet"
+name = "twinfinder"
 path = "src/main.rs"
 
 [features]

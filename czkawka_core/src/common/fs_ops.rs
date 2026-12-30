@@ -177,7 +177,7 @@ pub fn make_hard_link<P: AsRef<Path>, Q: AsRef<Path>>(src: P, dst: Q) -> io::Res
     let mut temp;
     let mut attempts = MAX_SYMLINK_HARDLINK_ATTEMPTS;
     loop {
-        temp = dst_dir.join(format!("{}.czkawka_tmp", rand::random::<u128>()));
+        temp = dst_dir.join(format!("{}.twinfinder_tmp", rand::random::<u128>()));
         if !temp.exists() {
             break;
         }
@@ -238,7 +238,7 @@ pub fn make_file_symlink<P: AsRef<Path>, Q: AsRef<Path>>(src: P, dst: Q) -> io::
     let mut temp;
     let mut attempts = MAX_SYMLINK_HARDLINK_ATTEMPTS;
     loop {
-        temp = dst_dir.join(format!("{}.czkawka_tmp", rand::random::<u128>()));
+        temp = dst_dir.join(format!("{}.twinfinder_tmp", rand::random::<u128>()));
         if !temp.exists() {
             break;
         }
@@ -313,7 +313,7 @@ mod tests {
     #[test]
     fn recover_from_failed_link_returns_primary_error_when_rollback_succeeds() {
         let dir = tempfile::tempdir().expect("tempdir");
-        let temp = dir.path().join("orig.czkawka_tmp");
+        let temp = dir.path().join("orig.twinfinder_tmp");
         let dst = dir.path().join("orig");
         fs::write(&temp, b"original contents").expect("write temp");
 
@@ -331,7 +331,7 @@ mod tests {
     fn recover_from_failed_link_reports_orphaned_file_when_rollback_fails() {
         let dir = tempfile::tempdir().expect("tempdir");
         // temp does not exist, so the rollback rename fails deterministically on every platform.
-        let temp = dir.path().join("orig.czkawka_tmp");
+        let temp = dir.path().join("orig.twinfinder_tmp");
         let dst = dir.path().join("orig");
 
         let returned = recover_from_failed_link(&temp, &dst, Error::new(ErrorKind::Unsupported, "hard_link failed"));
@@ -343,7 +343,7 @@ mod tests {
             "missing primary error in: {message}"
         );
         assert!(
-            message.contains("orig.czkawka_tmp"),
+            message.contains("orig.twinfinder_tmp"),
             "missing orphaned temp path in: {message}"
         );
         assert!(

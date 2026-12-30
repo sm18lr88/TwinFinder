@@ -25,10 +25,10 @@ const LOGO_BOX: &str = "about-logo-box";
 /// The link buttons in their rows, with what each opens in the original; the mock only says it.
 const LINKS: [[(&str, &str); 3]; 2] = [
     [
-        ("Repository", "https://github.com/qarmin/czkawka"),
+        ("Repository", "https://github.com/sm18lr88/TwinFinder"),
         (
             "Instruction",
-            "https://github.com/qarmin/czkawka/blob/master/instructions/Instruction.md",
+            "https://github.com/sm18lr88/TwinFinder/blob/master/instructions/INSTRUCTION.md",
         ),
         ("Donation", "https://github.com/sponsors/qarmin"),
     ],
@@ -103,7 +103,7 @@ pub fn view(cx: &ViewCx) -> Element<Msg> {
             "about-author",
             text(
                 "about-author",
-                "2020 - 2026  Rafał Mikrut(qarmin)",
+                "A fork of Krokiet and Czkawka, 2020 - 2026  Rafał Mikrut (qarmin)",
                 tokens::HEADER,
                 color::ON_SURFACE,
             ),

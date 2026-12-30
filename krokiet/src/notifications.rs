@@ -80,7 +80,7 @@ fn send(title: &str, body: &str) {
 #[cfg(target_os = "linux")]
 fn notify_send(title: &str, body: &str) -> bool {
     match std::process::Command::new("notify-send")
-        .args(["--app-name=krokiet", "--", title, body])
+        .args(["--app-name=twinfinder", "--", title, body])
         .status()
     {
         Ok(status) if status.success() => {

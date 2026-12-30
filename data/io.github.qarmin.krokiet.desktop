@@ -1,13 +1,13 @@
 [Desktop Entry]
 Categories=System;FileTools
-Exec=krokiet
+Exec=twinfinder
 Icon=io.github.qarmin.krokiet
-StartupWMClass=krokiet
+StartupWMClass=twinfinder
 Terminal=false
-TryExec=krokiet
+TryExec=twinfinder
 Type=Application
 
-Name=Krokiet
+Name=TwinFinder
 
 Name[pl]=Krokiet
 Name[de]=Krokiet

@@ -26,7 +26,7 @@ pub const GETTING_STARTED: Section = Section {
                     "Results are only suggestions, so check them before deleting anything. Moving files to the trash instead of deleting them permanently lets you undo a mistake.",
                 ),
                 Block::Paragraph(
-                    "Krokiet is the main graphical frontend of Czkawka. The same scanning engine is used by the command line tool czkawka_cli. The application does not use the Internet: there is no telemetry and no update checking.",
+                    "TwinFinder is a fork of Krokiet, the main graphical frontend of Czkawka. The same scanning engine is used by the command line tool twinfinder_cli. The application does not use the Internet: there is no telemetry and no update checking.",
                 ),
             ],
         },
@@ -274,15 +274,15 @@ pub const SETTINGS: Section = Section {
             title: "Config and cache",
             blocks: &[
                 Block::Heading("Where the files are stored"),
-                Block::Bullet("Linux: configuration in ~/.config/krokiet and cache in ~/.cache/czkawka."),
+                Block::Bullet("Linux: configuration in ~/.config/twinfinder and cache in ~/.cache/twinfinder."),
                 Block::Bullet(
-                    "macOS: configuration in ~/Library/Application Support/pl.Qarmin.Krokiet and cache in ~/Library/Caches/pl.Qarmin.Czkawka.",
+                    "macOS: configuration in ~/Library/Application Support/pl.Qarmin.TwinFinder and cache in ~/Library/Caches/pl.Qarmin.TwinFinder.",
                 ),
                 Block::Bullet(
-                    "Windows: configuration in %APPDATA%\\Qarmin\\Krokiet\\config and cache in %LOCALAPPDATA%\\Qarmin\\Czkawka\\cache.",
+                    "Windows: configuration in %APPDATA%\\Qarmin\\TwinFinder\\config and cache in %LOCALAPPDATA%\\Qarmin\\TwinFinder\\cache.",
                 ),
                 Block::Paragraph(
-                    "The cache is shared by Krokiet and the command line tool. It stores only metadata such as hashes, sizes and dates, so even a huge scan produces a cache of at most a few hundred megabytes.",
+                    "The cache is shared by TwinFinder and the command line tool. It stores only metadata such as hashes, sizes and dates, so even a huge scan produces a cache of at most a few hundred megabytes.",
                 ),
                 Block::Paragraph(
                     "The Clean outdated cache button in the settings removes the entries of files that no longer exist or have changed. If results look wrong or the application crashes while loading the cache, delete the cache folder, the next scan rebuilds it.",

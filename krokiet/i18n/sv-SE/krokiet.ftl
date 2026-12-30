@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    Detta kan bero på saknade eller felaktiga OpenGL/Vulkan-drivrutiner, att appen körs i en virtuell maskin eller ett fel i Krokiet eller något av dess bibliotek.
+    Detta kan bero på saknade eller felaktiga OpenGL/Vulkan-drivrutiner, att appen körs i en virtuell maskin eller ett fel i TwinFinder eller något av dess bibliotek.
     
     Du kan försöka köra olika byggen (skia_opengl, skia_vulkan, femtovg_opengl - standard) eller med programvarurendering för att se om det löser problemet.
 rust_loaded_preset = Läste in förval { $preset_idx }
@@ -117,7 +117,7 @@ cancel_button = Avbryt
 yes_text = ja
 no_text = nej
 do_you_want_to_continue = Vill du fortsätta?
-main_window_title = Krokiet (Krokett) - datarensning
+main_window_title = TwinFinder - datarensning
 file_dialog_open = Stäng dialogrutan för att fortsätta
 scan_button = Skanna
 stop_button = Stoppa
@@ -149,7 +149,7 @@ other_apps_open_button = Öppna
 other_apps_szyszka_desc = Snabbt och kraftfullt verktyg för att byta namn på filer.
 other_apps_mykrut_desc = Enkel, snabb och egensinnig filhanterare för Linux.
 other_apps_dcmki_viewer_desc = Enkel DICOM-visare.
-other_apps_video_thumbnailer_desc = Gränssnitt till videogeneratorn för miniatyrbilder som används i Czkawka.
+other_apps_video_thumbnailer_desc = Gränssnitt till videogeneratorn för miniatyrbilder som används i TwinFinder.
 other_apps_space_finder_desc = Enkelt verktyg för att hitta de största filerna på systemet.
 other_apps_system_info_collector_desc = Samlar in RAM- och CPU-användning från operativsystemet och visar den som diagram.
 included_paths = Inkluderade sökvägar

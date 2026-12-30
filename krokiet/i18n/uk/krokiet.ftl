@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    Це може бути спричинено відсутніми або несправними драйверами OpenGL/Vulkan, запуском програми у віртуальній машині або помилкою в Krokiet або одній із його бібліотек.
+    Це може бути спричинено відсутніми або несправними драйверами OpenGL/Vulkan, запуском програми у віртуальній машині або помилкою в TwinFinder або одній із його бібліотек.
     
     Ви можете спробувати запустити різні версії (skia_opengl, skia_vulkan, femtovg_opengl - за замовчуванням) або з програмним рендерером, щоб побачити, чи це вирішить проблему.
 rust_loaded_preset = Завантажено пресет { $preset_idx }
@@ -117,7 +117,7 @@ cancel_button = Скасувати
 yes_text = так
 no_text = ні
 do_you_want_to_continue = Бажаєте продовжити?
-main_window_title = Krokiet (Крокет) - Очищувач даних
+main_window_title = TwinFinder - Очищувач даних
 file_dialog_open = Закрийте діалогове вікно, щоб продовжити
 scan_button = Сканування товару
 stop_button = Зупинити

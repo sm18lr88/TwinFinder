@@ -1,6 +1,6 @@
-# Czkawka CLI - Instructions
+# TwinFinder CLI - Instructions
 
-Czkawka CLI is a terminal frontend for `czkawka_core` that exposes all scanning tools as subcommands, suitable for scripting and automation.
+TwinFinder CLI is a terminal frontend for `czkawka_core` that exposes all scanning tools as subcommands, suitable for scripting and automation.
 
 ## Table of Contents
 
@@ -51,7 +51,7 @@ Prebuilt binaries work on Linux (glibc 2.17+, so almost every distribution relea
 
 Compile from source:
 ```shell
-cargo build --release --bin czkawka_cli
+cargo build --release --bin twinfinder_cli
 ```
 
 ---
@@ -63,22 +63,22 @@ cargo build --release --bin czkawka_cli
 
 ```shell
 # List all tools
-czkawka_cli --help
+twinfinder_cli --help
 
 # Show options for a specific tool
-czkawka_cli dup --help
+twinfinder_cli dup --help
 
 # Find duplicate files in a directory (results printed to console)
-czkawka_cli dup -d /home/user/Documents
+twinfinder_cli dup -d /home/user/Documents
 
 # Save results to file without printing
-czkawka_cli dup -d /home/user/Documents -f results.txt -N
+twinfinder_cli dup -d /home/user/Documents -f results.txt -N
 
 # Dry run - preview which files would be deleted (keeps newest in each group)
-czkawka_cli dup -d /home/user/Documents -D AEN -Q
+twinfinder_cli dup -d /home/user/Documents -D AEN -Q
 
 # Delete duplicates keeping newest, move others to trash
-czkawka_cli dup -d /home/user/Documents -D AEN -y
+twinfinder_cli dup -d /home/user/Documents -D AEN -y
 ```
 
 ---
@@ -170,7 +170,7 @@ AI agents (Claude, Codex, Copilot, Cursor and others) can run every tool for you
 ### `--json`: one JSON document on stdout
 
 ```shell
-czkawka_cli dup -d C:\Users\me\Pictures --json -W
+twinfinder_cli dup -d C:\Users\me\Pictures --json -W
 ```
 
 stdout then holds only this document (progress bars go to stderr and disappear when stderr is not a terminal):
@@ -184,30 +184,30 @@ stdout then holds only this document (progress bars go to stderr and disappear w
 - Exit codes do not change: add `-W` so finding files does not return 11.
 - For `video-optimizer` put `--json` and the other common flags before `transcode` or `crop`.
 
-### `czkawka_cli mcp`: Model Context Protocol server
+### `twinfinder_cli mcp`: Model Context Protocol server
 
-`czkawka_cli mcp` serves all tools over MCP on stdin/stdout. Every subcommand is one tool (`dup`, `empty_folders`, `big`, `video_optimizer_transcode`, ...), its long options are the tool arguments (`{"directories": ["C:\\Users\\me\\Pictures"], "delete-method": "AEN", "dry-run": true}`), and the result is the `--json` document. One scan runs at a time, the client gets progress notifications, and cancelling the request stops the scan.
+`twinfinder_cli mcp` serves all tools over MCP on stdin/stdout. Every subcommand is one tool (`dup`, `empty_folders`, `big`, `video_optimizer_transcode`, ...), its long options are the tool arguments (`{"directories": ["C:\\Users\\me\\Pictures"], "delete-method": "AEN", "dry-run": true}`), and the result is the `--json` document. One scan runs at a time, the client gets progress notifications, and cancelling the request stops the scan.
 
 Add it to an agent as a stdio server:
 
 ```shell
 # Claude Code
-claude mcp add czkawka -- C:\Tools\czkawka_cli.exe mcp
+claude mcp add twinfinder -- C:\Tools\twinfinder_cli.exe mcp
 # Codex CLI
-codex mcp add czkawka -- C:\Tools\czkawka_cli.exe mcp
+codex mcp add twinfinder -- C:\Tools\twinfinder_cli.exe mcp
 ```
 
 Claude Desktop, Cursor and VS Code use a JSON file (`%APPDATA%\Claude\claude_desktop_config.json` for Claude Desktop):
 
 ```json
-{"mcpServers": {"czkawka": {"command": "C:\\Tools\\czkawka_cli.exe", "args": ["mcp"]}}}
+{"mcpServers": {"twinfinder": {"command": "C:\\Tools\\twinfinder_cli.exe", "args": ["mcp"]}}}
 ```
 
 Nothing is deleted, moved, renamed or rewritten unless a delete or fix argument is set (`delete-method`, `delete-files`, `fix-names`, `fix-extensions`, `fix-exif`, `fix-videos`). Agents are told to preview first (`dry-run`, or the same call without the fix argument) and ask before changing anything, and every tool is marked destructive, so clients ask before running it.
 
 ### Agent skill
 
-[`skills/czkawka-cli/SKILL.md`](../skills/czkawka-cli/SKILL.md) teaches an agent to use the CLI directly. Install it with `npx skills add sm18lr88/czkawka --skill czkawka-cli`, or copy the folder into the skills folder of your agent (for example `%USERPROFILE%\.claude\skills`).
+[`skills/twinfinder-cli/SKILL.md`](../skills/twinfinder-cli/SKILL.md) teaches an agent to use the CLI directly. Install it with `npx skills add sm18lr88/TwinFinder --skill twinfinder-cli`, or copy the folder into the skills folder of your agent (for example `%USERPROFILE%\.claude\skills`).
 
 ---
 
@@ -216,7 +216,7 @@ Nothing is deleted, moved, renamed or rewritten unless a delete or fix argument 
 ### dup - Duplicate Files
 
 ```shell
-czkawka_cli dup -d <dirs> [options]
+twinfinder_cli dup -d <dirs> [options]
 ```
 
 
@@ -244,13 +244,13 @@ czkawka_cli dup -d <dirs> [options]
 Examples:
 ```shell
 # Find duplicates >= 25 bytes in /home/rafal, skip Obrazy dir, IMAGE extensions only
-czkawka_cli dup -d /home/rafal -e /home/rafal/Obrazy -m 25 -x IMAGE -f results.txt
+twinfinder_cli dup -d /home/rafal -e /home/rafal/Obrazy -m 25 -x IMAGE -f results.txt
 
 # Dry run: show which files would be deleted keeping newest
-czkawka_cli dup -d /home/data -D AEN -Q
+twinfinder_cli dup -d /home/data -D AEN -Q
 
 # Protect /backup, remove duplicates from /incoming, move to trash
-czkawka_cli dup -d /incoming -r /backup -D AEN -y
+twinfinder_cli dup -d /incoming -r /backup -D AEN -y
 ```
 
 ---
@@ -258,7 +258,7 @@ czkawka_cli dup -d /incoming -r /backup -D AEN -y
 ### empty-folders
 
 ```shell
-czkawka_cli empty-folders -d <dirs> [options]
+twinfinder_cli empty-folders -d <dirs> [options]
 ```
 
 Finds directories with no files or subdirectories.
@@ -269,7 +269,7 @@ Finds directories with no files or subdirectories.
 
 Example:
 ```shell
-czkawka_cli empty-folders -d /home/rafal/rr /home/gateway -f results.txt
+twinfinder_cli empty-folders -d /home/rafal/rr /home/gateway -f results.txt
 ```
 
 ---
@@ -277,7 +277,7 @@ czkawka_cli empty-folders -d /home/rafal/rr /home/gateway -f results.txt
 ### big - Big Files
 
 ```shell
-czkawka_cli big -d <dirs> [options]
+twinfinder_cli big -d <dirs> [options]
 ```
 
 | Flag | Default | Description |
@@ -288,7 +288,7 @@ czkawka_cli big -d <dirs> [options]
 
 Example:
 ```shell
-czkawka_cli big -d /home/rafal/ /home/piszczal -e /home/rafal/Roman -n 25 -x VIDEO -f results.txt
+twinfinder_cli big -d /home/rafal/ /home/piszczal -e /home/rafal/Roman -n 25 -x VIDEO -f results.txt
 ```
 
 ---
@@ -296,7 +296,7 @@ czkawka_cli big -d /home/rafal/ /home/piszczal -e /home/rafal/Roman -n 25 -x VID
 ### empty-files
 
 ```shell
-czkawka_cli empty-files -d <dirs> [options]
+twinfinder_cli empty-files -d <dirs> [options]
 ```
 
 | Flag | Default | Description |
@@ -307,7 +307,7 @@ czkawka_cli empty-files -d <dirs> [options]
 
 Example:
 ```shell
-czkawka_cli empty-files -d /home/rafal /home/szczekacz -e /home/rafal/Pulpit -R -f results.txt
+twinfinder_cli empty-files -d /home/rafal /home/szczekacz -e /home/rafal/Pulpit -R -f results.txt
 ```
 
 ---
@@ -315,7 +315,7 @@ czkawka_cli empty-files -d /home/rafal /home/szczekacz -e /home/rafal/Pulpit -R 
 ### temp - Temporary Files
 
 ```shell
-czkawka_cli temp -d <dirs> [options]
+twinfinder_cli temp -d <dirs> [options]
 ```
 
 | Flag | Default | Description |
@@ -327,7 +327,7 @@ Default patterns: `#`, `thumbs.db`, `.bak`, `~`, `.tmp`, `.temp`, `.ds_store`, `
 
 Example:
 ```shell
-czkawka_cli temp -d /home/rafal/ -E */.git */tmp* *Pulpit -f results.txt -D
+twinfinder_cli temp -d /home/rafal/ -E */.git */tmp* *Pulpit -f results.txt -D
 ```
 
 ---
@@ -335,7 +335,7 @@ czkawka_cli temp -d /home/rafal/ -E */.git */tmp* *Pulpit -f results.txt -D
 ### image - Similar Images
 
 ```shell
-czkawka_cli image -d <dirs> [options]
+twinfinder_cli image -d <dirs> [options]
 ```
 
 | Flag | Default | Description |
@@ -361,7 +361,7 @@ czkawka_cli image -d <dirs> [options]
 
 Example:
 ```shell
-czkawka_cli image -d /home/rafal/ -E */.git */tmp* *Pulpit -f results.txt
+twinfinder_cli image -d /home/rafal/ -E */.git */tmp* *Pulpit -f results.txt
 ```
 
 ---
@@ -371,7 +371,7 @@ czkawka_cli image -d /home/rafal/ -E */.git */tmp* *Pulpit -f results.txt
 Requires `ffmpeg` installed.
 
 ```shell
-czkawka_cli video -d <dirs> [options]
+twinfinder_cli video -d <dirs> [options]
 ```
 
 | Flag | Default | Description |
@@ -393,7 +393,7 @@ czkawka_cli video -d <dirs> [options]
 
 Example:
 ```shell
-czkawka_cli video -d /home/rafal -f results.txt
+twinfinder_cli video -d /home/rafal -f results.txt
 ```
 
 ---
@@ -401,7 +401,7 @@ czkawka_cli video -d /home/rafal -f results.txt
 ### music - Same Music
 
 ```shell
-czkawka_cli music -d <dirs> [options]
+twinfinder_cli music -d <dirs> [options]
 ```
 
 | Flag | Default | Description |
@@ -420,7 +420,7 @@ Available tag fields for `-z`: `track_title`, `track_artist`, `year`, `bitrate`,
 
 Example:
 ```shell
-czkawka_cli music -d /home/rafal -e /home/rafal/Pulpit -z "track_artist,year" -f results.txt
+twinfinder_cli music -d /home/rafal -e /home/rafal/Pulpit -z "track_artist,year" -f results.txt
 ```
 
 ---
@@ -428,7 +428,7 @@ czkawka_cli music -d /home/rafal -e /home/rafal/Pulpit -z "track_artist,year" -f
 ### symlinks - Invalid Symlinks
 
 ```shell
-czkawka_cli symlinks -d <dirs> [options]
+twinfinder_cli symlinks -d <dirs> [options]
 ```
 
 Finds symbolic links that point to non-existent targets or form circular chains (>20 jumps).
@@ -439,7 +439,7 @@ Finds symbolic links that point to non-existent targets or form circular chains 
 
 Example:
 ```shell
-czkawka_cli symlinks -d /home/kicikici/ /home/szczek -e /home/kicikici/jestempsem -x jpg -f results.txt
+twinfinder_cli symlinks -d /home/kicikici/ /home/szczek -e /home/kicikici/jestempsem -x jpg -f results.txt
 ```
 
 ---
@@ -447,7 +447,7 @@ czkawka_cli symlinks -d /home/kicikici/ /home/szczek -e /home/kicikici/jestempse
 ### broken - Broken Files
 
 ```shell
-czkawka_cli broken -d <dirs> [options]
+twinfinder_cli broken -d <dirs> [options]
 ```
 
 Finds files that fail to open correctly with their expected library.
@@ -474,7 +474,7 @@ False positives are possible. Verify files manually before deletion.
 
 Example:
 ```shell
-czkawka_cli broken -d /home/kicikici/ -x jpg -f results.txt
+twinfinder_cli broken -d /home/kicikici/ -x jpg -f results.txt
 ```
 
 ---
@@ -482,7 +482,7 @@ czkawka_cli broken -d /home/kicikici/ -x jpg -f results.txt
 ### ext - Bad Extensions
 
 ```shell
-czkawka_cli ext -d <dirs> [options]
+twinfinder_cli ext -d <dirs> [options]
 ```
 
 Finds files whose content (detected from magic bytes) does not match their current extension.
@@ -493,7 +493,7 @@ Finds files whose content (detected from magic bytes) does not match their curre
 
 Example:
 ```shell
-czkawka_cli ext -d /home/czokolada/ -f results.txt
+twinfinder_cli ext -d /home/czokolada/ -f results.txt
 ```
 
 ---
@@ -501,7 +501,7 @@ czkawka_cli ext -d /home/czokolada/ -f results.txt
 ### bad-names
 
 ```shell
-czkawka_cli bad-names -d <dirs> [options]
+twinfinder_cli bad-names -d <dirs> [options]
 ```
 
 At least one check flag must be enabled, otherwise no files will match.
@@ -519,7 +519,7 @@ At least one check flag must be enabled, otherwise no files will match.
 
 Example:
 ```shell
-czkawka_cli bad-names -d /home/rafal -u -j -w -n -f results.txt
+twinfinder_cli bad-names -d /home/rafal -u -j -w -n -f results.txt
 ```
 
 ---
@@ -527,7 +527,7 @@ czkawka_cli bad-names -d /home/rafal -u -j -w -n -f results.txt
 ### exif-remover
 
 ```shell
-czkawka_cli exif-remover -d <dirs> [options]
+twinfinder_cli exif-remover -d <dirs> [options]
 ```
 
 Finds image files containing EXIF metadata. Optionally removes tags.
@@ -542,7 +542,7 @@ Supported formats: `jpg`, `jpeg`, `jfif`, `png`, `tiff`, `tif`, `avif`, `jxl`, `
 
 Example:
 ```shell
-czkawka_cli exif-remover -d /home/rafal -x IMAGE -F -f results.txt
+twinfinder_cli exif-remover -d /home/rafal -x IMAGE -F -f results.txt
 ```
 
 ---
@@ -550,8 +550,8 @@ czkawka_cli exif-remover -d /home/rafal -x IMAGE -F -f results.txt
 ### video-optimizer
 
 ```shell
-czkawka_cli video-optimizer -d <dirs> transcode [options]
-czkawka_cli video-optimizer -d <dirs> crop [options]
+twinfinder_cli video-optimizer -d <dirs> transcode [options]
+twinfinder_cli video-optimizer -d <dirs> crop [options]
 ```
 
 #### transcode
@@ -593,13 +593,13 @@ Identifies videos with black bars (letterbox/pillarbox) or static edge content.
 Examples:
 ```shell
 # Find videos not already in h265 or av1
-czkawka_cli video-optimizer -d /home/rafal transcode -c h265,av1 -f results.txt
+twinfinder_cli video-optimizer -d /home/rafal transcode -c h265,av1 -f results.txt
 
 # Dry run: preview what would be transcoded to h265
-czkawka_cli video-optimizer -d /home/rafal transcode -F -Q
+twinfinder_cli video-optimizer -d /home/rafal transcode -F -Q
 
 # Find videos with black bars
-czkawka_cli video-optimizer -d /home/rafal crop -m blackbars -f results.txt
+twinfinder_cli video-optimizer -d /home/rafal crop -m blackbars -f results.txt
 ```
 
 ---
@@ -610,7 +610,7 @@ czkawka_cli video-optimizer -d /home/rafal crop -m blackbars -f results.txt
 
 ```shell
 #!/bin/bash
-czkawka_cli dup \
+twinfinder_cli dup \
     -d /home/user/Documents /home/user/Downloads \
     -e /home/user/.cache \
     -p /home/user/logs/duplicates_$(date +%Y%m%d).json \
@@ -620,7 +620,7 @@ czkawka_cli dup \
 ### CI: fail if any empty files exist in build output
 
 ```shell
-czkawka_cli empty-files -d ./build_output -N -M
+twinfinder_cli empty-files -d ./build_output -N -M
 # exit code 11 if empty files found, 0 if none
 ```
 
@@ -631,12 +631,12 @@ czkawka_cli empty-files -d ./build_output -N -M
 dir="${1:?Usage: $0 <directory>}"
 
 echo "=== Dry run: temporary files in $dir ==="
-czkawka_cli temp -d "$dir" -Q -D
+twinfinder_cli temp -d "$dir" -Q -D
 
 echo ""
 read -p "Proceed with deletion? [y/N] " answer
 if [[ "$answer" == "y" ]]; then
-    czkawka_cli temp -d "$dir" -D
+    twinfinder_cli temp -d "$dir" -D
     echo "Done."
 fi
 ```
@@ -646,26 +646,26 @@ fi
 ```shell
 # /archive is reference - never deleted
 # /incoming is cleaned - duplicates moved to trash
-czkawka_cli dup \
+twinfinder_cli dup \
     -d /incoming \
     -r /archive \
     -D AEN \
     -y
 ```
 
-### Pre-populate video thumbnail cache for Krokiet
+### Pre-populate video thumbnail cache for TwinFinder
 
 ```shell
-# Run CLI scan so Krokiet gets instant thumbnails next time it opens
-czkawka_cli video -d /your/videos --generate-thumbnails -N -M -W
+# Run CLI scan so TwinFinder gets instant thumbnails next time it opens
+twinfinder_cli video -d /your/videos --generate-thumbnails -N -M -W
 ```
 
 ### Find images with GPS data and strip it
 
 ```shell
 # Dry run first - see what has EXIF
-czkawka_cli exif-remover -d /home/user/Photos -x IMAGE -f exif_report.txt
+twinfinder_cli exif-remover -d /home/user/Photos -x IMAGE -f exif_report.txt
 
 # Strip all EXIF tags (keep Orientation), override original files
-czkawka_cli exif-remover -d /home/user/Photos -x IMAGE -F -o -i "Orientation"
+twinfinder_cli exif-remover -d /home/user/Photos -x IMAGE -F -o -i "Orientation"
 ```

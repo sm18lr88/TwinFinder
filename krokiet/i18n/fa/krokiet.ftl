@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    این ممکن است به دلیل نبودن یا عملکرد نادرست درایورهای OpenGL/Vulkan، اجرای برنامه در یک ماشین مجازی یا یک باگ در Krokiet یا یکی از کتابخانه‌های آن باشد.
+    این ممکن است به دلیل نبودن یا عملکرد نادرست درایورهای OpenGL/Vulkan، اجرای برنامه در یک ماشین مجازی یا یک باگ در TwinFinder یا یکی از کتابخانه‌های آن باشد.
 rust_loaded_preset = پیش‌-installed سفارش { $preset_idx }
 rust_file_already_exists = فایل "{ $file }" قبلاً وجود دارد و بر روی آن پوشیده نمی‌شود
 rust_error_removing_file_after_copy = خطای هنگام حذف فایل "{ $file }" (پس از کپی شدن به پارتیشن متفاوت)، دلیل: { $reason }
@@ -115,7 +115,7 @@ cancel_button = لغو
 yes_text = بله
 no_text = نه
 do_you_want_to_continue = شما عازم به دنباله هستید؟
-main_window_title = Krokiet (کروکت) - پاکنامه داده‌ها
+main_window_title = TwinFinder - پاکنامه داده‌ها
 file_dialog_open = برای ادامه، پنجره گفتگو را ببندید
 scan_button = سکن
 stop_button = توقف

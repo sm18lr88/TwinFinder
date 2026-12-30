@@ -56,11 +56,11 @@ jobs:
           
           echo "VERS=release" >> $GITHUB_ENV
           
-          cargo zigbuild --target ${{ matrix.target }} --bin czkawka_cli --bin krokiet --release --features krokiet/bundled_cjk_font
-          mv $TARGET_DIR/release/czkawka_cli linux_czkawka_cli_${{ env.ARCHNAME }}
-          mv $TARGET_DIR/release/krokiet linux_krokiet_${{ env.ARCHNAME }}
-          cargo zigbuild --target ${{ matrix.target }} --bin krokiet --release --no-default-features --features "glow,bundled_cjk_font"
-          mv $TARGET_DIR/release/krokiet linux_krokiet_glow_${{ env.ARCHNAME }}
+          cargo zigbuild --target ${{ matrix.target }} --bin twinfinder_cli --bin twinfinder --release --features krokiet/bundled_cjk_font
+          mv $TARGET_DIR/release/twinfinder_cli linux_czkawka_cli_${{ env.ARCHNAME }}
+          mv $TARGET_DIR/release/twinfinder linux_krokiet_${{ env.ARCHNAME }}
+          cargo zigbuild --target ${{ matrix.target }} --bin twinfinder --release --no-default-features --features "glow,bundled_cjk_font"
+          mv $TARGET_DIR/release/twinfinder linux_krokiet_glow_${{ env.ARCHNAME }}
 
       # Fast CI profile, to avoid out of disk space errors
       # I doubt that anyone would use debug builds from here, because they are slow and contains not final changes
@@ -72,11 +72,11 @@ jobs:
           
           echo "VERS=debug" >> $GITHUB_ENV
           
-          cargo zigbuild --target ${{ matrix.target }} --bin czkawka_cli --bin krokiet --profile fastci --features krokiet/bundled_cjk_font
-          mv $TARGET_DIR/fastci/czkawka_cli linux_czkawka_cli_${{ env.ARCHNAME }}
-          mv $TARGET_DIR/fastci/krokiet linux_krokiet_${{ env.ARCHNAME }}
-          cargo zigbuild --target ${{ matrix.target }} --bin krokiet --profile fastci --no-default-features --features "glow,bundled_cjk_font"
-          mv $TARGET_DIR/fastci/krokiet linux_krokiet_glow_${{ env.ARCHNAME }}
+          cargo zigbuild --target ${{ matrix.target }} --bin twinfinder_cli --bin twinfinder --profile fastci --features krokiet/bundled_cjk_font
+          mv $TARGET_DIR/fastci/twinfinder_cli linux_czkawka_cli_${{ env.ARCHNAME }}
+          mv $TARGET_DIR/fastci/twinfinder linux_krokiet_${{ env.ARCHNAME }}
+          cargo zigbuild --target ${{ matrix.target }} --bin twinfinder --profile fastci --no-default-features --features "glow,bundled_cjk_font"
+          mv $TARGET_DIR/fastci/twinfinder linux_krokiet_glow_${{ env.ARCHNAME }}
 
       - name: Pack with 7z
         run: |
@@ -137,7 +137,7 @@ jobs:
         run: |
           sed -i 's/#lto = /lto = /g' Cargo.toml
           sed -i 's/#codegen-units /codegen-units /g' Cargo.toml
-          cargo build --release --bin czkawka_cli --target ${{ matrix.target }}
+          cargo build --release --bin twinfinder_cli --target ${{ matrix.target }}
 
           mv target/${{ matrix.target }}/release/czkawka_cli ${{ env.OUTPUT_NAME }}
 
@@ -146,7 +146,7 @@ jobs:
         run: |
           sed -i 's/^\(\[profile\.dev\.package.*\)/#\1/' Cargo.toml
           sed -i 's|^opt-level = 3 # OPT PACKAGES|#opt-level = 3 # OPT PACKAGES|' Cargo.toml
-          cargo build --bin czkawka_cli --target ${{ matrix.target }}
+          cargo build --bin twinfinder_cli --target ${{ matrix.target }}
 
           mv target/${{ matrix.target }}/debug/czkawka_cli ${{ env.OUTPUT_NAME }}
 
@@ -189,9 +189,9 @@ jobs:
         run: |
           sed -i 's/^\(\[profile\.dev\.package.*\)/#\1/' Cargo.toml
           sed -i 's|^opt-level = 3 # OPT PACKAGES|#opt-level = 3 # OPT PACKAGES|' Cargo.toml
-          cargo build --target i686-unknown-linux-gnu --bin czkawka_cli --bin krokiet
-          mv target/i686-unknown-linux-gnu/debug/czkawka_cli linux_czkawka_cli_32bit
-          mv target/i686-unknown-linux-gnu/debug/krokiet linux_krokiet_32bit
+          cargo build --target i686-unknown-linux-gnu --bin twinfinder_cli --bin twinfinder
+          mv target/i686-unknown-linux-gnu/debug/twinfinder_cli linux_czkawka_cli_32bit
+          mv target/i686-unknown-linux-gnu/debug/twinfinder linux_krokiet_32bit
 
       - name: Store
         uses: actions/upload-artifact@v6
@@ -220,24 +220,24 @@ jobs:
       - name: Build packages
         run: |
           rm -rf target || true
-          cargo build --bin czkawka_cli --bin krokiet
-          mv target/debug/czkawka_cli czkawka_cli_debug_1
-          mv target/debug/krokiet krokiet_debug_1
+          cargo build --bin twinfinder_cli --bin twinfinder
+          mv target/debug/twinfinder_cli czkawka_cli_debug_1
+          mv target/debug/twinfinder krokiet_debug_1
           
           rm -rf target || true
-          cargo build --bin czkawka_cli --bin krokiet --release
-          mv target/release/czkawka_cli czkawka_cli_release_1
-          mv target/release/krokiet krokiet_release_1
+          cargo build --bin twinfinder_cli --bin twinfinder --release
+          mv target/release/twinfinder_cli czkawka_cli_release_1
+          mv target/release/twinfinder krokiet_release_1
           
           rm -rf target || true
-          cargo build --bin czkawka_cli --bin krokiet
-          mv target/debug/czkawka_cli czkawka_cli_debug_2
-          mv target/debug/krokiet krokiet_debug_2
+          cargo build --bin twinfinder_cli --bin twinfinder
+          mv target/debug/twinfinder_cli czkawka_cli_debug_2
+          mv target/debug/twinfinder krokiet_debug_2
           
           rm -rf target || true
-          cargo build --bin czkawka_cli --bin krokiet --release
-          mv target/release/czkawka_cli czkawka_cli_release_2
-          mv target/release/krokiet krokiet_release_2
+          cargo build --bin twinfinder_cli --bin twinfinder --release
+          mv target/release/twinfinder_cli czkawka_cli_release_2
+          mv target/release/twinfinder krokiet_release_2
           
           bash misc/compare_files.sh
 
@@ -272,7 +272,7 @@ jobs:
         run: |
           sed -i 's/^\(\[profile\.dev\.package.*\)/#\1/' Cargo.toml
           sed -i 's|^opt-level = 3 # OPT PACKAGES|#opt-level = 3 # OPT PACKAGES|' Cargo.toml
-          cargo build --profile test --bin czkawka_cli
+          cargo build --profile test --bin twinfinder_cli
 
       - name: Linux Regression Test
         run: |
@@ -281,7 +281,7 @@ jobs:
           cargo build --release
           cd ..
 
-          ci_tester/target/release/ci_tester target/debug/czkawka_cli
+          ci_tester/target/release/ci_tester target/debug/twinfinder_cli
 
   android:
     if: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository) && (github.ref == 'refs/heads/master') }}

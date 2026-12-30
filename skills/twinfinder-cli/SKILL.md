@@ -1,17 +1,17 @@
 ---
-name: czkawka-cli
-description: Find and clean up duplicate files, similar images, videos and music, empty files and folders, big files, temporary files, broken files, wrong extensions, bad file names, invalid symlinks and EXIF data on the user's disks with czkawka_cli. Use when the user asks to free disk space, deduplicate photos or downloads, find what takes space, or clean folders, on Windows.
+name: twinfinder-cli
+description: Find and clean up duplicate files, similar images, videos and music, empty files and folders, big files, temporary files, broken files, wrong extensions, bad file names, invalid symlinks and EXIF data on the user's disks with twinfinder_cli. Use when the user asks to free disk space, deduplicate photos or downloads, find what takes space, or clean folders, on Windows.
 ---
 
-# czkawka_cli
+# twinfinder_cli
 
-`czkawka_cli` is the command-line frontend of Czkawka. It scans folders and reports or removes unneeded files. Run it yourself and read its JSON output; never parse its text output.
+`twinfinder_cli` is the command line of TwinFinder, a fork of Czkawka. It scans folders and reports or removes unneeded files. Run it yourself and read its JSON output; never parse its text output.
 
 ## Setup
 
-- Find the binary: `where czkawka_cli` (PowerShell: `Get-Command czkawka_cli`). If it is missing, ask the user where it is. The official releases have no `--json` and no `mcp`; build a version that has them from https://github.com/sm18lr88/czkawka with `cargo build --release --bin czkawka_cli`.
-- `czkawka_cli --help` lists the tools, `czkawka_cli <tool> --help` lists every option with its long help.
-- If your client supports MCP, `czkawka_cli mcp` serves the same tools over stdio (see the end of this file).
+- Find the binary: `where twinfinder_cli` (PowerShell: `Get-Command twinfinder_cli`). If it is missing, ask the user where it is. Czkawka's own releases have no `--json` and no `mcp`; build a version that has them from https://github.com/sm18lr88/TwinFinder with `cargo build --release --bin twinfinder_cli`.
+- `twinfinder_cli --help` lists the tools, `twinfinder_cli <tool> --help` lists every option with its long help.
+- If your client supports MCP, `twinfinder_cli mcp` serves the same tools over stdio (see the end of this file).
 
 ## Always
 
@@ -31,7 +31,7 @@ description: Find and clean up duplicate files, similar images, videos and music
   - `dup` with the default `-s HASH`: an object keyed by file size; each value is a list of groups, each group a list of identical files (with `hash`).
   - `image`, `video`, `music`: a list of groups of similar files.
   - The other tools: a flat list of entries.
-- Big scans produce big results. Use `-C "%TEMP%\czkawka.json" -N --json`: the file keeps all results, stdout only the summary. Read the file in parts.
+- Big scans produce big results. Use `-C "%TEMP%\twinfinder.json" -N --json`: the file keeps all results, stdout only the summary. Read the file in parts.
 - Check `messages.errors` and `messages.warnings` (unreadable folders and similar) and tell the user about them. `messages.critical` set means the scan did not run (for example when every included folder is inside a reference folder).
 
 ## Tools
@@ -60,19 +60,19 @@ Common options: `-e` excluded folders, `-E` excluded wildcards (`*\node_modules\
 
 ```powershell
 # Duplicates in two folders, summary only, everything in a file
-czkawka_cli dup -d "C:\Users\me\Downloads" -d "D:\Photos" -C "$env:TEMP\dup.json" -N --json -W
+twinfinder_cli dup -d "C:\Users\me\Downloads" -d "D:\Photos" -C "$env:TEMP\dup.json" -N --json -W
 
 # Preview, then move to the Recycle Bin, keeping the newest file of each group and never touching D:\Photos
-czkawka_cli dup -d "C:\Users\me\Downloads" -r "D:\Photos" -D AEN -y -Q --json -W
-czkawka_cli dup -d "C:\Users\me\Downloads" -r "D:\Photos" -D AEN -y --json -W
+twinfinder_cli dup -d "C:\Users\me\Downloads" -r "D:\Photos" -D AEN -y -Q --json -W
+twinfinder_cli dup -d "C:\Users\me\Downloads" -r "D:\Photos" -D AEN -y --json -W
 
 # The 20 biggest videos
-czkawka_cli big -d "C:\Users\me" -n 20 -x VIDEO --json -W
+twinfinder_cli big -d "C:\Users\me" -n 20 -x VIDEO --json -W
 
 # Empty folders, moved to the Recycle Bin after a dry run
-czkawka_cli empty-folders -d "C:\Projects" -D -y -Q --json -W
+twinfinder_cli empty-folders -d "C:\Projects" -D -y -Q --json -W
 ```
 
 ## MCP server
 
-`czkawka_cli mcp` is a Model Context Protocol server on stdin/stdout. Each tool above is an MCP tool (`dup`, `empty_folders`, `video_optimizer_transcode`, ...) whose arguments are the long option names (`{"directories": ["C:\\Users\\me\\Pictures"], "delete-method": "AEN", "dry-run": true}`), and the result is the same JSON document. Add it with `claude mcp add czkawka -- C:\path\to\czkawka_cli.exe mcp` or in the client's JSON config as `{"command": "C:\\path\\to\\czkawka_cli.exe", "args": ["mcp"]}`. One scan runs at a time; cancelling the request stops it.
+`twinfinder_cli mcp` is a Model Context Protocol server on stdin/stdout. Each tool above is an MCP tool (`dup`, `empty_folders`, `video_optimizer_transcode`, ...) whose arguments are the long option names (`{"directories": ["C:\\Users\\me\\Pictures"], "delete-method": "AEN", "dry-run": true}`), and the result is the same JSON document. Add it with `claude mcp add twinfinder -- C:\path\to\twinfinder_cli.exe mcp` or in the client's JSON config as `{"command": "C:\\path\\to\\twinfinder_cli.exe", "args": ["mcp"]}`. One scan runs at a time; cancelling the request stops it.

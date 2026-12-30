@@ -99,7 +99,7 @@ use crate::{
 };
 
 /// The Wayland app id and X11 class: what `data/io.github.qarmin.krokiet.desktop` (`StartupWMClass`) matches.
-pub const APP_ID: &str = "krokiet";
+pub const APP_ID: &str = "twinfinder";
 pub const VERSION: &str = "12.0.2";
 
 /// Krokiet's look as it starts: dark.

@@ -1,4 +1,4 @@
-//! `czkawka_cli mcp`: a Model Context Protocol server on stdin/stdout (newline-delimited JSON-RPC 2.0) that
+//! `twinfinder_cli mcp`: a Model Context Protocol server on stdin/stdout (newline-delimited JSON-RPC 2.0) that
 //! offers every scan as a tool. One scan runs at a time on a worker thread while the main thread keeps reading
 //! input: it answers `ping`, queues other requests, forwards progress as `notifications/progress` and stops the
 //! scan on `notifications/cancelled`. Only the main thread writes stdout, which carries protocol messages only.
@@ -37,8 +37,8 @@ const INVALID_REQUEST: i64 = -32600;
 const METHOD_NOT_FOUND: i64 = -32601;
 const INVALID_PARAMS: i64 = -32602;
 
-const INSTRUCTIONS: &str = "Czkawka finds duplicate, similar, empty, broken, big, temporary and badly named files. \
-Each tool runs one scan, the same as `czkawka_cli <tool> --json`, and returns {found_any_items, results, messages}. \
+const INSTRUCTIONS: &str = "TwinFinder finds duplicate, similar, empty, broken, big, temporary and badly named files. \
+Each tool runs one scan, the same as `twinfinder_cli <tool> --json`, and returns {found_any_items, results, messages}. \
 Pass absolute Windows paths in `directories`. Scans only report: files are deleted, moved to the trash, renamed, \
 hard linked or rewritten only when a delete or fix argument is set (`delete-method`, `delete-files`, `fix-names`, \
 `fix-extensions`, `fix-exif`, `fix-videos`), so preview first and ask the user before changing anything: set `dry-run` where the tool has it, otherwise make \
@@ -323,7 +323,7 @@ fn initialize_result(params: &Value) -> Value {
     json!({
         "protocolVersion": version,
         "capabilities": { "tools": { "listChanged": false } },
-        "serverInfo": { "name": "czkawka", "title": "Czkawka", "version": CZKAWKA_VERSION },
+        "serverInfo": { "name": "twinfinder", "title": "TwinFinder", "version": CZKAWKA_VERSION },
         "instructions": INSTRUCTIONS,
     })
 }

@@ -27,9 +27,9 @@ build_all: && fix
 itests:
     [ ! -f TestFiles.zip ] && wget https://github.com/qarmin/czkawka/releases/download/6.0.0/TestFiles.zip || true
     cd ci_tester && cargo build --release && cd ..
-    cargo build --release --bin czkawka_cli
+    cargo build --release --bin twinfinder_cli
 
-    RUST_BACKTRACE=1 ci_tester/target/release/ci_tester target/release/czkawka_cli
+    RUST_BACKTRACE=1 ci_tester/target/release/ci_tester target/release/twinfinder_cli
 
 ## run
 
@@ -43,11 +43,11 @@ runr +args:
 
 [group('run')]
 runk_wgpu *args:
-    cargo run --bin krokiet --no-default-features --features wgpu -- {{args}}
+    cargo run --bin twinfinder --no-default-features --features wgpu -- {{args}}
 
 [group('run')]
 runk_glow *args:
-    cargo run --bin krokiet --no-default-features --features glow -- {{args}}
+    cargo run --bin twinfinder --no-default-features --features glow -- {{args}}
 
 [group('run')]
 runc +args:
@@ -389,7 +389,7 @@ android_devices:
 prepare_binaries:
     mkdir -p benchmarks
     wget https://github.com/qarmin/czkawka/releases/download/Nightly/linux_czkawka_cli -O benchmarks/czkawka_cli_normal
-    cd czkawka_cli; cargo build --release; cd ..; cp target/release/czkawka_cli benchmarks/czkawka_cli_v4
+    cd czkawka_cli; cargo build --release; cd ..; cp target/release/twinfinder_cli benchmarks/czkawka_cli_v4
     cd czkawka_cli; cargo build --profile fastest; cd ..; cp target/fastest/czkawka_cli benchmarks/czkawka_cli_fastest
 
 [group('benchmark')]
@@ -499,20 +499,20 @@ setup_verify_tools:
 # Prints lines of certain functions in binary
 [group('profiling')]
 llvm_lines:
-    cargo llvm-lines -p krokiet --bin krokiet | head -40
-    cargo llvm-lines -p czkawka_cli --bin czkawka_cli | head -40
+    cargo llvm-lines -p krokiet --bin twinfinder | head -40
+    cargo llvm-lines -p czkawka_cli --bin twinfinder_cli | head -40
 
 # Prints size of functions in binary
 [group('profiling')]
 bloat_by_function:
-    cargo bloat --release --bin czkawka_cli -n 30
-    cargo bloat --release --bin krokiet -n 30
+    cargo bloat --release --bin twinfinder_cli -n 30
+    cargo bloat --release --bin twinfinder -n 30
 
 # Prints size of crates in binary
 [group('profiling')]
 bloat_by_crate:
-    cargo bloat --release --crates --bin czkawka_cli
-    cargo bloat --release --crates --bin krokiet
+    cargo bloat --release --crates --bin twinfinder_cli
+    cargo bloat --release --crates --bin twinfinder
 
 # Draws dependency graphs of certain binaries(like regex, image, etc)
 [group('profiling')]

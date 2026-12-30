@@ -924,7 +924,7 @@ fn the_diagnostic_popup_shows_the_real_version() {
     let root = directory("diagnostic");
     let mut h = harness(app_over(&root, Tool::DuplicateFiles), (1100, 760));
     h.send(krokiet::Msg::Diagnostic(DiagnosticMsg::Open));
-    assert!(h.app().diagnostic.report.contains("Krokiet"));
+    assert!(h.app().diagnostic.report.contains("TwinFinder"));
     h.send(krokiet::Msg::Diagnostic(DiagnosticMsg::Tested(Some((
         "Error - x".to_owned(),
         false,

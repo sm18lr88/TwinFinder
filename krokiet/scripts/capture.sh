@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 dir="tmp/capture/$(date +%Y%m%d_%H%M%S)"
 mkdir -p "$dir"
 cargo build --profile rdebug
-bin=../target/rdebug/krokiet
+bin=../target/rdebug/twinfinder
 
 export ZELAZO_GPU_TIME=1
 paranoid=$(cat /proc/sys/kernel/perf_event_paranoid 2>/dev/null || echo 3)

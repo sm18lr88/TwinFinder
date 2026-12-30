@@ -5,7 +5,7 @@ rust_init_error_message =
     
     ‘{ $error_message }’
     
-    O erro pode ter sido causado pela ausência ou pelo mau funcionamento dos controladores do OpenGL/Vulkan, pela execução do programa em uma máquina virtual ou por um problema no Krokiet ou em uma das suas bibliotecas.
+    O erro pode ter sido causado pela ausência ou pelo mau funcionamento dos controladores do OpenGL/Vulkan, pela execução do programa em uma máquina virtual ou por um problema no TwinFinder ou em uma das suas bibliotecas.
 rust_loaded_preset = A predefinição ‘{ $preset_idx }’ foi carregada
 rust_file_already_exists = O arquivo ‘{ $file }’ já existe e não será sobrescrito
 rust_error_removing_file_after_copy = Ocorreu um erro ao remover o arquivo ‘{ $file }’ (depois de copiá-lo para uma outra partição), por causa de ‘{ $reason }’
@@ -115,7 +115,7 @@ cancel_button = Cancelar
 yes_text = sim
 no_text = não
 do_you_want_to_continue = Você quer continuar?
-main_window_title = Krokiet (Croquete) - Limpador de Dados
+main_window_title = TwinFinder - Limpador de Dados
 file_dialog_open = Feche a janela de diálogo para continuar
 scan_button = Verificar
 stop_button = Interromper
@@ -147,7 +147,7 @@ other_apps_open_button = Abertas
 other_apps_szyszka_desc = Renomeador de arquivos rápido e poderoso.
 other_apps_mykrut_desc = Gerenciador de arquivos Linux simples e rápido e com opinião.
 other_apps_dcmki_viewer_desc = Visualizador DICOM simples.
-other_apps_video_thumbnailer_desc = Embrulho em torno do gerador de miniaturas de vídeo usado em Czkawka.
+other_apps_video_thumbnailer_desc = Embrulho em torno do gerador de miniaturas de vídeo usado em TwinFinder.
 other_apps_space_finder_desc = Localizador simples dos maiores arquivos no seu sistema.
 other_apps_system_info_collector_desc = Coleta uso de RAM/CPU do sistema operacional e o mostra como gráficos.
 included_paths = Diretórios incluídos

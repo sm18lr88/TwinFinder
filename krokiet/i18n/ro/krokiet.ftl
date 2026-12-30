@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    Aceasta poate fi cauzată de drivere OpenGL/Vulkan lipsă sau defectuoase, de rularea aplicației într-o mașină virtuală sau de o eroare în Krokiet sau într-una dintre bibliotecile sale.
+    Aceasta poate fi cauzată de drivere OpenGL/Vulkan lipsă sau defectuoase, de rularea aplicației într-o mașină virtuală sau de o eroare în TwinFinder sau într-una dintre bibliotecile sale.
     
     Puteți încerca să rulați diferite versiuni (skia_opengl, skia_vulkan, femtovg_opengl - implicit) sau cu renderer software pentru a vedea dacă acest lucru rezolvă problema.
 rust_loaded_preset = Presetare încărcată { $preset_idx }
@@ -117,7 +117,7 @@ cancel_button = Anulează
 yes_text = da
 no_text = nu
 do_you_want_to_continue = Vrei să continui?
-main_window_title = Krokiet (Crochetă) - Curățător de date
+main_window_title = TwinFinder - Curățător de date
 file_dialog_open = Închide fereastra de dialog pentru a continua
 scan_button = Scanare
 stop_button = Oprește
@@ -149,7 +149,7 @@ other_apps_open_button = Deschideți
 other_apps_szyszka_desc = Redenumire de fișiere rapidă și puternică.
 other_apps_mykrut_desc = Manager de fişiere Linux simplu şi rapid.
 other_apps_dcmki_viewer_desc = Vizualizator DICOM simplu.
-other_apps_video_thumbnailer_desc = Wrapper în jurul generatorului de miniaturi video utilizat în Czkawka.
+other_apps_video_thumbnailer_desc = Wrapper în jurul generatorului de miniaturi video utilizat în TwinFinder.
 other_apps_space_finder_desc = Găsire simplă a celor mai mari fișiere din sistemul dvs.
 other_apps_system_info_collector_desc = Colectează utilizarea RAM/CPU de pe OS și o afișează ca grafice.
 included_paths = Include Puteți

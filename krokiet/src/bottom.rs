@@ -215,7 +215,7 @@ pub fn summary(app: &Krokiet, cx: &ViewCx) -> Element<Msg> {
             shrink: 0.0,
             ..LayoutStyle::default()
         })
-        .child(text("version-name", "Krokiet", typography::BODY, color::ON_SURFACE))
+        .child(text("version-name", "TwinFinder", typography::BODY, color::ON_SURFACE))
         .child(text("version-number", VERSION, typography::BODY, color::ON_SURFACE));
     Element::container("summary-row")
         .layout(LayoutStyle {

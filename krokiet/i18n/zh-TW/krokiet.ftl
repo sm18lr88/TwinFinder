@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    這可能是因為缺少或損壞的 OpenGL/Vulkan 驅動程式、在虛擬機器中或在 Krokiet 或其其中一個函式庫中執行所致，或 Krokiet 或其函式庫中的錯誤。
+    這可能是因為缺少或損壞的 OpenGL/Vulkan 驅動程式、在虛擬機器中或在 TwinFinder 或其其中一個函式庫中執行所致，或 TwinFinder 或其函式庫中的錯誤。
     
     您可以嘗試執行不同的建置（skia_opengl、skia_vulkan、femtovg_opengl - 預設）或使用軟體渲染器，看看是否能解決問題。
 rust_loaded_preset = 已載入預設設定 { $preset_idx }
@@ -117,7 +117,7 @@ cancel_button = 取消
 yes_text = 是的
 no_text = 不
 do_you_want_to_continue = 您想繼續嗎？
-main_window_title = Krokiet (可樂餅) - 資料清潔器
+main_window_title = TwinFinder - 資料清潔器
 file_dialog_open = 請關閉對話視窗以繼續
 scan_button = 掃描
 stop_button = 停止
@@ -149,7 +149,7 @@ other_apps_open_button = 開啟
 other_apps_szyszka_desc = 快速且功能強大的檔案重新命名工具。
 other_apps_mykrut_desc = 簡單快速、風格獨具的 Linux 檔案管理員。
 other_apps_dcmki_viewer_desc = 簡易的 DICOM 檢視器。
-other_apps_video_thumbnailer_desc = Czkawka 內建影片縮圖產生器的包裝工具。
+other_apps_video_thumbnailer_desc = TwinFinder 內建影片縮圖產生器的包裝工具。
 other_apps_space_finder_desc = 簡單好用的系統最大檔案搜尋工具。
 other_apps_system_info_collector_desc = 從作業系統收集 RAM/CPU 使用率，並以圖表方式呈現。
 included_paths = 包含的路徑

@@ -5,7 +5,7 @@ rust_init_error_message =
 
     { $error_message }
 
-    This may be caused by missing or malfunctioning OpenGL/Vulkan drivers, running the application in a virtual machine or a bug in Krokiet or one of its libraries.
+    This may be caused by missing or malfunctioning OpenGL/Vulkan drivers, running the application in a virtual machine or a bug in TwinFinder or one of its libraries.
 
     You can try running different builds (winit_femtovg, skia_opengl, skia_vulkan) or with software renderer to see if that resolves the issue.
 
@@ -131,7 +131,7 @@ cancel_button = Cancel
 yes_text = yes
 no_text = no
 do_you_want_to_continue = Do you want to continue?
-main_window_title = Krokiet (Croquette) - Data Cleaner
+main_window_title = TwinFinder - Data Cleaner
 file_dialog_open = Close the dialog window to continue
 scan_button = Scan
 stop_button = Stop
@@ -161,7 +161,7 @@ other_apps_open_button = Open
 other_apps_szyszka_desc = Fast and powerful file renamer.
 other_apps_mykrut_desc = Simple fast and opinionated Linux file manager.
 other_apps_dcmki_viewer_desc = Simple DICOM viewer.
-other_apps_video_thumbnailer_desc = Wrapper around the video thumbnail generator used in Czkawka.
+other_apps_video_thumbnailer_desc = Wrapper around the video thumbnail generator used in TwinFinder.
 other_apps_space_finder_desc = Simple finder of the biggest files on your system.
 other_apps_system_info_collector_desc = Collects RAM/CPU usage from the OS and shows it as graphs.
 included_paths = Included Paths
@@ -652,7 +652,7 @@ help_getting_started_quick_start_b4 = Press Scan and wait for the results. A sca
 help_getting_started_quick_start_b5 = Review the results, check the items you want with the checkboxes in the first column and use the action buttons, for example Delete or Move.
 help_getting_started_quick_start_p6 = The gear icon under the tool list opens the general settings. The button on the right of it, when visible, opens the options of the currently selected tool.
 help_getting_started_quick_start_p7 = Results are only suggestions, so check them before deleting anything. Moving files to the trash instead of deleting them permanently lets you undo a mistake.
-help_getting_started_quick_start_p8 = Krokiet is the main graphical frontend of Czkawka. The same scanning engine is used by the command line tool czkawka_cli. The application does not use the Internet: there is no telemetry and no update checking.
+help_getting_started_quick_start_p8 = TwinFinder is a fork of Krokiet, the main graphical frontend of Czkawka. The same scanning engine is used by the command line tool twinfinder_cli. The application does not use the Internet: there is no telemetry and no update checking.
 help_tab_interface = Interface
 help_getting_started_interface_h1 = Main window
 help_getting_started_interface_b2 = Left panel: the list of tools. Clicking the logo opens the About page, the gear opens the settings, and the button with the cogs, shown only for tools that have options, opens a popup with the options of the selected tool. The small arrow in the top left corner collapses the whole panel, and the question mark near the logo opens this help.
@@ -747,10 +747,10 @@ help_settings_presets_p3 = There can be any number of user presets (New, Duplica
 help_settings_presets_p4 = The presets are saved in files named config_preset_0.json, config_preset_1.json and so on in the configuration folder, the number is one less than the number shown in the application. The global settings and the scan scope sets are in config_general.json. The preset buttons save, load and reset a preset immediately. An orange dot next to a setting means it differs from the saved preset.
 help_tab_files = Config and cache
 help_settings_files_h1 = Where the files are stored
-help_settings_files_b2 = Linux: configuration in ~/.config/krokiet and cache in ~/.cache/czkawka.
-help_settings_files_b3 = macOS: configuration in ~/Library/Application Support/pl.Qarmin.Krokiet and cache in ~/Library/Caches/pl.Qarmin.Czkawka.
-help_settings_files_b4 = Windows: configuration in %APPDATA%\Qarmin\Krokiet\config and cache in %LOCALAPPDATA%\Qarmin\Czkawka\cache.
-help_settings_files_p5 = The cache is shared by Krokiet and the command line tool. It stores only metadata such as hashes, sizes and dates, so even a huge scan produces a cache of at most a few hundred megabytes.
+help_settings_files_b2 = Linux: configuration in ~/.config/twinfinder and cache in ~/.cache/twinfinder.
+help_settings_files_b3 = macOS: configuration in ~/Library/Application Support/pl.Qarmin.TwinFinder and cache in ~/Library/Caches/pl.Qarmin.TwinFinder.
+help_settings_files_b4 = Windows: configuration in %APPDATA%\Qarmin\TwinFinder\config and cache in %LOCALAPPDATA%\Qarmin\TwinFinder\cache.
+help_settings_files_p5 = The cache is shared by TwinFinder and the command line tool. It stores only metadata such as hashes, sizes and dates, so even a huge scan produces a cache of at most a few hundred megabytes.
 help_settings_files_p6 = The Clean outdated cache button in the settings removes the entries of files that no longer exist or have changed. If results look wrong or the application crashes while loading the cache, delete the cache folder, the next scan rebuilds it.
 help_settings_files_p7 = Do not run two instances of the same tool at the same time, because they can corrupt its cache. Different tools use different cache files.
 help_settings_files_h8 = Portable mode
@@ -879,7 +879,7 @@ help_bad_names_overview_b8 = Duplicated characters, for example file---name: onl
 help_exif_remover_overview_h1 = Removing metadata from pictures
 help_exif_remover_overview_p2 = Exif Remover finds images that contain EXIF metadata such as GPS position, the camera model or the date of creation. It is useful before sharing pictures.
 help_exif_remover_overview_p3 = Press Clean to remove the metadata from the checked files. The list of ignored tags keeps the listed tags, separated by commas, using their exact names with the same case. By default it contains Orientation, so that pictures are not rotated. When the list is empty, all tags are removed.
-help_exif_remover_overview_p4 = The Clean popup has the option Overwrite files, which is off by default. Without it the original stays untouched and a copy named name.czkawka_cleaned_exif.ext is created. When you overwrite, make a backup of pictures that you cannot afford to lose.
+help_exif_remover_overview_p4 = The Clean popup has the option Overwrite files, which is off by default. Without it the original stays untouched and a copy named name.twinfinder_cleaned_exif.ext is created. When you overwrite, make a backup of pictures that you cannot afford to lose.
 help_exif_remover_overview_p5 = Only the formats supported by the cleaning library are handled, for example JPEG, PNG, TIFF, WebP, JXL and HEIF.
 help_video_optimizer_overview_h1 = Making videos smaller
 help_video_optimizer_overview_p2 = Video Optimizer finds videos that can be made smaller and processes them. It works in one of two modes.
@@ -891,12 +891,12 @@ help_faq_general_q1 = Does the app delete files on its own?
 help_faq_general_a2 = No. A scan only reads files. Nothing is deleted, moved or renamed until you choose an action and confirm it.
 help_faq_general_q3 = Does the application use the Internet?
 help_faq_general_a4 = No. It has no telemetry, no update checks and no networking code. Official downloads are only on the GitHub releases page and on crates.io.
-help_faq_general_q5 = What is the difference between Czkawka, Krokiet and the CLI?
-help_faq_general_a6 = All of them use the same scanning engine. Krokiet is the current graphical interface, the GTK version is deprecated and receives no new features, and czkawka_cli is the command line version for scripts.
+help_faq_general_q5 = What is the difference between TwinFinder, Krokiet, Czkawka and the CLI?
+help_faq_general_a6 = All of them use the same scanning engine. TwinFinder is a fork of Krokiet, the current graphical interface of Czkawka, the GTK version is deprecated and receives no new features, and twinfinder_cli is the command line version for scripts.
 help_faq_general_q7 = What is the license?
 help_faq_general_a8 = The engine, the command line tool and the GTK version are MIT. Krokiet and Cedinia are GPL-3.0 as a whole, because they use Slint under its free license, but their own code is MIT. Images and audio are CC BY 4.0.
 help_faq_general_q9 = Which build should I download?
-help_faq_general_a10 = Take the krokiet build for your system with the default renderer. Use the other renderers only if the default one shows blurry text or crashes. Builds with heif, raw or avif in the name are needed only for those image formats. AppImage is no longer provided, and Snap and Flatpak are outdated.
+help_faq_general_a10 = Take the twinfinder build for your system with the default renderer. Use the other renderers only if the default one shows blurry text or crashes. Builds with heif, raw or avif in the name are needed only for those image formats. AppImage is no longer provided, and Snap and Flatpak are outdated.
 help_faq_general_q11 = Which systems are supported?
 help_faq_general_a12 = Windows 10 or newer, Linux like Ubuntu 22.04 or newer and macOS on Intel and Apple Silicon. Windows 7 and older are not supported.
 help_faq_general_q13 = Is there a version for Android?
@@ -949,7 +949,7 @@ help_faq_troubleshooting_q3 = The text is too small or too big.
 help_faq_troubleshooting_a4 = Check Use manual application scale in Settings, set the application scale and restart the application. Without the checkbox the scale is detected automatically.
 help_faq_troubleshooting_q7 = HEIC, AVIF or RAW pictures are not found.
 help_faq_troubleshooting_a8 = Use a build with the matching feature and install its library. Plain builds do not include HEIF and AVIF.
-help_faq_troubleshooting_q9 = The antivirus reports Krokiet as a threat.
+help_faq_troubleshooting_q9 = The antivirus reports TwinFinder as a threat.
 help_faq_troubleshooting_a10 = This is a known false positive of optimized Rust binaries. The files are built from open source code on a public CI. Allow the file or report it to the antivirus vendor.
 help_faq_troubleshooting_q11 = Results look wrong or the application crashes while loading the cache.
 help_faq_troubleshooting_a12 = Delete the cache folder, the next scan builds it again, a bit slower.

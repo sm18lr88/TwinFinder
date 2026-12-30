@@ -5,7 +5,7 @@ rust_init_error_message =
     
     { $error_message }
     
-    Это может быть вызвано отсутствием или неисправностью драйверов OpenGL/Vulkan, запуском приложения в виртуальной машине или ошибкой в Krokiet или одной из его библиотек.
+    Это может быть вызвано отсутствием или неисправностью драйверов OpenGL/Vulkan, запуском приложения в виртуальной машине или ошибкой в TwinFinder или одной из его библиотек.
     
     Вы можете попробовать запустить разные сборки (skia_opengl, skia_vulkan, femtovg_opengl - по умолчанию) или с программным рендером, чтобы посмотреть, решит ли это проблему.
 rust_loaded_preset = Загружена предустановка { $preset_idx }
@@ -117,7 +117,7 @@ cancel_button = Отмена
 yes_text = да
 no_text = нет
 do_you_want_to_continue = Хотите продолжить?
-main_window_title = Krokiet (Крокет) - Очистка данных
+main_window_title = TwinFinder - Очистка данных
 file_dialog_open = Закройте диалоговое окно для продолжения
 scan_button = Сканировать
 stop_button = Остановить
@@ -149,7 +149,7 @@ other_apps_open_button = Открыть
 other_apps_szyszka_desc = Быстрый и мощный инструмент для переименования файлов.
 other_apps_mykrut_desc = Простой, быстрый и предсказуемый файловый менеджер для Linux.
 other_apps_dcmki_viewer_desc = Простой просмотрщик DICOM.
-other_apps_video_thumbnailer_desc = Обёртка для генератора миниатюр видео, применяемого в Czkawka.
+other_apps_video_thumbnailer_desc = Обёртка для генератора миниатюр видео, применяемого в TwinFinder.
 other_apps_space_finder_desc = Простой поисковик самых больших файлов в вашей системе.
 other_apps_system_info_collector_desc = Собирает данные об использовании ОЗУ и ЦП из ОС и отображает их в виде графиков.
 included_paths = Включённые пути
