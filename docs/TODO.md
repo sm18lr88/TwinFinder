@@ -21,7 +21,7 @@
 - Verify: `czkawka_cli mcp` was tested on Windows only (official Python MCP SDK client and a raw JSON-RPC driver: tools, errors, progress, cancellation); not yet with Claude Desktop, VS Code or Cursor as clients, and not on Linux or macOS.
 - MCP: `outputSchema` and `structuredContent` per tool; `resources` with the last results so a client can read big results in parts.
 - A real removal run does not list the removed files in `messages` (only the dry run lists `Would delete`); report them, so agents can confirm what happened.
-- Register `czkawka_cli` in the CLI-Hub `public_registry.json` of HKUDS/CLI-Anything (`skill_md`: `npx skills add qarmin/czkawka --skill czkawka-cli`).
+- Register `czkawka_cli` in the CLI-Hub `public_registry.json` of HKUDS/CLI-Anything (`skill_md`: `npx skills add sm18lr88/czkawka --skill czkawka-cli`).
 - Fluent isolation marks (U+2068, U+2069) around numbers end up in the `--json` messages; agents read them fine, but plain text would be cleaner.
 
 ## Removing Symphonia, rodio

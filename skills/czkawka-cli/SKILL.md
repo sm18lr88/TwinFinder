@@ -9,7 +9,7 @@ description: Find and clean up duplicate files, similar images, videos and music
 
 ## Setup
 
-- Find the binary: `where czkawka_cli` (PowerShell: `Get-Command czkawka_cli`). If it is missing, ask the user where it is or tell them to download `czkawka_cli` for Windows from https://github.com/qarmin/czkawka/releases.
+- Find the binary: `where czkawka_cli` (PowerShell: `Get-Command czkawka_cli`). If it is missing, ask the user where it is. The official releases have no `--json` and no `mcp`; build a version that has them from https://github.com/sm18lr88/czkawka with `cargo build --release --bin czkawka_cli`.
 - `czkawka_cli --help` lists the tools, `czkawka_cli <tool> --help` lists every option with its long help.
 - If your client supports MCP, `czkawka_cli mcp` serves the same tools over stdio (see the end of this file).
 

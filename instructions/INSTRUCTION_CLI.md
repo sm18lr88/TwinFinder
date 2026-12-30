@@ -206,7 +206,7 @@ Nothing is deleted, moved, renamed or rewritten unless a delete or fix argument 
 
 ### Agent skill
 
-[`skills/czkawka-cli/SKILL.md`](../skills/czkawka-cli/SKILL.md) teaches an agent to use the CLI directly. Install it with `npx skills add qarmin/czkawka --skill czkawka-cli`, or copy the folder into the skills folder of your agent (for example `%USERPROFILE%\.claude\skills`).
+[`skills/czkawka-cli/SKILL.md`](../skills/czkawka-cli/SKILL.md) teaches an agent to use the CLI directly. Install it with `npx skills add sm18lr88/czkawka --skill czkawka-cli`, or copy the folder into the skills folder of your agent (for example `%USERPROFILE%\.claude\skills`).
 
 ---
 
